@@ -466,7 +466,7 @@ func TestNetlinkTempRuleLo(t *testing.T) {
 	if !found {
 		t.Fatal("temp rule not found in dump")
 	}
-	if err := session.close(); err != nil {
+	if _, err := session.close(); err != nil {
 		t.Fatal(err)
 	}
 	rules, _ = dumpRules()

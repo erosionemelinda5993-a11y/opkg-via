@@ -73,7 +73,7 @@ func (m *taskManager) start(action string, spec EgressSpec, fn func(ctx context.
 	m.mu.Lock()
 	if m.current != nil && m.current.Running {
 		m.mu.Unlock()
-		return nil, errors.New("已有操作正在进行，请等待完成或先取消")
+		return nil, errors.New(tr("task_busy"))
 	}
 	id, err := randomToken()
 	if err != nil {
@@ -96,10 +96,10 @@ func (m *taskManager) start(action string, spec EgressSpec, fn func(ctx context.
 		if err != nil {
 			t.Success = false
 			t.Error = err.Error()
-			t.lines = append(t.lines, time.Now().Format("15:04:05")+" 操作失败: "+err.Error())
+			t.lines = append(t.lines, time.Now().Format("15:04:05")+" "+tr("task_failed", err.Error()))
 		} else {
 			t.Success = true
-			t.lines = append(t.lines, time.Now().Format("15:04:05")+" 操作完成")
+			t.lines = append(t.lines, time.Now().Format("15:04:05")+" "+tr("task_done"))
 		}
 		t.mu.Unlock()
 		m.mu.Lock()
@@ -145,7 +145,7 @@ func acquireSessionLock() (*os.File, error) {
 	}
 	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
 		f.Close()
-		return nil, errors.New("另一个 opkg-via 操作正在进行（会话锁被占用）")
+		return nil, errors.New(tr("session_lock_busy"))
 	}
 	return f, nil
 }
@@ -173,10 +173,10 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 	switch req.Action {
 	case "update", "install", "upgrade", "upgrade-all", "install-file":
 	default:
-		return fmt.Errorf("不允许的 opkg 操作: %q", req.Action)
+		return fmt.Errorf(tr("opkg_action_not_allowed"), req.Action)
 	}
 	if (req.Action == "install" || req.Action == "upgrade") && len(req.Packages) == 0 && req.Action == "install" {
-		return errors.New("请填写要安装的包名")
+		return errors.New(tr("fill_packages"))
 	}
 	lock, err := acquireSessionLock()
 	if err != nil {
@@ -186,35 +186,24 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 	defer syscall.Flock(int(lock.Fd()), syscall.LOCK_UN)
 
 	if note, err := cleanupStaleState(); err != nil {
-		t.logf("清理残留临时规则时出错: %v", err)
+		t.logf(tr("cleanup_stale_error"), err)
 	} else if note != "" {
 		t.logf("%s", note)
 	}
 
 	session := &egressSession{spec: spec, logf: t.logf}
-	restored := "出口选择仅本次有效，未做常驻更改（已恢复默认）"
 	defer func() {
-		if err := session.close(); err != nil {
-			t.logf("恢复默认出口时出错: %v", err)
-			t.Restored = "恢复默认失败: " + err.Error()
-		} else if session.state == nil {
+		if restored, err := session.close(); err != nil {
+			t.logf(tr("restore_error_log"), err)
+			t.Restored = tr("restore_fail", err.Error())
+		} else {
 			t.Restored = restored
 		}
 	}()
-	// Wrap close logging to capture the restored message.
-	origLogf := session.logf
-	session.logf = func(format string, args ...any) {
-		msg := fmt.Sprintf(format, args...)
-		if strings.Contains(msg, "已恢复默认") {
-			restored = msg
-			t.Restored = msg
-		}
-		origLogf("%s", msg)
-	}
 
-	t.logf("开始操作 %s，出口: %s（仅本次有效）", req.Action, spec.describe())
+	t.logf(tr("task_start"), req.Action, spec.describe())
 	if spec.AllowInsecure {
-		t.logf("警告: 本次操作已显式允许不校验证书")
+		t.logf(tr("warn_insecure"))
 	}
 
 	// Preflight for iface mode: bound probe first; only a routing failure
@@ -234,7 +223,7 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 		probe := dl.probe(ctx, target)
 		if !probe.OK {
 			if isRoutingError(errors.New(probe.Error)) {
-				t.logf("绑定网口预检无路由（%s），添加临时 oif 规则后重试", probe.Error)
+				t.logf(tr("probe_no_route"), probe.Error)
 				if err := session.ensureRoute(); err != nil {
 					return err
 				}
@@ -242,9 +231,9 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 			}
 		}
 		if !probe.OK {
-			return fmt.Errorf("出口预检失败（%s）: %s。未回退直连", spec.describe(), probe.Error)
+			return fmt.Errorf(tr("probe_fail_no_fallback"), spec.describe(), probe.Error)
 		}
-		t.logf("预检通过: %s -> HTTP %d，源地址 %s，解析 IP %s，耗时 %dms",
+		t.logf(tr("probe_pass_log"),
 			target, probe.StatusCode, probe.SourceAddr, probe.ResolvedIP, probe.ElapsedMS)
 	}
 
@@ -283,18 +272,18 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 	}
 
 	if !req.SkipUpdate && req.Action != "update" {
-		t.logf("执行 opkg update")
+		t.logf(tr("run_opkg_update"))
 		if err := run("update"); err != nil {
-			return fmt.Errorf("opkg update 失败: %w", err)
+			return fmt.Errorf(tr("opkg_update_fail"), err)
 		}
 	}
 	switch req.Action {
 	case "update":
 		if req.SkipUpdate {
-			t.logf("已跳过 update（无事可做）")
+			t.logf(tr("skip_update_nothing"))
 			return nil
 		}
-		t.logf("执行 opkg update")
+		t.logf(tr("run_opkg_update"))
 		return run("update")
 	case "install", "upgrade", "upgrade-all", "install-file":
 		var sub string
@@ -311,22 +300,22 @@ func runOpkgOperation(ctx context.Context, t *Task, req opkgRequest) error {
 		}
 		// Phase 1: download everything (through the selected egress).
 		dlArgs := append([]string{"--download-only", "--cache", cacheDir, sub}, targets...)
-		t.logf("先下载全部包: opkg %s", strings.Join(dlArgs, " "))
+		t.logf(tr("download_all_first"), strings.Join(dlArgs, " "))
 		if err := run(dlArgs...); err != nil {
 			// Some opkg builds reject --download-only with a local file;
 			// fall through to direct install only in that case, still via
 			// the shim (never direct egress).
 			if req.Action != "install-file" {
-				return fmt.Errorf("下载阶段失败，未安装任何包: %w", err)
+				return fmt.Errorf(tr("download_phase_fail"), err)
 			}
-			t.logf("download-only 阶段失败（%v），改为直接安装本地文件，依赖仍经所选出口下载", err)
+			t.logf(tr("download_only_fallback"), err)
 		} else {
-			t.logf("下载完成，开始安装")
+			t.logf(tr("download_done_install"))
 		}
 		instArgs := append([]string{"--cache", cacheDir, sub}, targets...)
-		t.logf("执行 opkg %s", strings.Join(instArgs, " "))
+		t.logf(tr("run_opkg"), strings.Join(instArgs, " "))
 		if err := run(instArgs...); err != nil {
-			return fmt.Errorf("安装阶段失败: %w", err)
+			return fmt.Errorf(tr("install_phase_fail"), err)
 		}
 		return nil
 	}
@@ -362,7 +351,7 @@ func runOpkgCommand(ctx context.Context, t *Task, env []string, args ...string) 
 	}
 	cmd.Stderr = cmd.Stdout
 	if err := cmd.Start(); err != nil {
-		return fmt.Errorf("启动 opkg 失败: %w", err)
+		return fmt.Errorf(tr("start_opkg_fail"), err)
 	}
 	// Kill the whole process group on cancellation.
 	done := make(chan struct{})
@@ -385,7 +374,7 @@ func runOpkgCommand(ctx context.Context, t *Task, env []string, args ...string) 
 	err = cmd.Wait()
 	close(done)
 	if ctx.Err() != nil {
-		return errors.New("操作已取消")
+		return errors.New(tr("op_cancelled"))
 	}
 	return err
 }
@@ -397,7 +386,7 @@ func readOnlyOpkg(ctx context.Context, args ...string) (string, error) {
 		"print-architecture": true, "list": true,
 	}
 	if len(args) == 0 || !allowed[args[0]] {
-		return "", fmt.Errorf("不允许的只读命令: %v", args)
+		return "", fmt.Errorf(tr("readonly_not_allowed"), args)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()

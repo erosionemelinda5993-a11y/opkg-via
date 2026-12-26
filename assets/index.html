@@ -6,9 +6,12 @@
 <title>opkg-via · Entware 借道更新</title>
 <style>
 body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f4f6f8;color:#1c2733}
-header{background:#14532d;color:#fff;padding:14px 18px}
+header{background:#14532d;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 header h1{font-size:19px;margin:0}
 header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.lang-switch{display:flex;gap:6px}
+.lang-switch button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer;margin:0}
+.lang-switch button.active{background:#fff;color:#14532d;font-weight:600}
 main{max-width:900px;margin:0 auto;padding:14px}
 section{background:#fff;border:1px solid #dbe2e8;border-radius:10px;padding:14px 16px;margin-bottom:14px}
 h2{font-size:15px;margin:0 0 10px}
@@ -41,116 +44,248 @@ td,th{border-bottom:1px solid #e5ebef;padding:5px 6px;text-align:left;vertical-a
 </head>
 <body>
 <header>
-<h1>opkg-via · Entware 借道更新</h1>
-<p>临时选择出口网口完成本次安装/更新，结束后自动恢复默认，不改变路由器分流。</p>
+<div>
+<h1 data-i18n="title">opkg-via · Entware 借道更新</h1>
+<p data-i18n="subtitle">临时选择出口网口完成本次安装/更新，结束后自动恢复默认，不改变路由器分流。</p>
+</div>
+<div class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="zh">中文</button>
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="ru">RU</button>
+</div>
 </header>
 <main>
 <section id="loginBox">
-<h2>登录</h2>
-<label>管理员密码（首次见 /opt/etc/opkg-via/initial-password）</label>
+<h2 data-i18n="login">登录</h2>
+<label data-i18n="passwordLabel">管理员密码（首次见 /opt/etc/opkg-via/initial-password）</label>
 <input type="password" id="password" autocomplete="current-password">
-<button id="loginBtn">登录</button>
+<button id="loginBtn" data-i18n="login">登录</button>
 <p class="err" id="loginErr"></p>
 </section>
 
 <div id="app" class="hidden">
 <section>
-<h2>状态</h2>
+<h2 data-i18n="status">状态</h2>
 <div id="status" class="small">加载中…</div>
-<button class="secondary" id="logoutBtn">退出登录</button>
+<button class="secondary" id="logoutBtn" data-i18n="logout">退出登录</button>
 </section>
 
 <section>
-<h2>本次出口（仅当次有效，结束后自动恢复默认）</h2>
-<label>出口模式</label>
+<h2 data-i18n="egressTitle">本次出口（仅当次有效，结束后自动恢复默认）</h2>
+<label data-i18n="egressMode">出口模式</label>
 <select id="egressMode">
-<option value="default">系统默认出口（不借道）</option>
-<option value="iface">指定网口（WireGuard/AWG/OpenVPN/PPPoE/WAN）</option>
-<option value="proxy">本地代理（sing-box/mihomo mixed 端口、Keenetic Proxy）</option>
+<option value="default" data-i18n="modeDefault">系统默认出口（不借道）</option>
+<option value="iface" data-i18n="modeIface">指定网口（WireGuard/AWG/OpenVPN/PPPoE/WAN）</option>
+<option value="proxy" data-i18n="modeProxy">本地代理（sing-box/mihomo mixed 端口、Keenetic Proxy）</option>
 </select>
 <div id="ifaceBox" class="hidden">
-<label>网口</label>
+<label data-i18n="iface">网口</label>
 <select id="ifaceSelect"></select>
 <p class="warn" id="ifaceWarn"></p>
 </div>
 <div id="proxyBox" class="hidden">
-<label>代理地址（socks5://127.0.0.1:1080 或 http://127.0.0.1:1080）</label>
+<label data-i18n="proxyLabel">代理地址（socks5://127.0.0.1:1080 或 http://127.0.0.1:1080）</label>
 <input type="text" id="proxyInput" placeholder="socks5://127.0.0.1:1080">
 </div>
 <div class="row">
 <div>
-<label>自定义 DNS（网口模式，逗号分隔，可空）</label>
+<label data-i18n="dnsLabel">自定义 DNS（网口模式，逗号分隔，可空）</label>
 <input type="text" id="dnsInput" placeholder="1.1.1.1, 8.8.8.8">
 </div>
 <div>
-<label>预检目标</label>
+<label data-i18n="probeTarget">预检目标</label>
 <input type="text" id="probeTarget" value="https://bin.entware.net/">
 </div>
 </div>
-<label class="check"><input type="checkbox" id="allowInsecure"> 本次允许不校验证书（不推荐）</label>
-<label class="check"><input type="checkbox" id="skipUpdate"> 跳过 opkg update</label>
-<button class="secondary" id="probeBtn">出口预检</button>
+<label class="check"><input type="checkbox" id="allowInsecure"> <span data-i18n="allowInsecure">本次允许不校验证书（不推荐）</span></label>
+<label class="check"><input type="checkbox" id="skipUpdate"> <span data-i18n="skipUpdate">跳过 opkg update</span></label>
+<button class="secondary" id="probeBtn" data-i18n="probeBtn">出口预检</button>
 <p class="small" id="probeResult"></p>
 </section>
 
 <section>
-<h2>软件源与包</h2>
-<button id="updateBtn">更新软件源</button>
-<button id="upgradeAllBtn">升级全部</button>
-<button class="secondary" id="listUpgradableBtn">查看可升级</button>
-<button class="secondary" id="listInstalledBtn">查看已安装</button>
+<h2 data-i18n="packagesTitle">软件源与包</h2>
+<button id="updateBtn" data-i18n="updateBtn">更新软件源</button>
+<button id="upgradeAllBtn" data-i18n="upgradeAllBtn">升级全部</button>
+<button class="secondary" id="listUpgradableBtn" data-i18n="listUpgradableBtn">查看可升级</button>
+<button class="secondary" id="listInstalledBtn" data-i18n="listInstalledBtn">查看已安装</button>
 <div class="row">
-<div><label>安装包名（空格分隔）</label><input type="text" id="installPkgs" placeholder="curl ca-bundle"></div>
-<div><label>升级指定包（空格分隔）</label><input type="text" id="upgradePkgs" placeholder="awg-manager"></div>
+<div><label data-i18n="installPkgsLabel">安装包名（空格分隔）</label><input type="text" id="installPkgs" placeholder="curl ca-bundle"></div>
+<div><label data-i18n="upgradePkgsLabel">升级指定包（空格分隔）</label><input type="text" id="upgradePkgs" placeholder="awg-manager"></div>
 </div>
-<button id="installBtn">安装</button>
-<button id="upgradeBtn">升级指定包</button>
+<button id="installBtn" data-i18n="installBtn">安装</button>
+<button id="upgradeBtn" data-i18n="upgradeBtn">升级指定包</button>
 <div id="pkgList" class="small" style="margin-top:10px"></div>
 </section>
 
 <section>
-<h2>常用插件清单</h2>
+<h2 data-i18n="catalogTitle">常用插件清单</h2>
 <p class="small" id="catalogMeta">加载中…</p>
 <div class="row">
-<div><label>搜索</label><input type="text" id="catalogSearch" placeholder="名称 / 简介 / 包名"></div>
-<div><label>分类</label><select id="catalogCategory"><option value="">全部分类</option></select></div>
+<div><label data-i18n="search">搜索</label><input type="text" id="catalogSearch"></div>
+<div><label data-i18n="category">分类</label><select id="catalogCategory"><option value="">全部分类</option></select></div>
 </div>
-<button class="secondary" id="catalogRefreshBtn">刷新状态</button>
-<button class="secondary" id="catalogUpdateBtn">经所选出口更新清单</button>
+<button class="secondary" id="catalogRefreshBtn" data-i18n="catalogRefreshBtn">刷新状态</button>
+<button class="secondary" id="catalogUpdateBtn" data-i18n="catalogUpdateBtn">经所选出口更新清单</button>
 <div id="catalogList" style="margin-top:10px"></div>
 </section>
 
 <section>
-<h2>通过 URL 安装 ipk（两步确认）</h2>
-<label>ipk 直链（https）</label>
+<h2 data-i18n="urlTitle">通过 URL 安装 ipk（两步确认）</h2>
+<label data-i18n="urlLabel">ipk 直链（https）</label>
 <input type="text" id="urlInput" placeholder="https://github.com/…/xxx.ipk">
-<button id="stageUrlBtn">第一步：经所选出口下载</button>
+<button id="stageUrlBtn" data-i18n="stageUrlBtn">第一步：经所选出口下载</button>
 <div id="stageInfo" class="small"></div>
-<button id="confirmStageBtn" class="hidden">第二步：确认安装此 ipk</button>
+<button id="confirmStageBtn" class="hidden" data-i18n="confirmStageBtn">第二步：确认安装此 ipk</button>
 </section>
 
 <section>
-<h2>上传 ipk 离线安装</h2>
+<h2 data-i18n="uploadTitle">上传 ipk 离线安装</h2>
 <input type="file" id="uploadFile" accept=".ipk">
-<button id="uploadBtn">上传并校验</button>
+<button id="uploadBtn" data-i18n="uploadBtn">上传并校验</button>
 <div id="uploadInfo" class="small"></div>
-<button id="confirmUploadBtn" class="hidden">确认安装上传的 ipk</button>
+<button id="confirmUploadBtn" class="hidden" data-i18n="confirmUploadBtn">确认安装上传的 ipk</button>
 </section>
 
 <section>
-<h2>任务日志</h2>
+<h2 data-i18n="taskLogTitle">任务日志</h2>
 <p class="small" id="taskState">无任务</p>
 <pre id="log"></pre>
-<button class="danger hidden" id="cancelBtn">取消当前操作</button>
+<button class="danger hidden" id="cancelBtn" data-i18n="cancelBtn">取消当前操作</button>
 </section>
 </div>
 </main>
 <script>
 "use strict";
+const I18N={
+zh:{title:"opkg-via · Entware 借道更新",subtitle:"临时选择出口网口完成本次安装/更新，结束后自动恢复默认，不改变路由器分流。",
+login:"登录",passwordLabel:"管理员密码（首次见 /opt/etc/opkg-via/initial-password）",status:"状态",logout:"退出登录",loading:"加载中…",
+egressTitle:"本次出口（仅当次有效，结束后自动恢复默认）",egressMode:"出口模式",modeDefault:"系统默认出口（不借道）",
+modeIface:"指定网口（WireGuard/AWG/OpenVPN/PPPoE/WAN）",modeProxy:"本地代理（sing-box/mihomo mixed 端口、Keenetic Proxy）",
+iface:"网口",proxyLabel:"代理地址（socks5://127.0.0.1:1080 或 http://127.0.0.1:1080）",dnsLabel:"自定义 DNS（网口模式，逗号分隔，可空）",
+probeTarget:"预检目标",allowInsecure:"本次允许不校验证书（不推荐）",skipUpdate:"跳过 opkg update",probeBtn:"出口预检",probing:"预检中…",
+probePass:"预检通过",probeFail:"预检失败",egressWord:"出口",sourceAddr:"源地址",resolvedIP:"解析 IP",
+packagesTitle:"软件源与包",updateBtn:"更新软件源",upgradeAllBtn:"升级全部",listUpgradableBtn:"查看可升级",listInstalledBtn:"查看已安装",
+installPkgsLabel:"安装包名（空格分隔）",upgradePkgsLabel:"升级指定包（空格分隔）",installBtn:"安装",upgradeBtn:"升级指定包",
+reading:"读取中…",none:"（无）",confirmUpgradeAll:"确认升级全部已安装包？",
+catalogTitle:"常用插件清单",search:"搜索",searchPh:"名称 / 简介 / 包名",category:"分类",allCategories:"全部分类",
+catalogRefreshBtn:"刷新状态",catalogUpdateBtn:"经所选出口更新清单",
+urlTitle:"通过 URL 安装 ipk（两步确认）",urlLabel:"ipk 直链（https）",stageUrlBtn:"第一步：经所选出口下载",
+confirmStageBtn:"第二步：确认安装此 ipk",uploadTitle:"上传 ipk 离线安装",uploadBtn:"上传并校验",confirmUploadBtn:"确认安装上传的 ipk",
+taskLogTitle:"任务日志",noTask:"无任务",cancelBtn:"取消当前操作",selectFileFirst:"先选择 ipk 文件",
+version:"版本",arch:"架构",optFree:"/opt 可用",optTotal:"共",feeds:"软件源：",noFeeds:"（未找到 feed 配置）",
+catalogMeta:"清单日期 {date} · 来源 {source} · 共 {count} 条 · 本机架构 {arch}",catalogSourceDownloaded:"已下载更新版",catalogSourceEmbedded:"内置版",
+catalogLoadFail:"清单加载失败: {err}",methodFeed:"官方源",methodThirdparty:"第三方源",methodIpk:"ipk 直链",methodScript:"脚本/链接",
+badgeArchUnsupported:"架构不支持",badgeInstalled:"已装 {ver}",badgeUpgradable:"可升级 {from} → {to}",badgeNotInstalled:"未装",badgeUnknown:"状态未知",
+noMatch:"没有匹配的条目",pkgWord:"包",archWord:"架构",homepage:"项目主页",noteWord:"注意",archUnsupportedNote:"本机架构不支持此条目",
+scriptNote:"脚本类安装不一键执行，请阅读项目文档后手动安装：",installVia:"经所选出口安装",upgradeVia:"经所选出口升级",
+feedInstallBtn:"查看 feed 配置并安装",ipkDownloadBtn:"经所选出口下载 ipk（两步确认）",
+confirmRiskInstall:"【{name}】注意:\n{risk}\n\n确认经当前所选出口安装 {pkgs}？",
+previewFeed:"【{name}】将写入 feed 配置:\n{path}\n{content}\n来源: {source}\n包: {pkgs}",
+feedConfDiffers:"\n\n已存在不同的同名配置，不会覆盖。请手动核对该文件后再处理。",
+feedConfSame:"\n（配置已存在且一致，不重复写入）",riskSuffix:"\n\n注意: {risk}",
+confirmFeedInstall:"\n\n确认写入并经当前所选出口安装？",
+previewIpk:"【{name}】将经当前所选出口下载 ipk:\n{url}\n来源: {source}",
+confirmIpkDownload:"\n\n下载后会显示 SHA256，需再次确认才安装。继续？",
+stageFile:"文件 {name} · {size} 字节",stagePkg:"包 {pkg} {ver}（{arch}）",
+taskRunning:"进行中: {action}",taskDone:"已完成: {action}",taskFailed:"失败: {action} {err}"},
+en:{title:"opkg-via · Entware Egress Helper",subtitle:"Pick an egress interface for this install/update only; the default is restored automatically afterwards and router traffic splitting is untouched.",
+login:"Log in",passwordLabel:"Admin password (first time: see /opt/etc/opkg-via/initial-password)",status:"Status",logout:"Log out",loading:"Loading…",
+egressTitle:"Egress for this operation (one-time only; default restored afterwards)",egressMode:"Egress mode",modeDefault:"System default egress (no detour)",
+modeIface:"Specific interface (WireGuard/AWG/OpenVPN/PPPoE/WAN)",modeProxy:"Local proxy (sing-box/mihomo mixed port, Keenetic Proxy)",
+iface:"Interface",proxyLabel:"Proxy address (socks5://127.0.0.1:1080 or http://127.0.0.1:1080)",dnsLabel:"Custom DNS (interface mode, comma-separated, optional)",
+probeTarget:"Preflight target",allowInsecure:"Allow unverified certificate for this operation (not recommended)",skipUpdate:"Skip opkg update",probeBtn:"Egress preflight",probing:"Checking…",
+probePass:"Preflight passed",probeFail:"Preflight failed",egressWord:"egress",sourceAddr:"source",resolvedIP:"resolved IP",
+packagesTitle:"Feeds & Packages",updateBtn:"Update feeds",upgradeAllBtn:"Upgrade all",listUpgradableBtn:"List upgradable",listInstalledBtn:"List installed",
+installPkgsLabel:"Packages to install (space-separated)",upgradePkgsLabel:"Packages to upgrade (space-separated)",installBtn:"Install",upgradeBtn:"Upgrade selected",
+reading:"Reading…",none:"(none)",confirmUpgradeAll:"Upgrade all installed packages?",
+catalogTitle:"Common Plugin Catalog",search:"Search",searchPh:"Name / description / package",category:"Category",allCategories:"All categories",
+catalogRefreshBtn:"Refresh status",catalogUpdateBtn:"Update catalog via selected egress",
+urlTitle:"Install ipk from URL (two-step confirmation)",urlLabel:"ipk direct link (https)",stageUrlBtn:"Step 1: download via selected egress",
+confirmStageBtn:"Step 2: confirm installing this ipk",uploadTitle:"Upload ipk for offline install",uploadBtn:"Upload and verify",confirmUploadBtn:"Confirm installing uploaded ipk",
+taskLogTitle:"Task Log",noTask:"No task",cancelBtn:"Cancel current operation",selectFileFirst:"Select an ipk file first",
+version:"Version",arch:"architecture",optFree:"/opt free",optTotal:"of",feeds:"Feeds:",noFeeds:"(no feed config found)",
+catalogMeta:"Catalog dated {date} · source {source} · {count} entries · this router: {arch}",catalogSourceDownloaded:"downloaded update",catalogSourceEmbedded:"built-in",
+catalogLoadFail:"Failed to load catalog: {err}",methodFeed:"Official feed",methodThirdparty:"Third-party feed",methodIpk:"ipk link",methodScript:"Script/link",
+badgeArchUnsupported:"Unsupported arch",badgeInstalled:"Installed {ver}",badgeUpgradable:"Upgradable {from} → {to}",badgeNotInstalled:"Not installed",badgeUnknown:"Status unknown",
+noMatch:"No matching entries",pkgWord:"Packages",archWord:"Architectures",homepage:"Project homepage",noteWord:"Note",archUnsupportedNote:"This entry does not support this router's architecture",
+scriptNote:"Script-based installs are not run in one click; read the project docs and install manually: ",installVia:"Install via selected egress",upgradeVia:"Upgrade via selected egress",
+feedInstallBtn:"Review feed config and install",ipkDownloadBtn:"Download ipk via selected egress (two-step)",
+confirmRiskInstall:"[{name}] Note:\n{risk}\n\nInstall {pkgs} via the currently selected egress?",
+previewFeed:"[{name}] Feed config to be written:\n{path}\n{content}\nSource: {source}\nPackages: {pkgs}",
+feedConfDiffers:"\n\nA different config with the same name already exists and will not be overwritten. Review that file manually first.",
+feedConfSame:"\n(Config already exists and matches; it will not be rewritten.)",riskSuffix:"\n\nNote: {risk}",
+confirmFeedInstall:"\n\nWrite it and install via the currently selected egress?",
+previewIpk:"[{name}] The ipk will be downloaded via the currently selected egress:\n{url}\nSource: {source}",
+confirmIpkDownload:"\n\nThe SHA256 will be shown after download; installation needs a second confirmation. Continue?",
+stageFile:"File {name} · {size} bytes",stagePkg:"Package {pkg} {ver} ({arch})",
+taskRunning:"Running: {action}",taskDone:"Done: {action}",taskFailed:"Failed: {action} {err}"},
+ru:{title:"opkg-via · Выход для Entware",subtitle:"Выберите интерфейс выхода только для этой установки/обновления; после завершения выход по умолчанию восстанавливается автоматически, разделение трафика роутера не меняется.",
+login:"Войти",passwordLabel:"Пароль администратора (первый раз: см. /opt/etc/opkg-via/initial-password)",status:"Состояние",logout:"Выйти",loading:"Загрузка…",
+egressTitle:"Выход для этой операции (только один раз; затем восстанавливается по умолчанию)",egressMode:"Режим выхода",modeDefault:"Выход по умолчанию (без обхода)",
+modeIface:"Указанный интерфейс (WireGuard/AWG/OpenVPN/PPPoE/WAN)",modeProxy:"Локальный прокси (mixed-порт sing-box/mihomo, Keenetic Proxy)",
+iface:"Интерфейс",proxyLabel:"Адрес прокси (socks5://127.0.0.1:1080 или http://127.0.0.1:1080)",dnsLabel:"Свой DNS (режим интерфейса, через запятую, необязательно)",
+probeTarget:"Цель предварительной проверки",allowInsecure:"Разрешить непроверенный сертификат для этой операции (не рекомендуется)",skipUpdate:"Пропустить opkg update",probeBtn:"Проверка выхода",probing:"Проверка…",
+probePass:"Проверка пройдена",probeFail:"Проверка не пройдена",egressWord:"выход",sourceAddr:"источник",resolvedIP:"разрешённый IP",
+packagesTitle:"Репозитории и пакеты",updateBtn:"Обновить репозитории",upgradeAllBtn:"Обновить всё",listUpgradableBtn:"Показать доступные обновления",listInstalledBtn:"Показать установленные",
+installPkgsLabel:"Пакеты для установки (через пробел)",upgradePkgsLabel:"Пакеты для обновления (через пробел)",installBtn:"Установить",upgradeBtn:"Обновить выбранные",
+reading:"Чтение…",none:"(нет)",confirmUpgradeAll:"Обновить все установленные пакеты?",
+catalogTitle:"Каталог популярных плагинов",search:"Поиск",searchPh:"Название / описание / пакет",category:"Категория",allCategories:"Все категории",
+catalogRefreshBtn:"Обновить состояние",catalogUpdateBtn:"Обновить каталог через выбранный выход",
+urlTitle:"Установка ipk по URL (подтверждение в два шага)",urlLabel:"Прямая ссылка на ipk (https)",stageUrlBtn:"Шаг 1: скачать через выбранный выход",
+confirmStageBtn:"Шаг 2: подтвердить установку этого ipk",uploadTitle:"Загрузить ipk для офлайн-установки",uploadBtn:"Загрузить и проверить",confirmUploadBtn:"Подтвердить установку загруженного ipk",
+taskLogTitle:"Журнал задачи",noTask:"Нет задачи",cancelBtn:"Отменить текущую операцию",selectFileFirst:"Сначала выберите файл ipk",
+version:"Версия",arch:"архитектура",optFree:"/opt свободно",optTotal:"из",feeds:"Репозитории:",noFeeds:"(конфигурация репозиториев не найдена)",
+catalogMeta:"Каталог от {date} · источник: {source} · записей: {count} · этот роутер: {arch}",catalogSourceDownloaded:"скачанное обновление",catalogSourceEmbedded:"встроенный",
+catalogLoadFail:"Не удалось загрузить каталог: {err}",methodFeed:"Официальный репозиторий",methodThirdparty:"Сторонний репозиторий",methodIpk:"Ссылка на ipk",methodScript:"Скрипт/ссылка",
+badgeArchUnsupported:"Архитектура не поддерживается",badgeInstalled:"Установлено {ver}",badgeUpgradable:"Есть обновление {from} → {to}",badgeNotInstalled:"Не установлено",badgeUnknown:"Состояние неизвестно",
+noMatch:"Нет подходящих записей",pkgWord:"Пакеты",archWord:"Архитектуры",homepage:"Страница проекта",noteWord:"Внимание",archUnsupportedNote:"Эта запись не поддерживает архитектуру этого роутера",
+scriptNote:"Установка скриптом не запускается в один клик; прочитайте документацию проекта и установите вручную: ",installVia:"Установить через выбранный выход",upgradeVia:"Обновить через выбранный выход",
+feedInstallBtn:"Просмотреть конфигурацию feed и установить",ipkDownloadBtn:"Скачать ipk через выбранный выход (два шага)",
+confirmRiskInstall:"[{name}] Внимание:\n{risk}\n\nУстановить {pkgs} через текущий выбранный выход?",
+previewFeed:"[{name}] Будет записана конфигурация feed:\n{path}\n{content}\nИсточник: {source}\nПакеты: {pkgs}",
+feedConfDiffers:"\n\nУже существует другая конфигурация с тем же именем; она не будет перезаписана. Сначала проверьте этот файл вручную.",
+feedConfSame:"\n(Конфигурация уже существует и совпадает; повторно записываться не будет.)",riskSuffix:"\n\nВнимание: {risk}",
+confirmFeedInstall:"\n\nЗаписать её и установить через текущий выбранный выход?",
+previewIpk:"[{name}] ipk будет скачан через текущий выбранный выход:\n{url}\nИсточник: {source}",
+confirmIpkDownload:"\n\nПосле загрузки будет показан SHA256; для установки потребуется второе подтверждение. Продолжить?",
+stageFile:"Файл {name} · {size} байт",stagePkg:"Пакет {pkg} {ver} ({arch})",
+taskRunning:"Выполняется: {action}",taskDone:"Готово: {action}",taskFailed:"Ошибка: {action} {err}"}
+};
+function detectLang(){
+  const saved=localStorage.getItem("opkg-via-lang");
+  if(saved==="zh"||saved==="en"||saved==="ru")return saved;
+  const nav=(navigator.language||"").toLowerCase();
+  if(nav.startsWith("zh"))return "zh";
+  if(nav.startsWith("ru"))return "ru";
+  return "en";
+}
+let lang=detectLang();
+function t(key,vars){
+  let s=(I18N[lang]&&I18N[lang][key])||I18N.zh[key]||key;
+  if(vars)for(const k in vars)s=s.split("{"+k+"}").join(vars[k]);
+  return s;
+}
 let csrf="", pollTimer=null, logSince=0, stagingId="", uploadId="", resetForTask="", stagedForTask="";
 const $=id=>document.getElementById(id);
+function applyLang(){
+  document.documentElement.lang={zh:"zh-CN",en:"en",ru:"ru"}[lang];
+  document.title=t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  $("catalogSearch").placeholder=t("searchPh");
+  if($("status").dataset.loaded!=="1")$("status").textContent=t("loading");
+  if($("catalogMeta").dataset.loaded!=="1")$("catalogMeta").textContent=t("loading");
+  if($("taskState").dataset.loaded!=="1")$("taskState").textContent=t("noTask");
+}
+document.querySelectorAll(".lang-switch button").forEach(b=>b.onclick=()=>{
+  lang=b.dataset.lang;
+  localStorage.setItem("opkg-via-lang",lang);
+  applyLang();
+  if(!$("app").classList.contains("hidden")){loadStatus().catch(()=>{});loadCatalog();pollTask()}
+});
 async function api(path,opts){
-  opts=opts||{}; opts.headers=Object.assign({"Content-Type":"application/json"},opts.headers||{});
+  opts=opts||{}; opts.headers=Object.assign({"Content-Type":"application/json","X-Lang":lang},opts.headers||{});
   if(csrf&&opts.method&&opts.method!=="GET")opts.headers["X-CSRF-Token"]=csrf;
   const r=await fetch(path,opts);
   let data={}; try{data=await r.json()}catch(e){}
@@ -184,11 +319,12 @@ async function loadStatus(){
   const s=await api("/api/status");
   csrf=s.csrf||csrf;
   const mb=n=>(n/1048576).toFixed(1)+" MiB";
+  $("status").dataset.loaded="1";
   $("status").innerHTML=
-    "版本 "+s.version+" · 架构 "+s.arch+(s.opkg_arch?"（opkg: "+s.opkg_arch+"）":"")+
-    "<br>/opt 可用 "+mb(s.disk_free)+" / 共 "+mb(s.disk_total)+
-    "<br>软件源：<br>"+(s.feeds&&s.feeds.length?s.feeds.map(escapeHtml).join("<br>"):"（未找到 feed 配置）");
-  const sel=$("ifaceSelect"); sel.innerHTML="";
+    t("version")+" "+s.version+" · "+t("arch")+" "+s.arch+(s.opkg_arch?" (opkg: "+s.opkg_arch+")":"")+
+    "<br>"+t("optFree")+" "+mb(s.disk_free)+" "+t("optTotal")+" "+mb(s.disk_total)+
+    "<br>"+t("feeds")+"<br>"+(s.feeds&&s.feeds.length?s.feeds.map(escapeHtml).join("<br>"):t("noFeeds"));
+  const sel=$("ifaceSelect"); const prev=sel.value; sel.innerHTML="";
   (s.ifaces||[]).forEach(f=>{
     const o=document.createElement("option"); o.value=f.name;
     o.textContent=f.name+" · "+f.hint+" · MTU "+f.mtu+" · "+(f.up?"up":"down")+
@@ -197,11 +333,11 @@ async function loadStatus(){
     if(!f.usable)o.disabled=true;
     sel.appendChild(o);
   });
-  // preselect first usable tunnel-looking iface for convenience, mode stays default
-  for(const o of sel.options){if(!o.disabled&&/^(nwg|wg|awg|ovpn|tun|ppp)/.test(o.value)){sel.value=o.value;break}}
+  if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+  else for(const o of sel.options){if(!o.disabled&&/^(nwg|wg|awg|ovpn|tun|ppp)/.test(o.value)){sel.value=o.value;break}}
   ifaceWarn();
 }
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 $("loginBtn").onclick=async()=>{
   try{
@@ -214,12 +350,12 @@ $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").cl
 $("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST",body:"{}"});location.reload()};
 
 $("probeBtn").onclick=async()=>{
-  $("probeResult").textContent="预检中…";
+  $("probeResult").textContent=t("probing");
   try{
     const r=await api("/api/probe",{method:"POST",body:JSON.stringify({egress:egress(),target:$("probeTarget").value})});
-    $("probeResult").innerHTML=(r.ok?'<span class="ok">预检通过</span>':'<span class="err">预检失败</span>')+
-      " 出口 "+escapeHtml(r.egress)+" · HTTP "+(r.status_code||"-")+
-      " · 源地址 "+escapeHtml(r.source_addr||"-")+" · 解析 IP "+escapeHtml(r.resolved_ip||"-")+
+    $("probeResult").innerHTML=(r.ok?'<span class="ok">'+t("probePass")+'</span>':'<span class="err">'+t("probeFail")+'</span>')+
+      " "+t("egressWord")+" "+escapeHtml(r.egress)+" · HTTP "+(r.status_code||"-")+
+      " · "+t("sourceAddr")+" "+escapeHtml(r.source_addr||"-")+" · "+t("resolvedIP")+" "+escapeHtml(r.resolved_ip||"-")+
       " · "+r.elapsed_ms+"ms"+(r.error?" · "+escapeHtml(r.error):"")+
       (r.restored?"<br>"+escapeHtml(r.restored):"");
   }catch(e){$("probeResult").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
@@ -233,17 +369,17 @@ async function startTask(action,extra){
   }catch(e){alert(e.message)}
 }
 $("updateBtn").onclick=()=>startTask("update");
-$("upgradeAllBtn").onclick=()=>{if(confirm("确认升级全部已安装包？"))startTask("upgrade-all")};
+$("upgradeAllBtn").onclick=()=>{if(confirm(t("confirmUpgradeAll")))startTask("upgrade-all")};
 $("installBtn").onclick=()=>startTask("install",{packages:$("installPkgs").value.split(/\s+/).filter(Boolean)});
 $("upgradeBtn").onclick=()=>startTask("upgrade",{packages:$("upgradePkgs").value.split(/\s+/).filter(Boolean)});
 $("cancelBtn").onclick=async()=>{try{await api("/api/task/cancel",{method:"POST",body:"{}"})}catch(e){alert(e.message)}};
 
 async function listPkgs(kind){
-  $("pkgList").textContent="读取中…";
+  $("pkgList").textContent=t("reading");
   try{
     const r=await api("/api/packages?kind="+kind);
     const lines=(r.output||"").trim().split("\n").filter(Boolean);
-    $("pkgList").innerHTML=lines.length?("<table>"+lines.map(l=>"<tr><td>"+escapeHtml(l)+"</td></tr>").join("")+"</table>"):"（无）";
+    $("pkgList").innerHTML=lines.length?("<table>"+lines.map(l=>"<tr><td>"+escapeHtml(l)+"</td></tr>").join("")+"</table>"):t("none");
   }catch(e){$("pkgList").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
 }
 $("listUpgradableBtn").onclick=()=>listPkgs("upgradable");
@@ -256,10 +392,10 @@ $("stageUrlBtn").onclick=async()=>{
 $("confirmStageBtn").onclick=()=>startTask("install-staged",{staging_id:stagingId});
 $("uploadBtn").onclick=async()=>{
   const f=$("uploadFile").files[0];
-  if(!f){alert("先选择 ipk 文件");return}
+  if(!f){alert(t("selectFileFirst"));return}
   const fd=new FormData(); fd.append("file",f);
   try{
-    const r=await fetch("/api/stage-upload",{method:"POST",headers:{"X-CSRF-Token":csrf},body:fd});
+    const r=await fetch("/api/stage-upload",{method:"POST",headers:{"X-CSRF-Token":csrf,"X-Lang":lang},body:fd});
     const data=await r.json();
     if(!r.ok)throw new Error(data.error||("HTTP "+r.status));
     uploadId=data.id;
@@ -269,8 +405,8 @@ $("uploadBtn").onclick=async()=>{
 };
 $("confirmUploadBtn").onclick=()=>startTask("install-staged",{staging_id:uploadId});
 function stageText(d){
-  return "文件 "+escapeHtml(d.filename)+" · "+d.size+" 字节<br>SHA256 "+escapeHtml(d.sha256)+
-    "<br>包 "+escapeHtml(d.info.package)+" "+escapeHtml(d.info.version)+"（"+escapeHtml(d.info.architecture)+"）"+
+  return escapeHtml(t("stageFile",{name:d.filename,size:d.size}))+"<br>SHA256 "+escapeHtml(d.sha256)+
+    "<br>"+escapeHtml(t("stagePkg",{pkg:d.info.package,ver:d.info.version,arch:d.info.architecture}))+
     (d.info.description?"<br>"+escapeHtml(d.info.description):"");
 }
 
@@ -280,40 +416,44 @@ async function loadCatalog(){
   try{
     const r=await api("/api/catalog");
     catalogEntries=r.entries||[];
-    $("catalogMeta").textContent="清单日期 "+r.updated_at+" · 来源 "+(r.source==="downloaded"?"已下载更新版":"内置版")+
-      " · 共 "+catalogEntries.length+" 条 · 本机架构 "+r.arch+(r.note?" · "+r.note:"");
-    const cats=[...new Set(catalogEntries.map(e=>e.category))];
+    $("catalogMeta").dataset.loaded="1";
+    $("catalogMeta").textContent=t("catalogMeta",{date:r.updated_at,
+      source:t(r.source==="downloaded"?"catalogSourceDownloaded":"catalogSourceEmbedded"),
+      count:catalogEntries.length,arch:r.arch})+(r.note?" · "+r.note:"");
+    const cats=[];const seen={};
+    catalogEntries.forEach(e=>{if(!seen[e.category_id]){seen[e.category_id]=e.category;cats.push([e.category_id,e.category])}});
     const sel=$("catalogCategory"); const cur=sel.value;
-    sel.innerHTML='<option value="">全部分类</option>'+cats.map(c=>'<option>'+escapeHtml(c)+'</option>').join("");
+    sel.innerHTML='<option value="">'+escapeHtml(t("allCategories"))+'</option>'+
+      cats.map(c=>'<option value="'+escapeHtml(c[0])+'">'+escapeHtml(c[1])+'</option>').join("");
     sel.value=cur;
     renderCatalog();
-  }catch(e){$("catalogMeta").innerHTML='<span class="err">清单加载失败: '+escapeHtml(e.message)+"</span>"}
+  }catch(e){$("catalogMeta").innerHTML='<span class="err">'+escapeHtml(t("catalogLoadFail",{err:e.message}))+"</span>"}
 }
-function methodLabel(m){return {"feed":"官方源","thirdparty-feed":"第三方源","ipk-url":"ipk 直链","script-link":"脚本/链接"}[m]||m}
+function methodLabel(m){return {"feed":t("methodFeed"),"thirdparty-feed":t("methodThirdparty"),"ipk-url":t("methodIpk"),"script-link":t("methodScript")}[m]||m}
 function statusBadge(e){
-  if(!e.arch_supported)return '<span class="badge">架构不支持</span>';
-  if(e.status==="installed")return '<span class="badge installed">已装 '+(e.installed_version||"")+'</span>';
-  if(e.status==="upgradable")return '<span class="badge upgradable">可升级 '+(e.installed_version||"")+" → "+(e.upgradable_version||"")+'</span>';
-  if(e.status==="not-installed")return '<span class="badge">未装</span>';
-  return '<span class="badge">状态未知</span>';
+  if(!e.arch_supported)return '<span class="badge">'+t("badgeArchUnsupported")+'</span>';
+  if(e.status==="installed")return '<span class="badge installed">'+escapeHtml(t("badgeInstalled",{ver:e.installed_version||""}))+'</span>';
+  if(e.status==="upgradable")return '<span class="badge upgradable">'+escapeHtml(t("badgeUpgradable",{from:e.installed_version||"",to:e.upgradable_version||""}))+'</span>';
+  if(e.status==="not-installed")return '<span class="badge">'+t("badgeNotInstalled")+'</span>';
+  return '<span class="badge">'+t("badgeUnknown")+'</span>';
 }
 function renderCatalog(){
   const q=$("catalogSearch").value.trim().toLowerCase(), cat=$("catalogCategory").value;
-  const list=catalogEntries.filter(e=>(!cat||e.category===cat)&&
+  const list=catalogEntries.filter(e=>(!cat||e.category_id===cat)&&
     (!q||(e.name+" "+e.description+" "+(e.packages||[]).join(" ")+" "+e.category).toLowerCase().includes(q)));
-  if(!list.length){$("catalogList").innerHTML='<p class="small">没有匹配的条目</p>';return}
+  if(!list.length){$("catalogList").innerHTML='<p class="small">'+t("noMatch")+'</p>';return}
   let html="",lastCat="";
   for(const e of list){
-    if(e.category!==lastCat){html+='<h3 style="font-size:13px;margin:12px 0 6px">'+escapeHtml(e.category)+"</h3>";lastCat=e.category}
+    if(e.category_id!==lastCat){html+='<h3 style="font-size:13px;margin:12px 0 6px">'+escapeHtml(e.category)+"</h3>";lastCat=e.category_id}
     const dis=!e.arch_supported;
     html+='<div class="cat-item'+(dis?" disabled":"")+'"><span class="cat-name">'+escapeHtml(e.name)+"</span>"+
       '<span class="badge">'+methodLabel(e.method)+"</span>"+statusBadge(e)+
       '<p class="cat-desc">'+escapeHtml(e.description)+"</p>"+
-      '<p class="cat-meta">'+(e.packages?"包: "+escapeHtml(e.packages.join(" "))+" · ":"")+
-      (e.size_hint?escapeHtml(e.size_hint)+" · ":"")+"架构: "+escapeHtml(e.architectures.join("/"))+
-      (e.homepage?' · <a href="'+escapeHtml(e.homepage)+'" target="_blank" rel="noopener">项目主页</a>':"")+"</p>"+
-      (e.risk?'<p class="warn">注意: '+escapeHtml(e.risk)+"</p>":"")+
-      (dis?'<p class="warn">本机架构不支持此条目</p>':catalogButton(e))+
+      '<p class="cat-meta">'+(e.packages?t("pkgWord")+": "+escapeHtml(e.packages.join(" "))+" · ":"")+
+      (e.size_hint?escapeHtml(e.size_hint)+" · ":"")+t("archWord")+": "+escapeHtml(e.architectures.join("/"))+
+      (e.homepage?' · <a href="'+escapeHtml(e.homepage)+'" target="_blank" rel="noopener">'+t("homepage")+'</a>':"")+"</p>"+
+      (e.risk?'<p class="warn">'+t("noteWord")+': '+escapeHtml(e.risk)+"</p>":"")+
+      (dis?'<p class="warn">'+t("archUnsupportedNote")+'</p>':catalogButton(e))+
       "</div>";
   }
   $("catalogList").innerHTML=html;
@@ -321,15 +461,15 @@ function renderCatalog(){
 }
 function catalogButton(e){
   if(e.method==="script-link")
-    return '<p class="small">脚本类安装不一键执行，请阅读项目文档后手动安装：<a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>";
-  const label=e.method==="feed"?(e.status==="upgradable"?"经所选出口升级":"经所选出口安装"):
-    e.method==="thirdparty-feed"?"查看 feed 配置并安装":"经所选出口下载 ipk（两步确认）";
+    return '<p class="small">'+t("scriptNote")+'<a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>";
+  const label=e.method==="feed"?(e.status==="upgradable"?t("upgradeVia"):t("installVia")):
+    e.method==="thirdparty-feed"?t("feedInstallBtn"):t("ipkDownloadBtn");
   return '<button data-cat-install="'+escapeHtml(e.id)+'">'+label+"</button>";
 }
 async function catalogInstall(id){
   const e=catalogEntries.find(x=>x.id===id); if(!e)return;
   if(e.method==="feed"){
-    if(e.risk&&!confirm("【"+e.name+"】注意:\n"+e.risk+"\n\n确认经当前所选出口安装 "+(e.packages||[]).join(" ")+"？"))return;
+    if(e.risk&&!confirm(t("confirmRiskInstall",{name:e.name,risk:e.risk,pkgs:(e.packages||[]).join(" ")})))return;
     await startTask("catalog-install",{catalog_id:id});
     return;
   }
@@ -338,17 +478,16 @@ async function catalogInstall(id){
   try{p=await api("/api/catalog/preview",{method:"POST",body:JSON.stringify({catalog_id:id})})}
   catch(err){alert(err.message);return}
   if(e.method==="thirdparty-feed"){
-    let msg="【"+e.name+"】将写入 feed 配置:\n"+p.conf_path+"\n"+p.conf_content+
-      "\n来源: "+(p.source||"")+"\n包: "+(p.packages||[]).join(" ");
-    if(p.conf_exists&&!p.conf_same){alert(msg+"\n\n已存在不同的同名配置，不会覆盖。请手动核对该文件后再处理。");return}
-    if(p.conf_exists)msg+="\n（配置已存在且一致，不重复写入）";
-    if(e.risk)msg+="\n\n注意: "+e.risk;
-    if(!confirm(msg+"\n\n确认写入并经当前所选出口安装？"))return;
+    let msg=t("previewFeed",{name:e.name,path:p.conf_path,content:p.conf_content,source:p.source||"",pkgs:(p.packages||[]).join(" ")});
+    if(p.conf_exists&&!p.conf_same){alert(msg+t("feedConfDiffers"));return}
+    if(p.conf_exists)msg+=t("feedConfSame");
+    if(e.risk)msg+=t("riskSuffix",{risk:e.risk});
+    if(!confirm(msg+t("confirmFeedInstall")))return;
     await startTask("catalog-install",{catalog_id:id,confirm_feed:true});
   }else{
-    let msg="【"+e.name+"】将经当前所选出口下载 ipk:\n"+p.url+"\n来源: "+(p.source||"");
-    if(e.risk)msg+="\n\n注意: "+e.risk;
-    if(!confirm(msg+"\n\n下载后会显示 SHA256，需再次确认才安装。继续？"))return;
+    let msg=t("previewIpk",{name:e.name,url:p.url,source:p.source||""});
+    if(e.risk)msg+=t("riskSuffix",{risk:e.risk});
+    if(!confirm(msg+t("confirmIpkDownload")))return;
     stagingId="";$("confirmStageBtn").classList.add("hidden");
     await startTask("catalog-install",{catalog_id:id});
   }
@@ -363,34 +502,36 @@ async function pollTask(){
   try{
     const r=await api("/api/task?since="+logSince);
     if(r.task){
-      const t=r.task;
-      if(t.lines&&t.lines.length){
-        $("log").textContent+=t.lines.join("\n")+"\n";
+      const tk=r.task;
+      if(tk.lines&&tk.lines.length){
+        $("log").textContent+=tk.lines.join("\n")+"\n";
         $("log").scrollTop=$("log").scrollHeight;
       }
       logSince=r.next;
-      $("taskState").textContent=t.running?("进行中: "+t.action):
-        (t.success?("已完成: "+t.action):("失败: "+t.action+" "+(t.error||"")))+
-        (t.restored?" · "+t.restored:"");
-      $("cancelBtn").classList.toggle("hidden",!t.running);
-      if(!t.running&&t.staging_id&&(t.action==="stage-url"||t.action==="catalog-install")&&stagedForTask!==t.id){
-        stagedForTask=t.id;
-        stagingId=t.staging_id;
+      $("taskState").dataset.loaded="1";
+      $("taskState").textContent=(tk.running?t("taskRunning",{action:tk.action}):
+        (tk.success?t("taskDone",{action:tk.action}):t("taskFailed",{action:tk.action,err:tk.error||""})))+
+        (tk.restored?" · "+tk.restored:"");
+      $("cancelBtn").classList.toggle("hidden",!tk.running);
+      if(!tk.running&&tk.staging_id&&(tk.action==="stage-url"||tk.action==="catalog-install")&&stagedForTask!==tk.id){
+        stagedForTask=tk.id;
+        stagingId=tk.staging_id;
         const s=await api("/api/staging?id="+encodeURIComponent(stagingId));
         $("stageInfo").innerHTML=stageText(s);
         $("confirmStageBtn").classList.remove("hidden");
       }
-      if(!t.running&&logSince>0&&resetForTask!==t.id){
+      if(!tk.running&&logSince>0&&resetForTask!==tk.id){
         // Temporary selection semantics: selector returns to default once.
-        resetForTask=t.id;
+        resetForTask=tk.id;
         resetEgress();
         loadStatus().catch(()=>{}); loadCatalog();
       }
-      if(t.running){pollTimer=setTimeout(pollTask,1000);return}
+      if(tk.running){pollTimer=setTimeout(pollTask,1000);return}
     }
   }catch(e){/* not logged in yet */}
   pollTimer=setTimeout(pollTask,3000);
 }
+applyLang();
 // Try existing session.
 (async()=>{
   try{await loadStatus();loadCatalog();$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");pollTask()}

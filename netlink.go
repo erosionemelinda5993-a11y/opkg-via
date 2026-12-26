@@ -123,7 +123,7 @@ func nlTalk(reqType uint16, flags uint16, body []byte) ([]nlMessage, error) {
 		for len(data) >= 16 {
 			length := int(binary.LittleEndian.Uint32(data[0:4]))
 			if length < 16 || length > len(data) {
-				return nil, errors.New("netlink 响应长度不合法")
+				return nil, errors.New(tr("netlink_bad_len"))
 			}
 			typ := binary.LittleEndian.Uint16(data[4:6])
 			mflags := binary.LittleEndian.Uint16(data[6:8])
@@ -246,7 +246,7 @@ func addOIFRule(priority, table uint32, oif string) error {
 	_, err := nlTalk(rtmNewRule, nlmFRequest|nlmFAck|nlmFCreate|nlmFExcl,
 		ruleBody(priority, table, oif))
 	if err != nil {
-		return fmt.Errorf("添加临时 oif 规则失败: %w", err)
+		return fmt.Errorf(tr("add_oif_fail"), err)
 	}
 	return nil
 }
@@ -257,7 +257,7 @@ func delOIFRule(priority, table uint32, oif string) error {
 		if errors.Is(err, syscall.ENOENT) {
 			return nil
 		}
-		return fmt.Errorf("删除临时 oif 规则失败: %w", err)
+		return fmt.Errorf(tr("del_oif_fail"), err)
 	}
 	return nil
 }
@@ -288,7 +288,7 @@ func addDefaultRoute(table uint32, oifIndex int, gateway, prefSrc net.IP) error 
 	_, err := nlTalk(rtmNewRoute, nlmFRequest|nlmFAck|nlmFCreate|nlmFExcl,
 		routeBody(table, oifIndex, gateway, prefSrc))
 	if err != nil {
-		return fmt.Errorf("添加临时默认路由失败: %w", err)
+		return fmt.Errorf(tr("add_route_fail"), err)
 	}
 	return nil
 }
@@ -300,7 +300,7 @@ func delDefaultRoute(table uint32, oifIndex int, gateway, prefSrc net.IP) error 
 		if errors.Is(err, syscall.ESRCH) || errors.Is(err, syscall.ENOENT) {
 			return nil
 		}
-		return fmt.Errorf("删除临时默认路由失败: %w", err)
+		return fmt.Errorf(tr("del_route_fail"), err)
 	}
 	return nil
 }
@@ -339,7 +339,7 @@ func pickFreeRuleSlot() (uint32, uint32, error) {
 		}
 	}
 	if pref == 0 || table == 0 {
-		return 0, 0, errors.New("临时规则的 pref/表号范围已被占满，拒绝执行")
+		return 0, 0, errors.New(tr("rule_slot_full"))
 	}
 	return pref, table, nil
 }
@@ -465,14 +465,14 @@ func removeTempRoute(st *tempRouteState) error {
 	if rules, err := dumpRules(); err == nil {
 		for _, r := range rules {
 			if r.Priority == st.Priority && r.Table == st.Table && r.OIFName == st.Iface {
-				return fmt.Errorf("临时 oif 规则仍存在 (pref %d table %d oif %s)", st.Priority, st.Table, st.Iface)
+				return fmt.Errorf(tr("oif_rule_remains"), st.Priority, st.Table, st.Iface)
 			}
 		}
 	}
 	if routes, err := dumpRoutes(); err == nil {
 		for _, r := range routes {
 			if r.Table == st.Table && r.DstLen == 0 && oifIndex > 0 && r.OIF == oifIndex {
-				return fmt.Errorf("临时默认路由仍存在 (table %d dev %s)", st.Table, st.Iface)
+				return fmt.Errorf(tr("temp_route_remains"), st.Table, st.Iface)
 			}
 		}
 	}
@@ -490,13 +490,13 @@ func cleanupStaleState() (string, error) {
 		return "", err
 	}
 	if !isStaleState(st, os.Getpid(), ownerAlive) {
-		return fmt.Sprintf("临时规则由运行中的进程 PID %d 持有，未清理", st.PID), nil
+		return fmt.Sprintf(tr("temp_rule_held"), st.PID), nil
 	}
 	if err := removeTempRoute(st); err != nil {
 		return "", err
 	}
 	_ = os.Remove(stateFilePath())
-	return fmt.Sprintf("已清理残留临时规则（网口 %s，pref %d，表 %d），已恢复默认",
+	return fmt.Sprintf(tr("temp_rule_cleaned"),
 		st.Iface, st.Priority, st.Table), nil
 }
 
@@ -515,11 +515,11 @@ func (s *egressSession) ensureRoute() error {
 	}
 	ifc, err := net.InterfaceByName(s.spec.Iface)
 	if err != nil {
-		return fmt.Errorf("网口 %s 不存在: %w", s.spec.Iface, err)
+		return fmt.Errorf(tr("iface_not_exist"), s.spec.Iface, err)
 	}
 	gateway := findGateway(ifc.Index)
 	if gateway == nil && !isPointToPoint(ifc) {
-		return fmt.Errorf("网口 %s 是以太网口且现有路由表中找不到它的默认网关，无法临时借道；请确认该连接已启用并「用于访问互联网」，或改用代理模式", s.spec.Iface)
+		return fmt.Errorf(tr("iface_no_gateway"), s.spec.Iface)
 	}
 	var prefSrc net.IP
 	if ip := ifaceIPv4(s.spec.Iface); ip != "" {
@@ -553,27 +553,30 @@ func (s *egressSession) ensureRoute() error {
 		return err
 	}
 	s.state = st
-	s.logf("已临时添加 oif 策略规则（pref %d，表 %d，dev %s%s），操作结束后自动删除",
+	s.logf(tr("temp_rule_added"),
 		pref, table, s.spec.Iface,
-		map[bool]string{true: "，网关 " + st.Gateway, false: ""}[gateway != nil])
+		map[bool]string{true: tr("temp_rule_gateway", st.Gateway), false: ""}[gateway != nil])
 	return nil
 }
 
-// close removes temporary kernel state and verifies restoration.
-func (s *egressSession) close() error {
+// close removes temporary kernel state and verifies restoration. It logs
+// and returns the localized "default restored" report.
+func (s *egressSession) close() (string, error) {
 	if s.state == nil {
-		s.logf("未添加临时规则，出口选择仅本次有效（已恢复默认）")
-		return nil
+		msg := tr("restored_no_rule")
+		s.logf("%s", msg)
+		return msg, nil
 	}
 	st := s.state
 	s.state = nil
 	err := removeTempRoute(st)
 	_ = os.Remove(stateFilePath())
 	if err != nil {
-		return err
+		return "", err
 	}
-	s.logf("临时 oif 规则与路由已删除并核对消失，已恢复默认")
-	return nil
+	msg := tr("temp_rule_removed")
+	s.logf("%s", msg)
+	return msg, nil
 }
 
 func isRoutingError(err error) bool {

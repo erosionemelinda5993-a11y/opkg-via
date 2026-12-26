@@ -74,10 +74,10 @@ func upgradeToHTTPS(u *url.URL) bool {
 
 func checkRedirect(req *http.Request, via []*http.Request) error {
 	if len(via) >= 10 {
-		return errors.New("重定向次数超过 10")
+		return errors.New(tr("too_many_redirects"))
 	}
 	if len(via) > 0 && via[len(via)-1].URL.Scheme == "https" && req.URL.Scheme == "http" {
-		return fmt.Errorf("拒绝 https 降级到 http 的重定向: %s", req.URL)
+		return fmt.Errorf(tr("redirect_downgrade"), req.URL)
 	}
 	return nil
 }
@@ -129,7 +129,7 @@ func newDownloader(spec EgressSpec, logf func(string, ...any)) (*downloader, err
 			}
 		}
 	default:
-		return nil, fmt.Errorf("未知出口模式 %q", spec.Mode)
+		return nil, fmt.Errorf(tr("egress_mode_unknown"), spec.Mode)
 	}
 	d.client = &http.Client{Transport: transport, CheckRedirect: checkRedirect}
 	return d, nil
@@ -143,7 +143,7 @@ func (d *downloader) dialViaIface(ctx context.Context, network, addr string) (ne
 	var ips []net.IP
 	if ip := net.ParseIP(host); ip != nil {
 		if ip.To4() == nil {
-			return nil, fmt.Errorf("网口模式暂只支持 IPv4 目标: %s", host)
+			return nil, fmt.Errorf(tr("iface_ipv4_only"), host)
 		}
 		ips = []net.IP{ip.To4()}
 	} else {
@@ -161,7 +161,7 @@ func (d *downloader) dialViaIface(ctx context.Context, network, addr string) (ne
 			d.mu.Lock()
 			d.resolved[host] = ips
 			d.mu.Unlock()
-			d.logf("DNS %s -> %v（经网口 %s）", host, ips, d.spec.Iface)
+			d.logf(tr("dns_via_iface"), host, ips, d.spec.Iface)
 		}
 	}
 	dialer := net.Dialer{Timeout: 15 * time.Second, Control: bindControl(d.spec.Iface)}
@@ -178,7 +178,7 @@ func (d *downloader) dialViaIface(ctx context.Context, network, addr string) (ne
 		d.mu.Unlock()
 		return conn, nil
 	}
-	return nil, fmt.Errorf("经网口 %s 连接 %s 失败: %w", d.spec.Iface, addr, lastErr)
+	return nil, fmt.Errorf(tr("connect_via_iface_fail"), d.spec.Iface, addr, lastErr)
 }
 
 // dialSOCKS5 implements a minimal SOCKS5 CONNECT client. The target is sent
@@ -195,7 +195,7 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 	dialer := net.Dialer{Timeout: 15 * time.Second}
 	conn, err := dialer.DialContext(ctx, "tcp", proxyURL.Host)
 	if err != nil {
-		return nil, fmt.Errorf("连接 SOCKS5 代理 %s 失败: %w", proxyURL.Host, err)
+		return nil, fmt.Errorf(tr("socks_connect_fail"), proxyURL.Host, err)
 	}
 	deadline := time.Now().Add(15 * time.Second)
 	if dl, ok := ctx.Deadline(); ok && dl.Before(deadline) {
@@ -217,16 +217,16 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 	br := bufio.NewReader(conn)
 	resp := make([]byte, 2)
 	if _, err := io.ReadFull(br, resp); err != nil {
-		return fail(fmt.Errorf("SOCKS5 握手失败: %w", err))
+		return fail(fmt.Errorf(tr("socks_handshake_fail"), err))
 	}
 	if resp[0] != 0x05 || resp[1] == 0xFF {
-		return fail(errors.New("SOCKS5 代理拒绝认证方式"))
+		return fail(errors.New(tr("socks_auth_rejected")))
 	}
 	if resp[1] == 0x02 {
 		user := proxyURL.User.Username()
 		pass, _ := proxyURL.User.Password()
 		if len(user) > 255 || len(pass) > 255 {
-			return fail(errors.New("SOCKS5 用户名/密码过长"))
+			return fail(errors.New(tr("socks_cred_too_long")))
 		}
 		auth := []byte{0x01, byte(len(user))}
 		auth = append(auth, user...)
@@ -239,7 +239,7 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 			return fail(err)
 		}
 		if resp[1] != 0x00 {
-			return fail(errors.New("SOCKS5 用户名/密码认证失败"))
+			return fail(errors.New(tr("socks_auth_fail")))
 		}
 	}
 	// CONNECT with domain address type.
@@ -250,7 +250,7 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 		req = append(req, ip.To4()...)
 	} else {
 		if len(host) > 255 {
-			return fail(errors.New("域名过长"))
+			return fail(errors.New(tr("domain_too_long")))
 		}
 		req = append(req, 0x03, byte(len(host)))
 		req = append(req, host...)
@@ -261,10 +261,10 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 	}
 	head := make([]byte, 4)
 	if _, err := io.ReadFull(br, head); err != nil {
-		return fail(fmt.Errorf("SOCKS5 CONNECT 失败: %w", err))
+		return fail(fmt.Errorf(tr("socks_connect_cmd_fail"), err))
 	}
 	if head[0] != 0x05 || head[1] != 0x00 {
-		return fail(fmt.Errorf("SOCKS5 CONNECT 被拒绝，reply=%d", head[1]))
+		return fail(fmt.Errorf(tr("socks_connect_rejected"), head[1]))
 	}
 	// Consume bound address.
 	var addrLen int
@@ -280,7 +280,7 @@ func dialSOCKS5(ctx context.Context, proxyURL *url.URL, addr string) (net.Conn, 
 	case 0x04:
 		addrLen = 16
 	default:
-		return fail(errors.New("SOCKS5 响应地址类型不合法"))
+		return fail(errors.New(tr("socks_bad_addr_type")))
 	}
 	if _, err := io.CopyN(io.Discard, br, int64(addrLen+2)); err != nil {
 		return fail(err)
@@ -312,19 +312,19 @@ type downloadResult struct {
 func (d *downloader) downloadToFile(ctx context.Context, rawURL, dest string, maxBytes int64) (*downloadResult, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil {
-		return nil, fmt.Errorf("URL 不合法: %w", err)
+		return nil, fmt.Errorf(tr("url_invalid"), err)
 	}
 	switch u.Scheme {
 	case "file":
 		return d.copyFileURL(u, dest)
 	case "ftp":
-		return nil, errors.New("不支持 ftp:// 下载")
+		return nil, errors.New(tr("ftp_unsupported"))
 	case "http", "https":
 	default:
-		return nil, fmt.Errorf("不支持的 URL scheme: %q", u.Scheme)
+		return nil, fmt.Errorf(tr("scheme_unsupported"), u.Scheme)
 	}
 	if upgradeToHTTPS(u) {
-		d.logf("已知源 %s 支持 HTTPS，已将 http 自动升为 https", u.Hostname())
+		d.logf(tr("http_upgraded_https"), u.Hostname())
 		rawURL = u.String()
 	}
 
@@ -370,7 +370,7 @@ func (d *downloader) downloadToFile(ctx context.Context, rawURL, dest string, ma
 func (d *downloader) copyFileURL(u *url.URL, dest string) (*downloadResult, error) {
 	src := u.Path
 	if u.Host != "" && u.Host != "localhost" {
-		return nil, fmt.Errorf("不支持远程 file:// 主机 %q", u.Host)
+		return nil, fmt.Errorf(tr("file_host_unsupported"), u.Host)
 	}
 	in, err := os.Open(src)
 	if err != nil {
@@ -424,7 +424,7 @@ func (d *downloader) downloadWithRetries(ctx context.Context, rawURL string, out
 			break
 		}
 		wait := time.Duration(attempt) * 2 * time.Second
-		d.logf("下载中断（第 %d 次尝试）: %v；%s 后断点续传重试", attempt, err, wait)
+		d.logf(tr("download_retry"), attempt, err, wait)
 		select {
 		case <-ctx.Done():
 			return nil, ctx.Err()
@@ -451,7 +451,7 @@ func (d *downloader) downloadOnce(ctx context.Context, rawURL string, out *os.Fi
 		// Connection errors are retryable; TLS verification errors are not.
 		var certErr *tls.CertificateVerificationError
 		if errors.As(err, &certErr) {
-			return nil, false, fmt.Errorf("TLS 证书校验失败（未启用「当次允许不校验证书」）: %w", err)
+			return nil, false, fmt.Errorf(tr("tls_verify_fail"), err)
 		}
 		return nil, true, err
 	}
@@ -461,7 +461,7 @@ func (d *downloader) downloadOnce(ctx context.Context, rawURL string, out *os.Fi
 	case http.StatusOK:
 		if offset > 0 {
 			// Server ignored Range: restart from scratch.
-			d.logf("服务器不支持断点续传，从头下载")
+			d.logf(tr("server_no_resume"))
 			if err := out.Truncate(0); err != nil {
 				return nil, false, err
 			}
@@ -480,7 +480,7 @@ func (d *downloader) downloadOnce(ctx context.Context, rawURL string, out *os.Fi
 			}
 		}
 		if start != offset {
-			return nil, true, fmt.Errorf("Content-Range 起点 %d 与本地已下载 %d 不一致", start, offset)
+			return nil, true, fmt.Errorf(tr("content_range_mismatch"), start, offset)
 		}
 	case http.StatusRequestedRangeNotSatisfiable:
 		// Already complete? Caller (opkg) verifies checksum anyway.
@@ -495,7 +495,7 @@ func (d *downloader) downloadOnce(ctx context.Context, rawURL string, out *os.Fi
 	}
 
 	if maxBytes > 0 && resp.ContentLength > 0 && offset+resp.ContentLength > maxBytes {
-		return nil, false, fmt.Errorf("文件过大（>%d 字节上限）", maxBytes)
+		return nil, false, fmt.Errorf(tr("file_too_large"), maxBytes)
 	}
 
 	written, err := copyWithStallTimeout(reqCtx, cancel, out, resp.Body, 45*time.Second, maxBytes-offset)
@@ -504,7 +504,7 @@ func (d *downloader) downloadOnce(ctx context.Context, rawURL string, out *os.Fi
 	}
 	total := offset + written
 	if resp.ContentLength >= 0 && written != resp.ContentLength {
-		return nil, true, fmt.Errorf("下载不完整: 得到 %d 字节，期望 %d", written, resp.ContentLength)
+		return nil, true, fmt.Errorf(tr("download_incomplete"), written, resp.ContentLength)
 	}
 	d.mu.Lock()
 	src, ip := d.lastSrc, d.lastIP
@@ -551,12 +551,12 @@ func copyWithStallTimeout(ctx context.Context, cancel context.CancelFunc, dst io
 			return total, ctx.Err()
 		case <-timer.C:
 			cancel()
-			return total, fmt.Errorf("下载停滞超过 %s，已中断", stallTimeout)
+			return total, fmt.Errorf(tr("download_stalled"), stallTimeout)
 		case c := <-ch:
 			if len(c.data) > 0 {
 				if maxBytes > 0 && total+int64(len(c.data)) > maxBytes {
 					cancel()
-					return total, fmt.Errorf("文件超过大小上限 %d 字节", maxBytes)
+					return total, fmt.Errorf(tr("file_over_limit"), maxBytes)
 				}
 				if _, err := dst.Write(c.data); err != nil {
 					cancel()
@@ -599,7 +599,7 @@ func (d *downloader) probe(ctx context.Context, target string) probeResult {
 	res := probeResult{Target: target, Egress: d.spec.describe()}
 	u, err := url.Parse(target)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") {
-		res.Error = "探测目标应为 http(s) URL"
+		res.Error = tr("probe_target_scheme")
 		res.ElapsedMS = time.Since(start).Milliseconds()
 		return res
 	}

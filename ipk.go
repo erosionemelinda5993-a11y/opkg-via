@@ -31,7 +31,7 @@ func validateIPK(path string) (*ipkInfo, error) {
 	defer f.Close()
 	head := make([]byte, 8)
 	if _, err := io.ReadFull(f, head); err != nil {
-		return nil, errors.New("文件太小，不是 ipk")
+		return nil, errors.New(tr("ipk_too_small"))
 	}
 	if _, err := f.Seek(0, io.SeekStart); err != nil {
 		return nil, err
@@ -41,30 +41,30 @@ func validateIPK(path string) (*ipkInfo, error) {
 	}
 	gz, err := gzip.NewReader(f)
 	if err != nil {
-		return nil, fmt.Errorf("不是 ipk（gzip 头不合法）: %w", err)
+		return nil, fmt.Errorf(tr("ipk_bad_gzip"), err)
 	}
 	defer gz.Close()
-	tr := tar.NewReader(gz)
+	tarR := tar.NewReader(gz)
 	var haveDebian, haveControl, haveData bool
 	var controlData []byte
 	for {
-		hdr, err := tr.Next()
+		hdr, err := tarR.Next()
 		if err == io.EOF {
 			break
 		}
 		if err != nil {
-			return nil, fmt.Errorf("ipk tar 结构损坏: %w", err)
+			return nil, fmt.Errorf(tr("ipk_tar_broken"), err)
 		}
 		name := strings.TrimPrefix(hdr.Name, "./")
 		switch name {
 		case "debian-binary":
-			data, err := io.ReadAll(io.LimitReader(tr, 64))
+			data, err := io.ReadAll(io.LimitReader(tarR, 64))
 			if err != nil || strings.TrimSpace(string(data)) != "2.0" {
-				return nil, errors.New("ipk debian-binary 内容不是 2.0")
+				return nil, errors.New(tr("ipk_debian_binary"))
 			}
 			haveDebian = true
 		case "control.tar.gz":
-			data, err := io.ReadAll(io.LimitReader(tr, 4<<20))
+			data, err := io.ReadAll(io.LimitReader(tarR, 4<<20))
 			if err != nil {
 				return nil, err
 			}
@@ -72,17 +72,17 @@ func validateIPK(path string) (*ipkInfo, error) {
 			haveControl = true
 		case "data.tar.gz", "data.tar.xz", "data.tar.zst":
 			haveData = true
-			if _, err := io.Copy(io.Discard, tr); err != nil {
+			if _, err := io.Copy(io.Discard, tarR); err != nil {
 				return nil, err
 			}
 		default:
-			if _, err := io.Copy(io.Discard, tr); err != nil {
+			if _, err := io.Copy(io.Discard, tarR); err != nil {
 				return nil, err
 			}
 		}
 	}
 	if !haveDebian || !haveControl || !haveData {
-		return nil, fmt.Errorf("ipk 结构不完整（debian-binary=%v control=%v data=%v）",
+		return nil, fmt.Errorf(tr("ipk_incomplete"),
 			haveDebian, haveControl, haveData)
 	}
 	return parseControlTarGz(controlData)
@@ -104,7 +104,7 @@ func validateIPKAr(f *os.File) (*ipkInfo, error) {
 		name = strings.TrimSuffix(name, "/")
 		var size int64
 		if _, err := fmt.Sscanf(strings.TrimSpace(string(hdr[48:58])), "%d", &size); err != nil {
-			return nil, errors.New("ar 头不合法")
+			return nil, errors.New(tr("ipk_ar_header"))
 		}
 		data := make([]byte, size)
 		if _, err := io.ReadFull(f, data); err != nil {
@@ -123,7 +123,7 @@ func validateIPKAr(f *os.File) (*ipkInfo, error) {
 		}
 	}
 	if !haveDebian || !haveData || controlData == nil {
-		return nil, errors.New("ipk (ar) 结构不完整")
+		return nil, errors.New(tr("ipk_ar_incomplete"))
 	}
 	return parseControlTarGz(controlData)
 }
@@ -139,25 +139,25 @@ func parseControlTarGz(data []byte) (*ipkInfo, error) {
 }
 
 func parseControlTar(r io.Reader) (*ipkInfo, error) {
-	tr := tar.NewReader(r)
+	tarR := tar.NewReader(r)
 	for {
-		hdr, err := tr.Next()
+		hdr, err := tarR.Next()
 		if err == io.EOF {
 			break
 		}
 		if err != nil {
-			return nil, fmt.Errorf("control.tar 损坏: %w", err)
+			return nil, fmt.Errorf(tr("control_tar_broken"), err)
 		}
 		name := strings.TrimPrefix(hdr.Name, "./")
 		if name == "control" {
-			data, err := io.ReadAll(io.LimitReader(tr, 256<<10))
+			data, err := io.ReadAll(io.LimitReader(tarR, 256<<10))
 			if err != nil {
 				return nil, err
 			}
 			return parseControlFields(string(data))
 		}
 	}
-	return nil, errors.New("control.tar 中没有 control 文件")
+	return nil, errors.New(tr("control_missing"))
 }
 
 func parseControlFields(text string) (*ipkInfo, error) {
@@ -183,10 +183,10 @@ func parseControlFields(text string) (*ipkInfo, error) {
 		}
 	}
 	if info.Package == "" || info.Version == "" || info.Architecture == "" {
-		return nil, errors.New("control 缺少 Package/Version/Architecture 字段")
+		return nil, errors.New(tr("control_fields_missing"))
 	}
 	if !packageNameRe.MatchString(info.Package) {
-		return nil, fmt.Errorf("control 中包名不合法: %q", info.Package)
+		return nil, fmt.Errorf(tr("control_pkg_invalid"), info.Package)
 	}
 	return info, nil
 }
@@ -255,11 +255,11 @@ func stageFile(srcPath, filename string) (*stagingInfo, error) {
 
 func findStaging(id string) (*stagingInfo, error) {
 	if len(id) != 16 {
-		return nil, errors.New("staging id 不合法")
+		return nil, errors.New(tr("staging_id_invalid"))
 	}
 	for _, c := range id {
 		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
-			return nil, errors.New("staging id 不合法")
+			return nil, errors.New(tr("staging_id_invalid"))
 		}
 	}
 	entries, err := os.ReadDir(stagingDir())
@@ -283,7 +283,7 @@ func findStaging(id string) (*stagingInfo, error) {
 			}, nil
 		}
 	}
-	return nil, errors.New("找不到待确认的 ipk（可能已过期）")
+	return nil, errors.New(tr("staging_not_found"))
 }
 
 // --- interface listing ---
@@ -318,30 +318,30 @@ func listIfaces() []ifaceInfo {
 		name := ifc.Name
 		switch {
 		case name == "lo":
-			info.Hint, info.Warning, info.Usable = "回环", "回环口不能出网，不要选", false
+			info.Hint, info.Warning, info.Usable = tr("iface_hint_loopback"), tr("iface_warn_loopback"), false
 		case name == "br0" || strings.HasPrefix(name, "br"):
-			info.Hint, info.Warning, info.Usable = "LAN 网桥", "这是局域网口，绑定它下载会失败，不要选", false
+			info.Hint, info.Warning, info.Usable = tr("iface_hint_bridge"), tr("iface_warn_bridge"), false
 		case strings.HasPrefix(name, "opkgtun") || strings.HasPrefix(name, "t2s"):
-			info.Hint = "OpkgTun/TUN 引擎口"
-			info.Warning = "这类接口由 sing-box/mihomo 等引擎接管转发流量，路由器本机绑定通常不通；请改用代理模式填引擎的本地 mixed 端口"
+			info.Hint = tr("iface_hint_tun_engine")
+			info.Warning = tr("iface_warn_tun_engine")
 			info.Usable = false
 		case strings.HasPrefix(name, "nwg") || strings.HasPrefix(name, "wg") ||
 			strings.HasPrefix(name, "awg"):
-			info.Hint = "WireGuard/AmneziaWG 隧道"
+			info.Hint = tr("iface_hint_wg")
 		case strings.HasPrefix(name, "ovpn") || strings.HasPrefix(name, "tun"):
-			info.Hint = "OpenVPN/TUN 隧道"
+			info.Hint = tr("iface_hint_ovpn")
 		case strings.HasPrefix(name, "ppp"):
-			info.Hint = "PPPoE/PPP 拨号"
+			info.Hint = tr("iface_hint_ppp")
 		case strings.HasPrefix(name, "eth") || strings.HasPrefix(name, "en"):
-			info.Hint = "以太网口（可能是 WAN）"
+			info.Hint = tr("iface_hint_eth")
 		case strings.HasPrefix(name, "ra") || strings.HasPrefix(name, "wlan") ||
 			strings.HasPrefix(name, "wl"):
-			info.Hint, info.Warning = "无线口", "无线口一般是 LAN 侧，确认它确实是上行再选"
+			info.Hint, info.Warning = tr("iface_hint_wifi"), tr("iface_warn_wifi")
 		default:
-			info.Hint = "其他接口"
+			info.Hint = tr("iface_hint_other")
 		}
 		if !info.Up {
-			info.Warning = strings.TrimSpace(info.Warning + " 接口当前未启用（down）")
+			info.Warning = strings.TrimSpace(info.Warning + " " + tr("iface_warn_down"))
 		}
 		out = append(out, info)
 	}

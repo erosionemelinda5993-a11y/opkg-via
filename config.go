@@ -21,7 +21,7 @@ import (
 )
 
 // version is overridden at release build time via -ldflags -X.
-var version = "0.2.1"
+var version = "0.3.0"
 
 const defaultPort = 8931
 
@@ -74,7 +74,7 @@ func loadConfig() (*Config, error) {
 	}
 	var cfg Config
 	if err := json.Unmarshal(data, &cfg); err != nil {
-		return nil, fmt.Errorf("解析配置 %s: %w", configPath(), err)
+		return nil, fmt.Errorf(tr("parse_config_fail"), configPath(), err)
 	}
 	if cfg.Port == 0 {
 		cfg.Port = defaultPort
@@ -239,21 +239,21 @@ func (s *EgressSpec) normalize() error {
 	case "iface":
 		s.Iface = strings.TrimSpace(s.Iface)
 		if !ifaceNameRe.MatchString(s.Iface) {
-			return fmt.Errorf("网口名不合法: %q", s.Iface)
+			return fmt.Errorf(tr("iface_name_invalid"), s.Iface)
 		}
 		s.Proxy = ""
 	case "proxy":
 		s.Proxy = strings.TrimSpace(s.Proxy)
 		u, err := url.Parse(s.Proxy)
 		if err != nil || (u.Scheme != "socks5" && u.Scheme != "http") || u.Host == "" {
-			return fmt.Errorf("代理地址不合法（应为 socks5://主机:端口 或 http://主机:端口）: %q", s.Proxy)
+			return fmt.Errorf(tr("proxy_invalid"), s.Proxy)
 		}
 		if _, _, err := net.SplitHostPort(u.Host); err != nil {
-			return fmt.Errorf("代理地址缺少端口: %q", s.Proxy)
+			return fmt.Errorf(tr("proxy_no_port"), s.Proxy)
 		}
 		s.Iface = ""
 	default:
-		return fmt.Errorf("未知出口模式: %q", s.Mode)
+		return fmt.Errorf(tr("egress_mode_unknown"), s.Mode)
 	}
 	// Validate DNS entries.
 	var dns []string
@@ -267,7 +267,7 @@ func (s *EgressSpec) normalize() error {
 			host = h
 		}
 		if net.ParseIP(host) == nil {
-			return fmt.Errorf("DNS 服务器应为 IP 地址: %q", d)
+			return fmt.Errorf(tr("dns_must_ip"), d)
 		}
 		dns = append(dns, d)
 	}
@@ -278,11 +278,11 @@ func (s *EgressSpec) normalize() error {
 func (s EgressSpec) describe() string {
 	switch s.Mode {
 	case "iface":
-		return "网口 " + s.Iface
+		return tr("describe_iface", s.Iface)
 	case "proxy":
-		return "代理 " + s.Proxy
+		return tr("describe_proxy", s.Proxy)
 	default:
-		return "系统默认出口"
+		return tr("describe_default")
 	}
 }
 
@@ -300,6 +300,8 @@ func egressFromEnv() EgressSpec {
 	if spec.Mode == "" {
 		spec.Mode = "default"
 	}
+	// wget shim inherits the Web UI language for its log lines.
+	setLang(negotiateLang(os.Getenv("OPKG_VIA_LANG"), ""))
 	return spec
 }
 
@@ -314,6 +316,7 @@ func (s EgressSpec) env() []string {
 		"OPKG_VIA_PROXY=" + s.Proxy,
 		"OPKG_VIA_DNS=" + strings.Join(s.DNS, ","),
 		"OPKG_VIA_ALLOW_INSECURE=" + allow,
+		"OPKG_VIA_LANG=" + curLang(),
 	}
 }
 
@@ -322,7 +325,7 @@ var packageNameRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9+._-]*$`)
 func validatePackageNames(pkgs []string) error {
 	for _, p := range pkgs {
 		if !packageNameRe.MatchString(p) {
-			return fmt.Errorf("包名不合法: %q", p)
+			return fmt.Errorf(tr("package_name_invalid"), p)
 		}
 	}
 	return nil

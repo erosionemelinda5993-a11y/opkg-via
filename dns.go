@@ -16,12 +16,14 @@ import (
 // following. Used in iface mode so name resolution also leaves via the
 // selected interface instead of the (possibly polluted) system resolver.
 
+var errDNSIDMismatch = errors.New("dns id mismatch")
+
 var defaultDNSServers = []string{"1.1.1.1", "8.8.8.8", "9.9.9.9"}
 
 func encodeDNSQuery(id uint16, name string) ([]byte, error) {
 	name = strings.TrimSuffix(strings.TrimSpace(name), ".")
 	if name == "" || len(name) > 253 {
-		return nil, fmt.Errorf("域名不合法: %q", name)
+		return nil, fmt.Errorf(tr("dns_name_invalid"), name)
 	}
 	buf := make([]byte, 12)
 	binary.BigEndian.PutUint16(buf[0:2], id)
@@ -29,7 +31,7 @@ func encodeDNSQuery(id uint16, name string) ([]byte, error) {
 	binary.BigEndian.PutUint16(buf[4:6], 1)      // QDCOUNT
 	for _, label := range strings.Split(name, ".") {
 		if len(label) == 0 || len(label) > 63 {
-			return nil, fmt.Errorf("域名标签不合法: %q", name)
+			return nil, fmt.Errorf(tr("dns_label_invalid"), name)
 		}
 		buf = append(buf, byte(len(label)))
 		buf = append(buf, label...)
@@ -48,7 +50,7 @@ func decodeDNSName(msg []byte, offset int) (string, int, error) {
 	jumps := 0
 	for {
 		if offset >= len(msg) {
-			return "", 0, errors.New("DNS 报文截断（name）")
+			return "", 0, errors.New(tr("dns_trunc_name"))
 		}
 		l := int(msg[offset])
 		if l == 0 {
@@ -57,7 +59,7 @@ func decodeDNSName(msg []byte, offset int) (string, int, error) {
 		}
 		if l&0xC0 == 0xC0 {
 			if offset+1 >= len(msg) {
-				return "", 0, errors.New("DNS 报文截断（pointer）")
+				return "", 0, errors.New(tr("dns_trunc_pointer"))
 			}
 			ptr := int(binary.BigEndian.Uint16(msg[offset:offset+2]) & 0x3FFF)
 			if next == -1 {
@@ -66,16 +68,16 @@ func decodeDNSName(msg []byte, offset int) (string, int, error) {
 			offset = ptr
 			jumps++
 			if jumps > 10 {
-				return "", 0, errors.New("DNS 压缩指针循环")
+				return "", 0, errors.New(tr("dns_pointer_loop"))
 			}
 			continue
 		}
 		if l&0xC0 != 0 {
-			return "", 0, errors.New("DNS 标签类型不合法")
+			return "", 0, errors.New(tr("dns_label_type"))
 		}
 		offset++
 		if offset+l > len(msg) {
-			return "", 0, errors.New("DNS 报文截断（label）")
+			return "", 0, errors.New(tr("dns_trunc_label"))
 		}
 		labels = append(labels, string(msg[offset:offset+l]))
 		offset += l
@@ -94,15 +96,15 @@ type dnsAnswer struct {
 
 func parseDNSResponse(msg []byte, wantID uint16) (*dnsAnswer, error) {
 	if len(msg) < 12 {
-		return nil, errors.New("DNS 响应太短")
+		return nil, errors.New(tr("dns_too_short"))
 	}
 	id := binary.BigEndian.Uint16(msg[0:2])
 	if id != wantID {
-		return nil, fmt.Errorf("DNS 响应 ID 不匹配 (%d != %d)", id, wantID)
+		return nil, fmt.Errorf("%w: "+tr("dns_id_mismatch"), errDNSIDMismatch, id, wantID)
 	}
 	flags := binary.BigEndian.Uint16(msg[2:4])
 	if flags&0x8000 == 0 {
-		return nil, errors.New("不是 DNS 响应报文")
+		return nil, errors.New(tr("dns_not_response"))
 	}
 	ans := &dnsAnswer{Rcode: int(flags & 0x000F)}
 	qd := int(binary.BigEndian.Uint16(msg[4:6]))
@@ -115,7 +117,7 @@ func parseDNSResponse(msg []byte, wantID uint16) (*dnsAnswer, error) {
 		}
 		offset = next + 4
 		if offset > len(msg) {
-			return nil, errors.New("DNS 报文截断（question）")
+			return nil, errors.New(tr("dns_trunc_question"))
 		}
 	}
 	for i := 0; i < an; i++ {
@@ -125,13 +127,13 @@ func parseDNSResponse(msg []byte, wantID uint16) (*dnsAnswer, error) {
 		}
 		offset = next
 		if offset+10 > len(msg) {
-			return nil, errors.New("DNS 报文截断（answer header）")
+			return nil, errors.New(tr("dns_trunc_answer"))
 		}
 		typ := binary.BigEndian.Uint16(msg[offset : offset+2])
 		rdlen := int(binary.BigEndian.Uint16(msg[offset+8 : offset+10]))
 		offset += 10
 		if offset+rdlen > len(msg) {
-			return nil, errors.New("DNS 报文截断（rdata）")
+			return nil, errors.New(tr("dns_trunc_rdata"))
 		}
 		rdata := msg[offset : offset+rdlen]
 		switch typ {
@@ -268,7 +270,7 @@ func queryDNSOnce(ctx context.Context, server, iface, name string) (*dnsAnswer, 
 		ans, err := parseDNSResponse(buf[:n], id)
 		if err != nil {
 			// Stray packet with wrong ID: keep waiting until deadline.
-			if strings.Contains(err.Error(), "ID 不匹配") {
+			if errors.Is(err, errDNSIDMismatch) {
 				continue
 			}
 			return nil, err
@@ -295,10 +297,10 @@ func resolveViaIface(ctx context.Context, iface string, servers []string, name s
 				continue
 			}
 			if ans.Rcode == 3 {
-				return nil, fmt.Errorf("DNS: %s 不存在 (NXDOMAIN)", current)
+				return nil, fmt.Errorf(tr("dns_nxdomain"), current)
 			}
 			if ans.Rcode != 0 {
-				lastErr = fmt.Errorf("DNS 服务器 %s 返回 rcode=%d", srv, ans.Rcode)
+				lastErr = fmt.Errorf(tr("dns_rcode"), srv, ans.Rcode)
 				continue
 			}
 			answer = ans
@@ -306,21 +308,21 @@ func resolveViaIface(ctx context.Context, iface string, servers []string, name s
 		}
 		if answer == nil {
 			if lastErr == nil {
-				lastErr = errors.New("无可用 DNS 服务器")
+				lastErr = errors.New(tr("dns_no_server"))
 			}
-			return nil, fmt.Errorf("经网口 %s 解析 %s 失败: %w", iface, current, lastErr)
+			return nil, fmt.Errorf(tr("dns_resolve_fail"), iface, current, lastErr)
 		}
 		if ips := filterPublicIPv4(answer.IPs); len(ips) > 0 {
 			return ips, nil
 		}
 		if len(answer.IPs) > 0 {
-			return nil, fmt.Errorf("DNS 为 %s 返回了不可接受的地址 %v（疑似污染或 fake-IP），已拒绝", current, answer.IPs)
+			return nil, fmt.Errorf(tr("dns_bad_answer"), current, answer.IPs)
 		}
 		if len(answer.CNAMEs) > 0 {
 			current = strings.TrimSuffix(answer.CNAMEs[0], ".")
 			continue
 		}
-		return nil, fmt.Errorf("DNS: %s 无 A 记录", current)
+		return nil, fmt.Errorf(tr("dns_no_a"), current)
 	}
-	return nil, fmt.Errorf("DNS: %s CNAME 跳数过多", name)
+	return nil, fmt.Errorf(tr("dns_cname_loop"), name)
 }

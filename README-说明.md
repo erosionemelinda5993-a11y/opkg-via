@@ -1,4 +1,4 @@
-# opkg-via · Entware 借道更新 v0.2.1
+# opkg-via · Entware 借道更新 v0.3.0
 
 Keenetic 路由器本机流量不走 LAN 连接策略，`opkg update` / 安装 / 升级插件时
 实际直连物理 WAN。在中国网络环境下，即使 VPN 已连接，Entware 插件更新也
@@ -13,9 +13,9 @@ opkg 安装/更新借道；操作结束后自动恢复系统默认出口，不�
 
 | 路由器芯片 | Entware 架构 | 应装的 ipk |
 |---|---|---|
-| MT7628 / MT7621（Mipsel） | mipsel-3.4 | `opkg-via_0.2.1_mipsel-3.4.ipk` |
-| MT7622 / MT7981 / MT7988（Aarch，ARM） | aarch64-3.10 | `opkg-via_0.2.1_aarch64-3.10.ipk` |
-| MIPS 大端机型（本包附带，未实测、非必需） | mips-3.4 | `opkg-via_0.2.1_mips-3.4.ipk` |
+| MT7628 / MT7621（Mipsel） | mipsel-3.4 | `opkg-via_0.3.0_mipsel-3.4.ipk` |
+| MT7622 / MT7981 / MT7988（Aarch，ARM） | aarch64-3.10 | `opkg-via_0.3.0_aarch64-3.10.ipk` |
+| MIPS 大端机型（本包附带，未实测、非必需） | mips-3.4 | `opkg-via_0.3.0_mips-3.4.ipk` |
 
 不确定架构时，在 Entware SSH 里执行 `opkg print-architecture`，
 看输出中带 `3.4` 或 `3.10` 的那一行：`mipsel-3.4` 选 Mipsel 包，
@@ -33,7 +33,7 @@ Go 运行时内存上限 32 MiB），运行时内存占用约 15–30 MiB。
 1. 在电脑上按上表选好 ipk，用 SMB / U 盘 / SCP 拷到路由器，
    例如拷到 `/opt/tmp/`（或 U 盘根目录后在 SSH 里 cd 过去）。
 2. SSH 登录 Entware（通常端口 222，root），执行：
-   `opkg install /opt/tmp/opkg-via_0.2.1_<架构>.ipk`
+   `opkg install /opt/tmp/opkg-via_0.3.0_<架构>.ipk`
    安装不联网；postinst 会生成配置与初始密码并启动 Web UI，
    并打印 Web UI 地址与初始密码文件位置。
 3. 浏览器打开 `http://<路由器LAN地址>:8931`
@@ -150,12 +150,17 @@ AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收�
 
 ## 更新日志
 
-- v0.2.1：清单防覆盖修正——上游 AWG Manager 条目标明「上游俄语
+- v0.3.0：Web UI 三语（简体中文默认 / English / Русский），顶部切换、
+  选择存 localStorage、首次按浏览器语言猜测；界面、任务日志中的插件
+  提示、预检与错误信息、插件清单 58 条的分类/简介/风险/来源全部三语，
+  opkg 本身输出不译。清单字段改为多语言对象，旧版单字符串清单仍可解析。
+  注：v0.2.0 已在实机验证借道下载安装 ttyd 成功，达到预期效果。
+- v0.3.0：清单防覆盖修正——上游 AWG Manager 条目标明「上游俄语
   原版」并警告已装中文版时切勿启用上游源（opkg 会覆盖回俄语原版）；
   中文版条目补包名以显示已装版本。v0.2.0 清单缺此警告，作废不要用。
 - v0.2.0：新增常用插件清单（58 条，官方源包名经 bin.entware.net
   三架构索引核对）、清单远程更新、GitHub 仓库与 Release 自动构建。
 - v0.1.1：修复实机启动失败——Keenetic/Entware 基础环境没有 `nohup`，
   init 脚本改为用 `trap '' HUP` 后台启动（v0.1.0 在实机报
-  `nohup: not found`，服务起不来；直接装 v0.2.1 覆盖即可，
+  `nohup: not found`，服务起不来；直接装 v0.3.0 覆盖即可，
   配置与初始密码不重置）。

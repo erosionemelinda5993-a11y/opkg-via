@@ -153,7 +153,7 @@ func cmdProbe(args []string) error {
 	defer lock.Close()
 	logf := func(format string, args ...any) { fmt.Printf(format+"\n", args...) }
 	session := &egressSession{spec: spec, logf: logf}
-	defer session.close()
+	defer func() { _, _ = session.close() }()
 	dl, err := newDownloader(spec, logf)
 	if err != nil {
 		return err
@@ -266,7 +266,7 @@ func cmdFetch(args []string) error {
 	defer lock.Close()
 	logf := func(format string, args ...any) { fmt.Fprintf(os.Stderr, format+"\n", args...) }
 	session := &egressSession{spec: spec, logf: logf}
-	defer session.close()
+	defer func() { _, _ = session.close() }()
 	dl, err := newDownloader(spec, logf)
 	if err != nil {
 		return err

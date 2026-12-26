@@ -43,7 +43,7 @@ func serveWeb(ctx context.Context) error {
 	cfg, err := loadConfig()
 	if err != nil {
 		if _, _, ierr := initConfig(); ierr != nil {
-			return fmt.Errorf("初始化配置失败: %w", ierr)
+			return fmt.Errorf(tr("init_config_fail"), ierr)
 		}
 		cfg, err = loadConfig()
 		if err != nil {
@@ -51,7 +51,7 @@ func serveWeb(ctx context.Context) error {
 		}
 	}
 	if note, err := cleanupStaleState(); err != nil {
-		fmt.Fprintf(os.Stderr, "opkg-via: 清理残留临时规则失败: %v\n", err)
+		fmt.Fprintf(os.Stderr, "opkg-via: %s\n", tr("cleanup_stale_fail", err))
 	} else if note != "" {
 		fmt.Fprintf(os.Stderr, "opkg-via: %s\n", note)
 	}
@@ -71,7 +71,7 @@ func serveWeb(ctx context.Context) error {
 	mux.HandleFunc("/api/catalog/preview", ws.requireAuth(ws.handleCatalogPreview))
 	addr := listenAddr(cfg)
 	srv := &http.Server{
-		Addr: addr, Handler: mux,
+		Addr: addr, Handler: langMiddleware(mux),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	go func() {
@@ -87,6 +87,19 @@ func serveWeb(ctx context.Context) error {
 		return nil
 	}
 	return err
+}
+
+// langMiddleware selects the UI language for this request: explicit X-Lang
+// header or ?lang= wins, then Accept-Language, else Chinese.
+func langMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		explicit := r.Header.Get("X-Lang")
+		if explicit == "" {
+			explicit = r.URL.Query().Get("lang")
+		}
+		setLang(negotiateLang(explicit, r.Header.Get("Accept-Language")))
+		next.ServeHTTP(w, r)
+	})
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
@@ -145,14 +158,14 @@ func (ws *webServer) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	ip := clientIP(r)
 	if !ws.loginAllowed(ip) {
-		writeErr(w, http.StatusTooManyRequests, errors.New("登录失败次数过多，请 5 分钟后再试"))
+		writeErr(w, http.StatusTooManyRequests, errors.New(tr("login_rate_limit")))
 		return
 	}
 	var body struct {
 		Password string `json:"password"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&body); err != nil {
-		writeErr(w, http.StatusBadRequest, errors.New("请求格式错误"))
+		writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
 		return
 	}
 	// Reload config so passwd changes take effect without restart.
@@ -162,7 +175,7 @@ func (ws *webServer) handleLogin(w http.ResponseWriter, r *http.Request) {
 	if !checkPassword(ws.cfg, body.Password) {
 		ws.recordLoginFailure(ip)
 		time.Sleep(500 * time.Millisecond)
-		writeErr(w, http.StatusUnauthorized, errors.New("密码不正确"))
+		writeErr(w, http.StatusUnauthorized, errors.New(tr("bad_password")))
 		return
 	}
 	token, err := randomToken()
@@ -206,12 +219,12 @@ func (ws *webServer) requireAuth(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		sess := ws.session(r)
 		if sess == nil {
-			writeErr(w, http.StatusUnauthorized, errors.New("未登录"))
+			writeErr(w, http.StatusUnauthorized, errors.New(tr("not_logged_in")))
 			return
 		}
 		if r.Method == http.MethodPost {
 			if r.Header.Get("X-CSRF-Token") != sess.csrf {
-				writeErr(w, http.StatusForbidden, errors.New("CSRF token 不正确"))
+				writeErr(w, http.StatusForbidden, errors.New(tr("bad_csrf")))
 				return
 			}
 		}
@@ -266,7 +279,7 @@ func (ws *webServer) handleProbe(w http.ResponseWriter, r *http.Request) {
 	}
 	var body probeRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 16384)).Decode(&body); err != nil {
-		writeErr(w, http.StatusBadRequest, errors.New("请求格式错误"))
+		writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
 		return
 	}
 	spec := body.Egress
@@ -302,15 +315,9 @@ func (ws *webServer) handleProbe(w http.ResponseWriter, r *http.Request) {
 			res = dl.probe(r.Context(), target)
 		}
 	}
-	restored := "未添加临时规则，出口选择仅本次有效（已恢复默认）"
-	if err := session.close(); err != nil {
-		restored = "恢复默认失败: " + err.Error()
-	} else {
-		for _, line := range logLines {
-			if strings.Contains(line, "已恢复默认") {
-				restored = line
-			}
-		}
+	restored, closeErr := session.close()
+	if closeErr != nil {
+		restored = tr("restore_fail", closeErr.Error())
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok": res.OK, "target": res.Target, "egress": res.Egress,
@@ -345,7 +352,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPost:
 		var body taskRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 32768)).Decode(&body); err != nil {
-			writeErr(w, http.StatusBadRequest, errors.New("请求格式错误"))
+			writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
 			return
 		}
 		spec := body.Egress
@@ -379,7 +386,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 				SkipUpdate: body.SkipUpdate, Egress: spec,
 			}
 			fn = func(ctx context.Context, t *Task) error {
-				t.logf("安装已确认的 ipk: %s（SHA256 %s）", staged.Filename, staged.SHA256)
+				t.logf(tr("install_confirmed_ipk"), staged.Filename, staged.SHA256)
 				return runOpkgOperation(ctx, t, req)
 			}
 		case "catalog-update":
@@ -390,7 +397,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 			cat, _, _ := loadCatalog()
 			entry := cat.find(body.CatalogID)
 			if entry == nil {
-				writeErr(w, http.StatusBadRequest, fmt.Errorf("清单中没有条目: %q", body.CatalogID))
+				writeErr(w, http.StatusBadRequest, fmt.Errorf(tr("catalog_no_entry"), body.CatalogID))
 				return
 			}
 			confirmFeed := body.ConfirmFeed
@@ -398,7 +405,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 				return installCatalogEntry(ctx, t, spec, entry, confirmFeed)
 			}
 		default:
-			writeErr(w, http.StatusBadRequest, fmt.Errorf("不允许的操作: %q", body.Action))
+			writeErr(w, http.StatusBadRequest, fmt.Errorf(tr("action_not_allowed"), body.Action))
 			return
 		}
 		t, err := tasks.start(body.Action, spec, fn)
@@ -417,7 +424,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL string) error {
 	u, err := url.Parse(rawURL)
 	if err != nil || (u.Scheme != "https" && u.Scheme != "http") {
-		return errors.New("ipk URL 应为 http(s) 直链")
+		return errors.New(tr("ipk_url_scheme"))
 	}
 	lock, err := acquireSessionLock()
 	if err != nil {
@@ -426,8 +433,10 @@ func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL stri
 	defer lock.Close()
 	session := &egressSession{spec: spec, logf: t.logf}
 	defer func() {
-		if err := session.close(); err != nil {
-			t.Restored = "恢复默认失败: " + err.Error()
+		if restored, err := session.close(); err != nil {
+			t.Restored = tr("restore_fail", err.Error())
+		} else {
+			t.Restored = restored
 		}
 	}()
 	dl, err := newDownloader(spec, t.logf)
@@ -452,29 +461,29 @@ func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL stri
 	tmpPath := tmpFile.Name()
 	tmpFile.Close()
 	os.Remove(tmpPath) // downloader creates dest via .part rename
-	t.logf("经 %s 下载 %s", spec.describe(), rawURL)
+	t.logf(tr("download_via"), spec.describe(), rawURL)
 	res, err := dl.downloadToFile(ctx, rawURL, tmpPath, maxURLIPKBytes)
 	if err != nil {
 		if spec.Mode == "iface" && session.state == nil && isRoutingError(err) {
-			t.logf("下载无路由，添加临时 oif 规则后重试")
+			t.logf(tr("download_no_route_retry"))
 			if rerr := session.ensureRoute(); rerr == nil {
 				res, err = dl.downloadToFile(ctx, rawURL, tmpPath, maxURLIPKBytes)
 			}
 		}
 		if err != nil {
-			return fmt.Errorf("下载失败（未回退直连）: %w", err)
+			return fmt.Errorf(tr("download_fail_no_fallback"), err)
 		}
 	}
-	t.logf("下载完成 %d 字节，最终 URL %s", res.Bytes, res.FinalURL)
+	t.logf(tr("download_done"), res.Bytes, res.FinalURL)
 	filename := filepath.Base(u.Path)
 	staged, err := stageFile(tmpPath, filename)
 	if err != nil {
 		os.Remove(tmpPath)
-		return fmt.Errorf("下载的文件不是合法 ipk: %w", err)
+		return fmt.Errorf(tr("downloaded_not_ipk"), err)
 	}
 	os.Remove(tmpPath)
 	t.StagingID = staged.ID
-	t.logf("待确认 ipk: %s，%d 字节，SHA256 %s，包 %s %s (%s)",
+	t.logf(tr("staged_ipk"),
 		staged.Filename, staged.Size, staged.SHA256,
 		staged.Info.Package, staged.Info.Version, staged.Info.Architecture)
 	return nil
@@ -497,13 +506,13 @@ func (ws *webServer) handlePackages(w http.ResponseWriter, r *http.Request) {
 	case "installed":
 		arg = "list-installed"
 	default:
-		writeErr(w, http.StatusBadRequest, errors.New("kind 应为 upgradable 或 installed"))
+		writeErr(w, http.StatusBadRequest, errors.New(tr("kind_invalid")))
 		return
 	}
 	out, err := readOnlyOpkg(r.Context(), arg)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError,
-			fmt.Errorf("opkg %s 失败: %v %s", arg, err, strings.TrimSpace(out)))
+			fmt.Errorf(tr("opkg_list_fail"), arg, err, strings.TrimSpace(out)))
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"output": out})
@@ -517,12 +526,12 @@ func (ws *webServer) handleStageUpload(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxUploadBytes)
 	file, header, err := r.FormFile("file")
 	if err != nil {
-		writeErr(w, http.StatusBadRequest, fmt.Errorf("上传失败（上限 %d MiB）: %v", maxUploadBytes>>20, err))
+		writeErr(w, http.StatusBadRequest, fmt.Errorf(tr("upload_fail"), maxUploadBytes>>20, err))
 		return
 	}
 	defer file.Close()
 	if !strings.HasSuffix(strings.ToLower(header.Filename), ".ipk") {
-		writeErr(w, http.StatusBadRequest, errors.New("只接受 .ipk 文件"))
+		writeErr(w, http.StatusBadRequest, errors.New(tr("only_ipk")))
 		return
 	}
 	if err := os.MkdirAll(stagingDir(), 0o755); err != nil {
@@ -581,19 +590,19 @@ func (ws *webServer) handleCatalogPreview(w http.ResponseWriter, r *http.Request
 		CatalogID string `json:"catalog_id"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&body); err != nil {
-		writeErr(w, http.StatusBadRequest, errors.New("请求格式错误"))
+		writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
 		return
 	}
 	cat, _, _ := loadCatalog()
 	entry := cat.find(body.CatalogID)
 	if entry == nil {
-		writeErr(w, http.StatusBadRequest, fmt.Errorf("清单中没有条目: %q", body.CatalogID))
+		writeErr(w, http.StatusBadRequest, fmt.Errorf(tr("catalog_no_entry"), body.CatalogID))
 		return
 	}
 	arch := entwareArch()
 	preview := map[string]any{
-		"id": entry.ID, "name": entry.Name, "method": entry.Method,
-		"risk": entry.Risk, "source": entry.Source,
+		"id": entry.ID, "name": entry.Name.get(curLang()), "method": entry.Method,
+		"risk": entry.Risk.get(curLang()), "source": entry.Source.get(curLang()),
 		"arch_supported": entry.archSupported(arch),
 	}
 	switch entry.Method {
