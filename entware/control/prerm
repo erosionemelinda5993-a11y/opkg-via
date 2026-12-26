@@ -1,0 +1,10 @@
+#!/bin/sh
+# opkg-via prerm: stop service, clean leftover temporary oif rules.
+export PATH="/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin:/sbin:/bin:/usr/sbin:/usr/bin:$PATH"
+if [ -x /opt/etc/init.d/S99opkg-via ]; then
+    /opt/etc/init.d/S99opkg-via stop
+fi
+if [ -x /opt/bin/opkg-via ]; then
+    /opt/bin/opkg-via cleanup
+fi
+exit 0
