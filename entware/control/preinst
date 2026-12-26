@@ -1,0 +1,4 @@
+#!/bin/sh
+# opkg-via preinst: no network, no dependencies.
+mkdir -p /opt/etc/opkg-via /opt/var/lib/opkg-via /opt/var/log
+exit 0
