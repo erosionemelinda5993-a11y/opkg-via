@@ -1,0 +1,113 @@
+#!/bin/sh
+# S99opkg-via - Entware 借道更新 Web UI
+export PATH="/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin:/sbin:/bin:/usr/sbin:/usr/bin:$PATH"
+
+BIN="/opt/bin/opkg-via"
+PID_FILE="/var/run/opkg-via.pid"
+LOG_FILE="/opt/var/log/opkg-via.log"
+# MT7628 等小内存机型限制 Go 运行时内存
+export GOMEMLIMIT="32MiB"
+export GOGC="50"
+
+[ -x "$BIN" ] || exit 0
+mkdir -p /var/run /opt/var/log /opt/etc/opkg-via /opt/var/lib/opkg-via
+
+is_our_pid() {
+    local p="$1"
+    [ -n "$p" ] && [ -d "/proc/$p" ] && grep -q "opkg-via" "/proc/$p/cmdline" 2>/dev/null
+}
+
+start() {
+    if [ ! -s "$BIN" ]; then
+        echo "ERROR: $BIN missing or empty (corrupt install) - reinstall the package"
+        return 1
+    fi
+    if [ -f "$PID_FILE" ]; then
+        local pid=$(cat "$PID_FILE" 2>/dev/null)
+        if is_our_pid "$pid"; then
+            echo "opkg-via already running (PID $pid)"
+            return 0
+        fi
+        rm -f "$PID_FILE"
+    fi
+    local orphan=$(pidof opkg-via 2>/dev/null)
+    if [ -n "$orphan" ]; then
+        set -- $orphan
+        echo "$1" > "$PID_FILE"
+        echo "opkg-via already running (PID $1, pid file restored)"
+        return 0
+    fi
+    # 清理上次异常退出留下的临时 oif 规则（只清属主已死的）
+    "$BIN" cleanup >> "$LOG_FILE" 2>&1
+    echo "Starting opkg-via..."
+    # Keenetic/Entware 基础环境没有 nohup（实机验证：nohup: not found）。
+    # 用 trap 忽略 SIGHUP 代替，子进程继承忽略处置，效果与 nohup 相同。
+    trap '' HUP
+    "$BIN" serve >> "$LOG_FILE" 2>&1 < /dev/null &
+    echo $! > "$PID_FILE"
+    trap - HUP
+    local count=0
+    while [ $count -lt 5 ]; do
+        sleep 1
+        count=$((count + 1))
+        if is_our_pid "$(cat "$PID_FILE" 2>/dev/null)"; then
+            echo "opkg-via started (PID $(cat "$PID_FILE"))"
+            return 0
+        fi
+    done
+    echo "opkg-via failed to start, see $LOG_FILE"
+    return 1
+}
+
+stop() {
+    if [ -f "$PID_FILE" ]; then
+        local pid=$(cat "$PID_FILE" 2>/dev/null)
+        if is_our_pid "$pid"; then
+            echo "Stopping opkg-via..."
+            kill "$pid" 2>/dev/null
+            local count=0
+            while is_our_pid "$pid" && [ $count -lt 15 ]; do
+                sleep 1
+                count=$((count + 1))
+            done
+            is_our_pid "$pid" && kill -9 "$pid" 2>/dev/null
+        fi
+        rm -f "$PID_FILE"
+    fi
+    local rest=$(pidof opkg-via 2>/dev/null)
+    if [ -n "$rest" ]; then
+        kill $rest 2>/dev/null
+        sleep 2
+        rest=$(pidof opkg-via 2>/dev/null)
+        [ -n "$rest" ] && kill -9 $rest 2>/dev/null
+    fi
+    # 服务停后清理可能残留的临时规则
+    "$BIN" cleanup >> "$LOG_FILE" 2>&1
+    echo "opkg-via stopped"
+}
+
+restart() {
+    stop
+    sleep 1
+    start
+}
+
+status() {
+    if [ -f "$PID_FILE" ] && is_our_pid "$(cat "$PID_FILE" 2>/dev/null)"; then
+        echo "opkg-via running (PID $(cat "$PID_FILE"))"
+        return 0
+    fi
+    echo "opkg-via not running"
+    return 1
+}
+
+case "$1" in
+    start)   start ;;
+    stop)    stop ;;
+    restart) restart ;;
+    status)  status ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+        ;;
+esac
