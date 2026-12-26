@@ -1,0 +1,25 @@
+#!/bin/sh
+# opkg-via postinst: fully offline. Creates config + initial password,
+# starts the Web UI, prints where to find it. Never touches the network.
+export PATH="/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin:/sbin:/bin:/usr/sbin:/usr/bin:$PATH"
+
+mkdir -p /opt/etc/opkg-via /opt/var/lib/opkg-via /opt/var/log
+chmod 755 /opt/bin/opkg-via /opt/etc/init.d/S99opkg-via 2>/dev/null
+
+/opt/bin/opkg-via init-config
+
+if [ -x /opt/etc/init.d/S99opkg-via ]; then
+    /opt/etc/init.d/S99opkg-via restart
+fi
+
+LAN_IP=$(ip -4 addr show br0 2>/dev/null | grep -oE 'inet [0-9.]+' | awk '{print $2}' | head -n 1)
+[ -z "$LAN_IP" ] && LAN_IP="192.168.1.1"
+echo ""
+echo "=================================================="
+echo "opkg-via 安装完成（离线安装，未联网）"
+echo "Web UI: http://${LAN_IP}:8931"
+echo "初始密码文件: /opt/etc/opkg-via/initial-password"
+echo "查看密码: cat /opt/etc/opkg-via/initial-password"
+echo "网口选择仅当次有效，安装/更新结束后自动恢复默认。"
+echo "=================================================="
+exit 0
