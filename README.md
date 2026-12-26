@@ -1,0 +1,194 @@
+# opkg-via · Entware 借道更新
+
+[![CI](https://github.com/erosionemelinda5993-a11y/opkg-via/actions/workflows/ci.yml/badge.svg)](https://github.com/erosionemelinda5993-a11y/opkg-via/actions/workflows/ci.yml)
+
+Keenetic 路由器 Entware 插件：临时选择出口网口（或本地代理），
+只为这一次 opkg 安装/更新借道，结束后自动恢复默认。
+离线安装、零依赖、带中文 Web UI 与常用插件清单。
+
+下载：[Releases](https://github.com/erosionemelinda5993-a11y/opkg-via/releases)
+（按芯片选 ipk，见下表）
+
+Keenetic 路由器本机流量不走 LAN 连接策略，`opkg update` / 安装 / 升级插件时
+实际直连物理 WAN。在中国网络环境下，即使 VPN 已连接，Entware 插件更新也
+经常中途断开（network error、connection dropped）。
+
+opkg-via 让您**临时**选择一个出口网口（或本地代理），只为这一次
+opkg 安装/更新借道；操作结束后自动恢复系统默认出口，不改变路由器分流、
+不做常驻出口切换。插件本身可**离线安装**：零依赖静态二进制，安装过程
+不联网。
+
+## 按芯片选包（重要）
+
+| 路由器芯片 | Entware 架构 | 应装的 ipk |
+|---|---|---|
+| MT7628 / MT7621（Mipsel） | mipsel-3.4 | `opkg-via_0.2.1_mipsel-3.4.ipk` |
+| MT7622 / MT7981 / MT7988（Aarch，ARM） | aarch64-3.10 | `opkg-via_0.2.1_aarch64-3.10.ipk` |
+| MIPS 大端机型（本包附带，未实测、非必需） | mips-3.4 | `opkg-via_0.2.1_mips-3.4.ipk` |
+
+不确定架构时，在 Entware SSH 里执行 `opkg print-architecture`，
+看输出中带 `3.4` 或 `3.10` 的那一行：`mipsel-3.4` 选 Mipsel 包，
+`aarch64-3.10` 选 Aarch 包。选错架构 opkg 会直接拒绝安装，不会装坏。
+
+空间需求：/opt 至少预留约 30 MiB（二进制约 6–9 MiB，另加下载缓存与
+待确认 ipk 暂存）。MT7628 小内存机型已做限制（Web UI 轻量、
+Go 运行时内存上限 32 MiB），运行时内存占用约 15–30 MiB。
+
+## 离线安装步骤
+
+前提：路由器已装好 Entware（OPKG 组件 + /opt 可用）。Entware 本身还没装
+不在本插件范围内。
+
+1. 在电脑上按上表选好 ipk，用 SMB / U 盘 / SCP 拷到路由器，
+   例如拷到 `/opt/tmp/`（或 U 盘根目录后在 SSH 里 cd 过去）。
+2. SSH 登录 Entware（通常端口 222，root），执行：
+   `opkg install /opt/tmp/opkg-via_0.2.1_<架构>.ipk`
+   安装不联网；postinst 会生成配置与初始密码并启动 Web UI，
+   并打印 Web UI 地址与初始密码文件位置。
+3. 浏览器打开 `http://<路由器LAN地址>:8931`
+   （通常 http://192.168.1.1:8931；插件默认只绑 br0 的 LAN 地址）。
+4. 初始密码在路由器上查看：
+   `cat /opt/etc/opkg-via/initial-password`
+   登录后建议立即改密码：SSH 执行 `/opt/bin/opkg-via passwd`
+   （输入新密码一行），或 `/opt/bin/opkg-via passwd --random`
+   生成新随机密码写入 initial-password 文件。
+
+校验下载完整性：ZIP 内含 `SHA256SUMS`，可与 ipk 文件比对。
+
+## 使用方法（临时选择语义）
+
+每次操作都从「系统默认出口」开始，需要借道时当次选择：
+
+- **指定网口**：WireGuard/AmneziaWG（nwg0 等）、OpenVPN、PPPoE、WAN
+  以太网口。下载 socket 绑定该网口，DNS 也经该网口解析，
+  并自动钳制 MSS 防止隧道黑洞吞大包。
+- **本地代理**：Keenetic Proxy 连接、sing-box/mihomo 的本地 mixed
+  端口，填 `socks5://127.0.0.1:1080` 或 `http://127.0.0.1:1080`
+  （端口以您的引擎配置为准），域名由代理解析。
+- 先点「出口预检」确认该出口能通（显示源地址与解析 IP），
+  再执行更新软件源 / 安装 / 升级指定包 / 升级全部。
+- 全部包先下载完再安装，避免升级 AWG Manager 时隧道重启打断下载。
+- 操作结束（成功、失败、取消、超时都一样）自动删除临时规则并核对，
+  日志会报告「已恢复默认」；UI 上的出口选择器也重置为默认。
+- 选了网口绝不静默回退直连：隧道不通就明确报错。
+
+其他功能：
+
+- **常用插件清单**：内置 58 条常用 Entware 插件（代理与 VPN、DNS 与广告
+  过滤、下载与文件共享、系统工具、开发运行环境、中文汉化项目），
+  显示已装/可升级/未装状态与架构匹配。官方源条目一键经所选出口安装；
+  第三方源（AWG Manager）先展示将写入的 feed 配置、确认后才写入并安装，
+  已有不同配置绝不覆盖；ipk 直链条目两步确认（下载后核对 SHA256）；
+  脚本类条目（XKeen 等）只给链接与风险说明，不一键执行。
+  「更新清单」经当次所选出口从 GitHub 拉取新版清单，校验通过才替换，
+  失败继续用现有清单、绝不静默回退直连。清单文件 catalog.json 随包附带，
+  也可在仓库查看。
+
+- **URL 安装 ipk**：填 GitHub Release 等 ipk 直链，先经所选出口下载，
+  显示文件名/大小/SHA256 与包信息，确认后才安装（依赖也经所选出口拉取）。
+- **上传 ipk**：从电脑上传 ipk（上限 64 MiB），校验结构与 SHA256 后
+  确认安装，完全离线（依赖除外）。
+- 高级选项：自定义 DNS（网口模式）、当次允许不校验证书（默认关，
+  仅当次有效）、跳过 opkg update。
+
+命令行同样可用：`/opt/bin/opkg-via run --iface nwg0 -- upgrade awg-manager`、
+`/opt/bin/opkg-via ifaces`、`/opt/bin/opkg-via probe --iface nwg0`、
+`/opt/bin/opkg-via cleanup`。
+
+## 覆盖范围与边界
+
+能覆盖：Entware 官方源与第三方 opkg feed 的 update/install/upgrade；
+ipk 直链下载安装；上传 ipk 安装。已知 http 源（bin.entware.net、
+*.github.io、github.com、raw.githubusercontent.com）自动升 https。
+
+不能覆盖（请勿误解）：
+
+- 各插件**面板内自更新**和 `curl … | sh` 一键安装脚本不经过 opkg，
+  本插件拦截不了；这类插件请改用其 feed 升级、ipk 直链或上传方式。
+- **OpkgTun / t2s 类接口不适合绑定**（sing-box/mihomo 引擎口），
+  UI 已明确警告并禁用；这类出口请用代理模式填引擎本地 mixed 端口。
+- Keenetic Proxy 连接没有内核网口，同样用代理模式。
+- Entware 本身未安装时，本插件帮不上忙，需先按 Keenetic 官方方式装 Entware。
+- 仅 IPv4。ftp:// 源不支持（会明确报错）。
+
+## 安全说明
+
+- Web UI 以 root 运行、能安装任意包，等于管理权限：只绑 LAN 地址、
+  需密码登录、会话 cookie HttpOnly+SameSite=Strict、POST 带 CSRF token、
+  登录失败限速。请勿把 8931 端口转发到公网。
+- 密码只存加盐哈希（PBKDF2）；日志不记录密码。
+- 包名白名单校验，不拼 shell 命令；同一时间只允许一个操作（会话锁）。
+
+## 卸载
+
+```
+opkg remove opkg-via
+rm -rf /opt/etc/opkg-via /opt/var/lib/opkg-via /opt/var/log/opkg-via.log
+```
+
+卸载时会自动停服务并清理残留临时规则。删除配置目录后初始密码一并消失。
+
+## 故障排查
+
+- **预检失败 / 解析失败**：确认隧道已连接且有握手；网口名是否选对
+  （`opkg-via ifaces`）；DNS 是否被 fake-IP 污染（日志会明说拒绝原因），
+  可在高级选项换 DNS，如填隧道提供的 DNS。
+- **预检无路由**：插件会自动添加临时 oif 规则重试并在结束后删除；
+  若仍失败，确认该连接在 Keenetic 里已启用且勾选「用于访问互联网」。
+- **以太 WAN 口借道失败**：找不到该口默认网关时会明确报错，
+  确认该 WAN 连接已拨号/获取地址。
+- **下载中途断**：插件自动断点续传重试（最多 5 次）；仍失败多为隧道
+  本身不稳定，换节点或时段重试，不会回退直连。
+- **Web UI 打不开**：SSH 执行 `/opt/etc/init.d/S99opkg-via status`，
+  看 `/opt/var/log/opkg-via.log`；确认访问的是 LAN 地址而非 WAN 地址。
+- **忘了密码**：SSH 执行 `/opt/bin/opkg-via passwd --random`，
+  再 `cat /opt/etc/opkg-via/initial-password`。
+- **怀疑临时规则残留**：SSH 执行 `/opt/bin/opkg-via cleanup`，
+  并对比 `ip rule`（不应有 pref 20000–20099 的 oif 规则残留）。
+
+## 验证状态（如实说明）
+
+本地已验证：单元测试与集成测试（wget shim 拦截、断线续传、失败不回退、
+DNS 编解码与污染答案拒绝、SOCKS5 代理下载、ipk 结构校验、Web 登录与
+任务流程）、三架构交叉编译与 ELF 架构核对、ZIP 打包预检。
+
+待实机验证：Keenetic 真机上的网口绑定下载、临时 oif 规则添加/删除、
+AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收通过前，
+请勿把本插件当作已在路由器上跑通的成品；首次使用建议先更新软件源、
+装一个小包验证，再做大升级。
+
+## 更新日志
+
+- v0.2.1：清单防覆盖修正——上游 AWG Manager 条目标明「上游俄语
+  原版」并警告已装中文版时切勿启用上游源（opkg 会覆盖回俄语原版）；
+  中文版条目补包名以显示已装版本。v0.2.0 清单缺此警告，作废不要用。
+- v0.2.0：新增常用插件清单（58 条，官方源包名经 bin.entware.net
+  三架构索引核对）、清单远程更新、GitHub 仓库与 Release 自动构建。
+- v0.1.1：修复实机启动失败——Keenetic/Entware 基础环境没有 `nohup`，
+  init 脚本改为用 `trap '' HUP` 后台启动（v0.1.0 在实机报
+  `nohup: not found`，服务起不来；直接装 v0.2.1 覆盖即可，
+  配置与初始密码不重置）。
+
+## 从源码构建
+
+需要 Go 1.23+ 与 python3。单二进制、仅标准库，无外部依赖：
+
+```sh
+go vet ./...
+go test ./...
+bash scripts/build.sh dist   # 交叉编译三架构 ipk + 交付 ZIP 到 dist/
+```
+
+`VERSION=v0.2.1 bash scripts/build.sh dist` 可指定版本号；
+推送 `v*` tag 会由 GitHub Actions 自动构建并创建带 ipk 资产的 Release。
+
+## 插件清单维护
+
+清单数据在仓库根目录 [catalog.json](catalog.json)，同时内嵌进二进制
+离线可用；路由器上点「更新清单」经所选出口从本仓库拉取新版。
+新增条目前请核对包名在 Entware 官方源（bin.entware.net）对应架构
+Packages 索引中真实存在；脚本类项目只收链接、不做一键执行。
+
+## 许可证
+
+[MIT](LICENSE)
