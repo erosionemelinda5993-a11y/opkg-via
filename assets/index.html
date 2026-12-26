@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opkg-via · Entware 借道更新</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f4f6f8;color:#1c2733}
+header{background:#14532d;color:#fff;padding:14px 18px}
+header h1{font-size:19px;margin:0}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:14px}
+section{background:#fff;border:1px solid #dbe2e8;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;margin:8px 0 4px;color:#43536a}
+select,input[type=text],input[type=password]{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b9c4cf;border-radius:6px;font-size:14px}
+button{background:#15803d;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer;margin:6px 6px 0 0}
+button.secondary{background:#e8edf1;color:#1c2733}
+button.danger{background:#b91c1c}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+.small{font-size:12px;color:#5b6b7c}
+.warn{color:#b45309;font-size:12px}
+.err{color:#b91c1c}
+.ok{color:#15803d}
+pre{background:#0f172a;color:#d7e3f0;border-radius:8px;padding:10px;height:300px;overflow:auto;font-size:12px;white-space:pre-wrap;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid #e5ebef;padding:5px 6px;text-align:left;vertical-align:top}
+.hidden{display:none}
+.cat-item{border:1px solid #e5ebef;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.cat-item.disabled{opacity:.55}
+.cat-name{font-weight:600;font-size:14px}
+.badge{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px;background:#e8edf1;color:#43536a}
+.badge.installed{background:#dcfce7;color:#166534}
+.badge.upgradable{background:#fef9c3;color:#854d0e}
+.cat-desc{font-size:13px;margin:4px 0}
+.cat-meta{font-size:12px;color:#5b6b7c}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px}
+.check input{width:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>opkg-via · Entware 借道更新</h1>
+<p>临时选择出口网口完成本次安装/更新，结束后自动恢复默认，不改变路由器分流。</p>
+</header>
+<main>
+<section id="loginBox">
+<h2>登录</h2>
+<label>管理员密码（首次见 /opt/etc/opkg-via/initial-password）</label>
+<input type="password" id="password" autocomplete="current-password">
+<button id="loginBtn">登录</button>
+<p class="err" id="loginErr"></p>
+</section>
+
+<div id="app" class="hidden">
+<section>
+<h2>状态</h2>
+<div id="status" class="small">加载中…</div>
+<button class="secondary" id="logoutBtn">退出登录</button>
+</section>
+
+<section>
+<h2>本次出口（仅当次有效，结束后自动恢复默认）</h2>
+<label>出口模式</label>
+<select id="egressMode">
+<option value="default">系统默认出口（不借道）</option>
+<option value="iface">指定网口（WireGuard/AWG/OpenVPN/PPPoE/WAN）</option>
+<option value="proxy">本地代理（sing-box/mihomo mixed 端口、Keenetic Proxy）</option>
+</select>
+<div id="ifaceBox" class="hidden">
+<label>网口</label>
+<select id="ifaceSelect"></select>
+<p class="warn" id="ifaceWarn"></p>
+</div>
+<div id="proxyBox" class="hidden">
+<label>代理地址（socks5://127.0.0.1:1080 或 http://127.0.0.1:1080）</label>
+<input type="text" id="proxyInput" placeholder="socks5://127.0.0.1:1080">
+</div>
+<div class="row">
+<div>
+<label>自定义 DNS（网口模式，逗号分隔，可空）</label>
+<input type="text" id="dnsInput" placeholder="1.1.1.1, 8.8.8.8">
+</div>
+<div>
+<label>预检目标</label>
+<input type="text" id="probeTarget" value="https://bin.entware.net/">
+</div>
+</div>
+<label class="check"><input type="checkbox" id="allowInsecure"> 本次允许不校验证书（不推荐）</label>
+<label class="check"><input type="checkbox" id="skipUpdate"> 跳过 opkg update</label>
+<button class="secondary" id="probeBtn">出口预检</button>
+<p class="small" id="probeResult"></p>
+</section>
+
+<section>
+<h2>软件源与包</h2>
+<button id="updateBtn">更新软件源</button>
+<button id="upgradeAllBtn">升级全部</button>
+<button class="secondary" id="listUpgradableBtn">查看可升级</button>
+<button class="secondary" id="listInstalledBtn">查看已安装</button>
+<div class="row">
+<div><label>安装包名（空格分隔）</label><input type="text" id="installPkgs" placeholder="curl ca-bundle"></div>
+<div><label>升级指定包（空格分隔）</label><input type="text" id="upgradePkgs" placeholder="awg-manager"></div>
+</div>
+<button id="installBtn">安装</button>
+<button id="upgradeBtn">升级指定包</button>
+<div id="pkgList" class="small" style="margin-top:10px"></div>
+</section>
+
+<section>
+<h2>常用插件清单</h2>
+<p class="small" id="catalogMeta">加载中…</p>
+<div class="row">
+<div><label>搜索</label><input type="text" id="catalogSearch" placeholder="名称 / 简介 / 包名"></div>
+<div><label>分类</label><select id="catalogCategory"><option value="">全部分类</option></select></div>
+</div>
+<button class="secondary" id="catalogRefreshBtn">刷新状态</button>
+<button class="secondary" id="catalogUpdateBtn">经所选出口更新清单</button>
+<div id="catalogList" style="margin-top:10px"></div>
+</section>
+
+<section>
+<h2>通过 URL 安装 ipk（两步确认）</h2>
+<label>ipk 直链（https）</label>
+<input type="text" id="urlInput" placeholder="https://github.com/…/xxx.ipk">
+<button id="stageUrlBtn">第一步：经所选出口下载</button>
+<div id="stageInfo" class="small"></div>
+<button id="confirmStageBtn" class="hidden">第二步：确认安装此 ipk</button>
+</section>
+
+<section>
+<h2>上传 ipk 离线安装</h2>
+<input type="file" id="uploadFile" accept=".ipk">
+<button id="uploadBtn">上传并校验</button>
+<div id="uploadInfo" class="small"></div>
+<button id="confirmUploadBtn" class="hidden">确认安装上传的 ipk</button>
+</section>
+
+<section>
+<h2>任务日志</h2>
+<p class="small" id="taskState">无任务</p>
+<pre id="log"></pre>
+<button class="danger hidden" id="cancelBtn">取消当前操作</button>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+let csrf="", pollTimer=null, logSince=0, stagingId="", uploadId="", resetForTask="", stagedForTask="";
+const $=id=>document.getElementById(id);
+async function api(path,opts){
+  opts=opts||{}; opts.headers=Object.assign({"Content-Type":"application/json"},opts.headers||{});
+  if(csrf&&opts.method&&opts.method!=="GET")opts.headers["X-CSRF-Token"]=csrf;
+  const r=await fetch(path,opts);
+  let data={}; try{data=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(data.error||("HTTP "+r.status));
+  return data;
+}
+function egress(){
+  const mode=$("egressMode").value;
+  const dns=$("dnsInput").value.split(/[,\s]+/).filter(Boolean);
+  return {mode:mode,iface:$("ifaceSelect").value||"",proxy:$("proxyInput").value.trim(),
+    dns:dns,allow_insecure:$("allowInsecure").checked};
+}
+function resetEgress(){
+  $("egressMode").value="default"; toggleEgress();
+  $("allowInsecure").checked=false;
+}
+function toggleEgress(){
+  const m=$("egressMode").value;
+  $("ifaceBox").classList.toggle("hidden",m!=="iface");
+  $("proxyBox").classList.toggle("hidden",m!=="proxy");
+  ifaceWarn();
+}
+function ifaceWarn(){
+  const sel=$("ifaceSelect"),opt=sel.options[sel.selectedIndex];
+  $("ifaceWarn").textContent=opt?opt.dataset.warning||"":"";
+}
+$("egressMode").addEventListener("change",toggleEgress);
+$("ifaceSelect").addEventListener("change",ifaceWarn);
+
+async function loadStatus(){
+  const s=await api("/api/status");
+  csrf=s.csrf||csrf;
+  const mb=n=>(n/1048576).toFixed(1)+" MiB";
+  $("status").innerHTML=
+    "版本 "+s.version+" · 架构 "+s.arch+(s.opkg_arch?"（opkg: "+s.opkg_arch+"）":"")+
+    "<br>/opt 可用 "+mb(s.disk_free)+" / 共 "+mb(s.disk_total)+
+    "<br>软件源：<br>"+(s.feeds&&s.feeds.length?s.feeds.map(escapeHtml).join("<br>"):"（未找到 feed 配置）");
+  const sel=$("ifaceSelect"); sel.innerHTML="";
+  (s.ifaces||[]).forEach(f=>{
+    const o=document.createElement("option"); o.value=f.name;
+    o.textContent=f.name+" · "+f.hint+" · MTU "+f.mtu+" · "+(f.up?"up":"down")+
+      (f.addrs&&f.addrs.length?" · "+f.addrs.join(", "):"");
+    o.dataset.warning=f.warning||"";
+    if(!f.usable)o.disabled=true;
+    sel.appendChild(o);
+  });
+  // preselect first usable tunnel-looking iface for convenience, mode stays default
+  for(const o of sel.options){if(!o.disabled&&/^(nwg|wg|awg|ovpn|tun|ppp)/.test(o.value)){sel.value=o.value;break}}
+  ifaceWarn();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+$("loginBtn").onclick=async()=>{
+  try{
+    const r=await api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})});
+    csrf=r.csrf; $("loginBox").classList.add("hidden"); $("app").classList.remove("hidden");
+    await loadStatus(); loadCatalog(); pollTask();
+  }catch(e){$("loginErr").textContent=e.message}
+};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST",body:"{}"});location.reload()};
+
+$("probeBtn").onclick=async()=>{
+  $("probeResult").textContent="预检中…";
+  try{
+    const r=await api("/api/probe",{method:"POST",body:JSON.stringify({egress:egress(),target:$("probeTarget").value})});
+    $("probeResult").innerHTML=(r.ok?'<span class="ok">预检通过</span>':'<span class="err">预检失败</span>')+
+      " 出口 "+escapeHtml(r.egress)+" · HTTP "+(r.status_code||"-")+
+      " · 源地址 "+escapeHtml(r.source_addr||"-")+" · 解析 IP "+escapeHtml(r.resolved_ip||"-")+
+      " · "+r.elapsed_ms+"ms"+(r.error?" · "+escapeHtml(r.error):"")+
+      (r.restored?"<br>"+escapeHtml(r.restored):"");
+  }catch(e){$("probeResult").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
+};
+
+async function startTask(action,extra){
+  const body=Object.assign({action:action,egress:egress(),skip_update:$("skipUpdate").checked},extra||{});
+  try{
+    await api("/api/task",{method:"POST",body:JSON.stringify(body)});
+    logSince=0;$("log").textContent="";pollTask();
+  }catch(e){alert(e.message)}
+}
+$("updateBtn").onclick=()=>startTask("update");
+$("upgradeAllBtn").onclick=()=>{if(confirm("确认升级全部已安装包？"))startTask("upgrade-all")};
+$("installBtn").onclick=()=>startTask("install",{packages:$("installPkgs").value.split(/\s+/).filter(Boolean)});
+$("upgradeBtn").onclick=()=>startTask("upgrade",{packages:$("upgradePkgs").value.split(/\s+/).filter(Boolean)});
+$("cancelBtn").onclick=async()=>{try{await api("/api/task/cancel",{method:"POST",body:"{}"})}catch(e){alert(e.message)}};
+
+async function listPkgs(kind){
+  $("pkgList").textContent="读取中…";
+  try{
+    const r=await api("/api/packages?kind="+kind);
+    const lines=(r.output||"").trim().split("\n").filter(Boolean);
+    $("pkgList").innerHTML=lines.length?("<table>"+lines.map(l=>"<tr><td>"+escapeHtml(l)+"</td></tr>").join("")+"</table>"):"（无）";
+  }catch(e){$("pkgList").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
+}
+$("listUpgradableBtn").onclick=()=>listPkgs("upgradable");
+$("listInstalledBtn").onclick=()=>listPkgs("installed");
+
+$("stageUrlBtn").onclick=async()=>{
+  stagingId="";$("confirmStageBtn").classList.add("hidden");
+  await startTask("stage-url",{url:$("urlInput").value.trim()});
+};
+$("confirmStageBtn").onclick=()=>startTask("install-staged",{staging_id:stagingId});
+$("uploadBtn").onclick=async()=>{
+  const f=$("uploadFile").files[0];
+  if(!f){alert("先选择 ipk 文件");return}
+  const fd=new FormData(); fd.append("file",f);
+  try{
+    const r=await fetch("/api/stage-upload",{method:"POST",headers:{"X-CSRF-Token":csrf},body:fd});
+    const data=await r.json();
+    if(!r.ok)throw new Error(data.error||("HTTP "+r.status));
+    uploadId=data.id;
+    $("uploadInfo").innerHTML=stageText(data);
+    $("confirmUploadBtn").classList.remove("hidden");
+  }catch(e){$("uploadInfo").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
+};
+$("confirmUploadBtn").onclick=()=>startTask("install-staged",{staging_id:uploadId});
+function stageText(d){
+  return "文件 "+escapeHtml(d.filename)+" · "+d.size+" 字节<br>SHA256 "+escapeHtml(d.sha256)+
+    "<br>包 "+escapeHtml(d.info.package)+" "+escapeHtml(d.info.version)+"（"+escapeHtml(d.info.architecture)+"）"+
+    (d.info.description?"<br>"+escapeHtml(d.info.description):"");
+}
+
+
+let catalogEntries=[];
+async function loadCatalog(){
+  try{
+    const r=await api("/api/catalog");
+    catalogEntries=r.entries||[];
+    $("catalogMeta").textContent="清单日期 "+r.updated_at+" · 来源 "+(r.source==="downloaded"?"已下载更新版":"内置版")+
+      " · 共 "+catalogEntries.length+" 条 · 本机架构 "+r.arch+(r.note?" · "+r.note:"");
+    const cats=[...new Set(catalogEntries.map(e=>e.category))];
+    const sel=$("catalogCategory"); const cur=sel.value;
+    sel.innerHTML='<option value="">全部分类</option>'+cats.map(c=>'<option>'+escapeHtml(c)+'</option>').join("");
+    sel.value=cur;
+    renderCatalog();
+  }catch(e){$("catalogMeta").innerHTML='<span class="err">清单加载失败: '+escapeHtml(e.message)+"</span>"}
+}
+function methodLabel(m){return {"feed":"官方源","thirdparty-feed":"第三方源","ipk-url":"ipk 直链","script-link":"脚本/链接"}[m]||m}
+function statusBadge(e){
+  if(!e.arch_supported)return '<span class="badge">架构不支持</span>';
+  if(e.status==="installed")return '<span class="badge installed">已装 '+(e.installed_version||"")+'</span>';
+  if(e.status==="upgradable")return '<span class="badge upgradable">可升级 '+(e.installed_version||"")+" → "+(e.upgradable_version||"")+'</span>';
+  if(e.status==="not-installed")return '<span class="badge">未装</span>';
+  return '<span class="badge">状态未知</span>';
+}
+function renderCatalog(){
+  const q=$("catalogSearch").value.trim().toLowerCase(), cat=$("catalogCategory").value;
+  const list=catalogEntries.filter(e=>(!cat||e.category===cat)&&
+    (!q||(e.name+" "+e.description+" "+(e.packages||[]).join(" ")+" "+e.category).toLowerCase().includes(q)));
+  if(!list.length){$("catalogList").innerHTML='<p class="small">没有匹配的条目</p>';return}
+  let html="",lastCat="";
+  for(const e of list){
+    if(e.category!==lastCat){html+='<h3 style="font-size:13px;margin:12px 0 6px">'+escapeHtml(e.category)+"</h3>";lastCat=e.category}
+    const dis=!e.arch_supported;
+    html+='<div class="cat-item'+(dis?" disabled":"")+'"><span class="cat-name">'+escapeHtml(e.name)+"</span>"+
+      '<span class="badge">'+methodLabel(e.method)+"</span>"+statusBadge(e)+
+      '<p class="cat-desc">'+escapeHtml(e.description)+"</p>"+
+      '<p class="cat-meta">'+(e.packages?"包: "+escapeHtml(e.packages.join(" "))+" · ":"")+
+      (e.size_hint?escapeHtml(e.size_hint)+" · ":"")+"架构: "+escapeHtml(e.architectures.join("/"))+
+      (e.homepage?' · <a href="'+escapeHtml(e.homepage)+'" target="_blank" rel="noopener">项目主页</a>':"")+"</p>"+
+      (e.risk?'<p class="warn">注意: '+escapeHtml(e.risk)+"</p>":"")+
+      (dis?'<p class="warn">本机架构不支持此条目</p>':catalogButton(e))+
+      "</div>";
+  }
+  $("catalogList").innerHTML=html;
+  document.querySelectorAll("[data-cat-install]").forEach(b=>b.onclick=()=>catalogInstall(b.dataset.catInstall));
+}
+function catalogButton(e){
+  if(e.method==="script-link")
+    return '<p class="small">脚本类安装不一键执行，请阅读项目文档后手动安装：<a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>";
+  const label=e.method==="feed"?(e.status==="upgradable"?"经所选出口升级":"经所选出口安装"):
+    e.method==="thirdparty-feed"?"查看 feed 配置并安装":"经所选出口下载 ipk（两步确认）";
+  return '<button data-cat-install="'+escapeHtml(e.id)+'">'+label+"</button>";
+}
+async function catalogInstall(id){
+  const e=catalogEntries.find(x=>x.id===id); if(!e)return;
+  if(e.method==="feed"){
+    if(e.risk&&!confirm("【"+e.name+"】注意:\n"+e.risk+"\n\n确认经当前所选出口安装 "+(e.packages||[]).join(" ")+"？"))return;
+    await startTask("catalog-install",{catalog_id:id});
+    return;
+  }
+  // thirdparty-feed / ipk-url: preview first, then confirm.
+  let p;
+  try{p=await api("/api/catalog/preview",{method:"POST",body:JSON.stringify({catalog_id:id})})}
+  catch(err){alert(err.message);return}
+  if(e.method==="thirdparty-feed"){
+    let msg="【"+e.name+"】将写入 feed 配置:\n"+p.conf_path+"\n"+p.conf_content+
+      "\n来源: "+(p.source||"")+"\n包: "+(p.packages||[]).join(" ");
+    if(p.conf_exists&&!p.conf_same){alert(msg+"\n\n已存在不同的同名配置，不会覆盖。请手动核对该文件后再处理。");return}
+    if(p.conf_exists)msg+="\n（配置已存在且一致，不重复写入）";
+    if(e.risk)msg+="\n\n注意: "+e.risk;
+    if(!confirm(msg+"\n\n确认写入并经当前所选出口安装？"))return;
+    await startTask("catalog-install",{catalog_id:id,confirm_feed:true});
+  }else{
+    let msg="【"+e.name+"】将经当前所选出口下载 ipk:\n"+p.url+"\n来源: "+(p.source||"");
+    if(e.risk)msg+="\n\n注意: "+e.risk;
+    if(!confirm(msg+"\n\n下载后会显示 SHA256，需再次确认才安装。继续？"))return;
+    stagingId="";$("confirmStageBtn").classList.add("hidden");
+    await startTask("catalog-install",{catalog_id:id});
+  }
+}
+$("catalogSearch").addEventListener("input",renderCatalog);
+$("catalogCategory").addEventListener("change",renderCatalog);
+$("catalogRefreshBtn").onclick=loadCatalog;
+$("catalogUpdateBtn").onclick=()=>startTask("catalog-update");
+
+async function pollTask(){
+  if(pollTimer)clearTimeout(pollTimer);
+  try{
+    const r=await api("/api/task?since="+logSince);
+    if(r.task){
+      const t=r.task;
+      if(t.lines&&t.lines.length){
+        $("log").textContent+=t.lines.join("\n")+"\n";
+        $("log").scrollTop=$("log").scrollHeight;
+      }
+      logSince=r.next;
+      $("taskState").textContent=t.running?("进行中: "+t.action):
+        (t.success?("已完成: "+t.action):("失败: "+t.action+" "+(t.error||"")))+
+        (t.restored?" · "+t.restored:"");
+      $("cancelBtn").classList.toggle("hidden",!t.running);
+      if(!t.running&&t.staging_id&&(t.action==="stage-url"||t.action==="catalog-install")&&stagedForTask!==t.id){
+        stagedForTask=t.id;
+        stagingId=t.staging_id;
+        const s=await api("/api/staging?id="+encodeURIComponent(stagingId));
+        $("stageInfo").innerHTML=stageText(s);
+        $("confirmStageBtn").classList.remove("hidden");
+      }
+      if(!t.running&&logSince>0&&resetForTask!==t.id){
+        // Temporary selection semantics: selector returns to default once.
+        resetForTask=t.id;
+        resetEgress();
+        loadStatus().catch(()=>{}); loadCatalog();
+      }
+      if(t.running){pollTimer=setTimeout(pollTask,1000);return}
+    }
+  }catch(e){/* not logged in yet */}
+  pollTimer=setTimeout(pollTask,3000);
+}
+// Try existing session.
+(async()=>{
+  try{await loadStatus();loadCatalog();$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");pollTask()}
+  catch(e){}
+})();
+</script>
+</body>
+</html>
