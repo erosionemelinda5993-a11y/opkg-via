@@ -1,0 +1,7 @@
+build/
+dist/
+*.ipk
+*.zip
+config.json
+initial-password
+*.log
