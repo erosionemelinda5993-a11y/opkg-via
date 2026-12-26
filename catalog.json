@@ -1,0 +1,1068 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26",
+  "entries": [
+    {
+      "id": "awg-manager",
+      "name": "AWG Manager（上游俄语原版）",
+      "category": "代理与 VPN",
+      "description": "AmneziaWG/WireGuard 隧道 Web 管理面板（上游俄语原版），Keenetic 上最常用的 AWG 客户端管理工具。中文版见清单末尾「中文汉化项目」分类。",
+      "method": "thirdparty-feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "约 10–20 MiB（含依赖）",
+      "risk": "此条装的是上游俄语原版：若本机已装 AWG Manager 中文版，切勿用此条安装或启用此源，opkg 会把中文版覆盖回俄语原版，后续 upgrade 也会继续覆盖；中文版请用清单末尾「AWG Manager 中文版」条目。会改路由与防火墙规则管理隧道流量；第三方源为 http 明文源，索引与包无 TLS 保护，安装前请确认来源可信。需 KeeneticOS 已装 WireGuard 组件。",
+      "source": "第三方源 repo.hoaxisr.ru（AWG Manager 官方源），非 Entware 官方源",
+      "packages": [
+        "awg-manager"
+      ],
+      "homepage": "https://github.com/hoaxisr/awg-manager",
+      "feed_name": "hoaxisr",
+      "feed_url_template": "http://repo.hoaxisr.ru/{repo_arch}",
+      "feed_conf_file": "awg_manager.conf"
+    },
+    {
+      "id": "xkeen",
+      "name": "XKeen",
+      "category": "代理与 VPN",
+      "description": "Keenetic 上 Xray/Mihomo 分流管理脚本，配合连接策略做域名/IP 分流。",
+      "method": "script-link",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "约 30–60 MiB（内核+规则）",
+      "risk": "官方安装方式为远程脚本（curl | sh），本插件不一键执行；会改 iptables 与分流策略，装前请阅读项目文档并备份配置。",
+      "source": "GitHub 项目 jameszeroX/XKeen，脚本安装",
+      "url": "https://github.com/jameszeroX/XKeen",
+      "homepage": "https://github.com/jameszeroX/XKeen"
+    },
+    {
+      "id": "xray-core",
+      "name": "Xray-core",
+      "category": "代理与 VPN",
+      "description": "Xray 代理内核（VLESS/VMess/Trojan 等协议），XKeen 等分流工具的底层。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 11 MiB",
+      "risk": "仅内核无面板，需自备配置；用作分流时会改路由/防火墙。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "xray-core"
+      ],
+      "homepage": "https://github.com/XTLS/Xray-core"
+    },
+    {
+      "id": "mihomo",
+      "name": "Mihomo",
+      "category": "代理与 VPN",
+      "description": "Clash.Meta 后继的规则代理内核，支持订阅与规则分流。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 21 MiB，内存占用较高",
+      "risk": "仅内核；TUN/透明代理模式会改路由与 DNS。MT7628 等小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "mihomo"
+      ],
+      "homepage": "https://github.com/MetaCubeX/mihomo"
+    },
+    {
+      "id": "sing-box-go",
+      "name": "sing-box",
+      "category": "代理与 VPN",
+      "description": "多协议代理内核（官方源包名 sing-box-go），AWG Manager 等工具亦内嵌使用。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 21 MiB",
+      "risk": "仅内核无面板；透明代理模式会改路由与 DNS。小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "sing-box-go"
+      ],
+      "homepage": "https://github.com/SagerNet/sing-box"
+    },
+    {
+      "id": "shadowsocks-libev",
+      "name": "Shadowsocks (libev)",
+      "category": "代理与 VPN",
+      "description": "轻量 Shadowsocks 客户端 ss-local，适合老机型做本地 SOCKS5 出口。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 60 KiB",
+      "risk": "协议较老，抗封锁能力弱；仅本地代理，不自动分流。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "shadowsocks-libev-ss-local"
+      ]
+    },
+    {
+      "id": "trojan",
+      "name": "Trojan",
+      "category": "代理与 VPN",
+      "description": "Trojan 代理客户端/服务端，TLS 伪装流量。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 330 KiB",
+      "risk": "需自备服务器与域名证书。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "trojan"
+      ]
+    },
+    {
+      "id": "tor",
+      "name": "Tor",
+      "category": "代理与 VPN",
+      "description": "Tor 匿名网络客户端，可作 SOCKS5 出口。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 1.6 MiB",
+      "risk": "速度慢；出口节点不可控，不适合作为日常主力出口。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "tor"
+      ],
+      "homepage": "https://www.torproject.org"
+    },
+    {
+      "id": "zerotier",
+      "name": "ZeroTier",
+      "category": "代理与 VPN",
+      "description": "虚拟局域网组网，异地设备如在同一局域网。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 0.7 MiB",
+      "risk": "会创建虚拟网口并改路由表；依赖 ZeroTier 官方根服务器。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "zerotier"
+      ],
+      "homepage": "https://www.zerotier.com"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "category": "代理与 VPN",
+      "description": "基于 WireGuard 的组网工具，异地访问家庭内网。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 19 MiB，内存占用较高",
+      "risk": "会创建虚拟网口改路由；需 Tailscale 账号。小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "tailscale"
+      ],
+      "homepage": "https://tailscale.com"
+    },
+    {
+      "id": "netbird",
+      "name": "NetBird",
+      "category": "代理与 VPN",
+      "description": "开源组网工具（WireGuard 底层），可自建管理端。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 14 MiB",
+      "risk": "会创建虚拟网口改路由；需账号或自建服务器。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "netbird"
+      ],
+      "homepage": "https://netbird.io"
+    },
+    {
+      "id": "wireguard-tools",
+      "name": "WireGuard 工具",
+      "category": "代理与 VPN",
+      "description": "wg/wg-quick 命令行工具，手动管理 WireGuard 接口。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 45 KiB",
+      "risk": "Keenetic 原生已有 WireGuard 客户端，一般无需另装；手动改接口可能与 NDMS 策略冲突。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "wireguard-tools"
+      ]
+    },
+    {
+      "id": "openvpn",
+      "name": "OpenVPN",
+      "category": "代理与 VPN",
+      "description": "OpenVPN 客户端/服务端（OpenSSL 版）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 330 KiB",
+      "risk": "Keenetic 原生支持 OpenVPN 客户端；Entware 版手动配置会改路由。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "openvpn-openssl"
+      ]
+    },
+    {
+      "id": "strongswan",
+      "name": "strongSwan",
+      "category": "代理与 VPN",
+      "description": "IPsec/IKEv2 VPN 实现。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 200 KiB",
+      "risk": "配置复杂，会改路由与防火墙。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "strongswan"
+      ]
+    },
+    {
+      "id": "frp",
+      "name": "frp 内网穿透",
+      "category": "代理与 VPN",
+      "description": "frp 客户端/服务端，把内网服务经公网服务器映射出去（官方源包名 frp-go）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 13 MiB",
+      "risk": "把内网服务暴露到公网，务必设强口令与访问控制。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "frp-go"
+      ],
+      "homepage": "https://github.com/fatedier/frp"
+    },
+    {
+      "id": "adguardhome",
+      "name": "AdGuard Home",
+      "category": "DNS 与广告过滤",
+      "description": "全网广告过滤与 DNS 管理面板（官方源包名 adguardhome-go）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 11 MiB，内存占用较高",
+      "risk": "会接管局域网 DNS（53 端口），与 Keenetic 原生 DNS/DoT 功能冲突，装前确认 DNS 规划；小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "adguardhome-go"
+      ],
+      "homepage": "https://github.com/AdguardTeam/AdGuardHome"
+    },
+    {
+      "id": "dnscrypt-proxy2",
+      "name": "dnscrypt-proxy",
+      "category": "DNS 与广告过滤",
+      "description": "加密 DNS 代理（DNSCrypt/DoH），防 DNS 污染与劫持。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 4.6 MiB",
+      "risk": "会改本机 DNS 解析路径，配置错误可能导致全网无法解析。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "dnscrypt-proxy2"
+      ],
+      "homepage": "https://github.com/DNSCrypt/dnscrypt-proxy"
+    },
+    {
+      "id": "smartdns",
+      "name": "SmartDNS",
+      "category": "DNS 与广告过滤",
+      "description": "智能 DNS 服务器，多上游并发查询取最快结果。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 200 KiB",
+      "risk": "接管 DNS 前确认与路由器原生 DNS 的分工。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "smartdns"
+      ]
+    },
+    {
+      "id": "stubby",
+      "name": "Stubby",
+      "category": "DNS 与广告过滤",
+      "description": "DNS-over-TLS 加密解析客户端。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 21 KiB",
+      "risk": "会改本机 DNS 解析路径。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "stubby"
+      ]
+    },
+    {
+      "id": "nextdns",
+      "name": "NextDNS CLI",
+      "category": "DNS 与广告过滤",
+      "description": "NextDNS 云端过滤 DNS 的本地客户端。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 3.7 MiB",
+      "risk": "依赖 NextDNS 云服务与账号；会改 DNS 路径。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "nextdns"
+      ],
+      "homepage": "https://nextdns.io"
+    },
+    {
+      "id": "dnsmasq-full",
+      "name": "dnsmasq (full)",
+      "category": "DNS 与广告过滤",
+      "description": "完整版 dnsmasq，DHCP/DNS 服务，常被分流工具用作 DNS 分流底座。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 200 KiB",
+      "risk": "与 Keenetic 原生 DHCP/DNS 冲突风险高，无明确需求不要装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "dnsmasq-full"
+      ]
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission",
+      "category": "下载与文件共享",
+      "description": "轻量 BT 下载客户端（守护进程+Web 界面）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 0.7 MiB，下载文件另占存储",
+      "risk": "下载数据写 USB 硬盘/U 盘，长期写闪存会损耗寿命；注意端口转发与做种流量。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "transmission-daemon",
+        "transmission-web"
+      ],
+      "homepage": "https://transmissionbt.com"
+    },
+    {
+      "id": "aria2",
+      "name": "aria2",
+      "category": "下载与文件共享",
+      "description": "多协议下载工具（HTTP/FTP/BT/磁力），可配 Web 前端。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 0.9 MiB",
+      "risk": "下载目录建议放 USB 存储。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "aria2"
+      ]
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "category": "下载与文件共享",
+      "description": "功能完整的 BT 客户端（无头版+Web UI）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 8.2 MiB，内存占用较高",
+      "risk": "小内存机型慎装；下载写 USB 存储。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "qbittorrent"
+      ]
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "category": "下载与文件共享",
+      "description": "去中心化文件同步，设备间自动同步文件夹。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 13 MiB，内存占用较高",
+      "risk": "同步数据占存储；小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "syncthing"
+      ],
+      "homepage": "https://syncthing.net"
+    },
+    {
+      "id": "samba4-server",
+      "name": "Samba 服务器",
+      "category": "下载与文件共享",
+      "description": "SMB 文件共享服务（Keenetic 原生已有 SMB，一般无需另装）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 240 KiB（依赖另计）",
+      "risk": "与原生 SMB 服务端口冲突，二选一。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "samba4-server"
+      ]
+    },
+    {
+      "id": "minidlna",
+      "name": "MiniDLNA",
+      "category": "下载与文件共享",
+      "description": "DLNA 媒体服务器，电视/盒子播放路由器硬盘里的视频。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 150 KiB",
+      "risk": "媒体库索引占 CPU 与存储。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "minidlna"
+      ]
+    },
+    {
+      "id": "vsftpd",
+      "name": "vsftpd",
+      "category": "下载与文件共享",
+      "description": "FTP 服务器（无 TLS）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 60 KiB",
+      "risk": "FTP 明文传输，不要暴露到公网。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "vsftpd"
+      ]
+    },
+    {
+      "id": "filebrowser",
+      "name": "File Browser",
+      "category": "下载与文件共享",
+      "description": "Web 文件管理器，浏览器里管理路由器文件。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 15 MiB",
+      "risk": "等同文件系统远程访问权限，务必强口令、只绑 LAN。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "filebrowser"
+      ],
+      "homepage": "https://filebrowser.org"
+    },
+    {
+      "id": "mc",
+      "name": "Midnight Commander",
+      "category": "系统工具",
+      "description": "终端双栏文件管理器 mc，SSH 下管理文件方便。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 1.2 MiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "mc"
+      ]
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "category": "系统工具",
+      "description": "进程与资源占用查看工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 150 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "htop"
+      ]
+    },
+    {
+      "id": "iperf3",
+      "name": "iperf3",
+      "category": "系统工具",
+      "description": "网络带宽测试工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 4 KiB（依赖另计）",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "iperf3"
+      ]
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "category": "系统工具",
+      "description": "抓包分析工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 460 KiB",
+      "risk": "抓包内容含隐私，勿随意分享。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "tcpdump"
+      ]
+    },
+    {
+      "id": "smartmontools",
+      "name": "smartmontools",
+      "category": "系统工具",
+      "description": "硬盘健康监测（smartctl），看 USB 硬盘 SMART 信息。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 330 KiB",
+      "risk": "部分 USB 硬盘盒不支持 SMART 透传。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "smartmontools"
+      ]
+    },
+    {
+      "id": "sd-idle",
+      "name": "sd-idle",
+      "category": "系统工具",
+      "description": "硬盘闲置停转工具（官方源无 hd-idle，此为对应包）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 6 KiB",
+      "risk": "频繁启停反而损硬盘，停转时间别设太短。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "sd-idle"
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "category": "系统工具",
+      "description": "命令行 HTTP 客户端，许多安装脚本依赖它。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 85 KiB（依赖另计）",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "curl"
+      ]
+    },
+    {
+      "id": "wget-ssl",
+      "name": "wget (SSL)",
+      "category": "系统工具",
+      "description": "支持 HTTPS 的完整版 wget（固件 busybox wget 可能不支持 HTTPS）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 250 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "wget-ssl"
+      ]
+    },
+    {
+      "id": "ca-certificates",
+      "name": "CA 证书包",
+      "category": "系统工具",
+      "description": "系统根证书集合，HTTPS 校验依赖。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 116 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "ca-certificates"
+      ]
+    },
+    {
+      "id": "iptables",
+      "name": "iptables",
+      "category": "系统工具",
+      "description": "防火墙规则工具（分流类插件常用依赖）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 200 KiB",
+      "risk": "NDMS 会刷新 netfilter 规则，手动规则可能被覆盖或与系统策略冲突。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "iptables"
+      ]
+    },
+    {
+      "id": "ip-full",
+      "name": "ip-full",
+      "category": "系统工具",
+      "description": "完整版 iproute2（ip rule/route 等高级功能）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 160 KiB",
+      "risk": "手动改路由规则可能断网，改前记录原状。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "ip-full"
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "系统工具",
+      "description": "音视频转码/流媒体工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 160 KiB（依赖另计）",
+      "risk": "路由器 CPU 转码很慢，仅适合轻量任务。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "ffmpeg"
+      ]
+    },
+    {
+      "id": "ttyd",
+      "name": "ttyd",
+      "category": "系统工具",
+      "description": "Web 终端，浏览器里打开路由器 shell。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 440 KiB",
+      "risk": "等同 SSH 远程权限，务必强口令、只绑 LAN，不要暴露公网。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "ttyd"
+      ]
+    },
+    {
+      "id": "openssh-sftp-server",
+      "name": "OpenSSH SFTP",
+      "category": "系统工具",
+      "description": "SFTP 服务端组件，配合 Entware SSH 传文件。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 75 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "openssh-sftp-server"
+      ]
+    },
+    {
+      "id": "socat",
+      "name": "socat",
+      "category": "系统工具",
+      "description": "多用途网络转发/调试工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 165 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "socat"
+      ]
+    },
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "category": "系统工具",
+      "description": "局域网扫描与端口探测。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 2.7 MiB",
+      "risk": "只扫描自己有权管理的网络。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "nmap"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "开发运行环境",
+      "description": "版本控制工具（完整版含 HTTP 传输组件）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包合计约 10 MiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "git",
+        "git-http"
+      ]
+    },
+    {
+      "id": "python3",
+      "name": "Python 3",
+      "category": "开发运行环境",
+      "description": "Python 解释器与标准库，许多脚本插件的运行环境。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "元包，实际占用约 30–60 MiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "python3"
+      ]
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "category": "开发运行环境",
+      "description": "JavaScript 运行时（官方源无 mips 大端包）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10"
+      ],
+      "size_hint": "包约 11 MiB，内存占用较高",
+      "risk": "小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "node"
+      ]
+    },
+    {
+      "id": "nginx-ssl",
+      "name": "Nginx",
+      "category": "开发运行环境",
+      "description": "Web 服务器/反向代理（官方源包名 nginx-ssl）。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 570 KiB",
+      "risk": "与路由器管理页面端口冲突时需改监听端口。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "nginx-ssl"
+      ]
+    },
+    {
+      "id": "lighttpd",
+      "name": "lighttpd",
+      "category": "开发运行环境",
+      "description": "轻量 Web 服务器。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 235 KiB",
+      "risk": "注意与管理页面端口冲突。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "lighttpd"
+      ]
+    },
+    {
+      "id": "php8",
+      "name": "PHP 8",
+      "category": "开发运行环境",
+      "description": "PHP 解释器与 FPM，跑小型 Web 应用。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包合计约 2 MiB（依赖另计）",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "php8",
+        "php8-fpm"
+      ]
+    },
+    {
+      "id": "mariadb-server",
+      "name": "MariaDB",
+      "category": "开发运行环境",
+      "description": "MySQL 兼容数据库服务器。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 11 MiB，内存与存储占用高",
+      "risk": "数据库文件放 USB 存储；小内存机型慎装。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "mariadb-server"
+      ]
+    },
+    {
+      "id": "redis-server",
+      "name": "Redis",
+      "category": "开发运行环境",
+      "description": "内存键值数据库。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 1.3 MiB",
+      "risk": "数据在内存，小内存机型注意上限。",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "redis-server"
+      ]
+    },
+    {
+      "id": "sqlite3-cli",
+      "name": "SQLite3 CLI",
+      "category": "开发运行环境",
+      "description": "SQLite 命令行工具。",
+      "method": "feed",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "包约 200 KiB",
+      "risk": "",
+      "source": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+      "packages": [
+        "sqlite3-cli"
+      ]
+    },
+    {
+      "id": "awg-manager-zh",
+      "name": "AWG Manager 中文版",
+      "category": "中文汉化项目",
+      "description": "AWG Manager 汉化版（中文 fork），界面与文档中文，更新指向 fork 不回上游。切勿再启用上游俄语源，否则 upgrade 会覆盖回原版。",
+      "method": "ipk-url",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "约 10–20 MiB（含依赖）",
+      "risk": "安装前务必先核对该 Release 页面确有对应架构 ipk 资产（该 Release 曾出现空包问题）；下载后本插件会显示 SHA256，确认无误再安装。会改路由与防火墙。",
+      "source": "GitHub Release：erosionemelinda5993-a11y/awg-manager（中文 fork）",
+      "packages": [
+        "awg-manager"
+      ],
+      "url": "https://github.com/erosionemelinda5993-a11y/awg-manager/releases/download/v2.22.0-zh.1/awg-manager_2.22.0-zh.1_{arch}-kn.ipk",
+      "homepage": "https://github.com/erosionemelinda5993-a11y/awg-manager"
+    },
+    {
+      "id": "bypass-keenetic-zh",
+      "name": "bypass_keenetic 中文版",
+      "category": "中文汉化项目",
+      "description": "按域名/IP 绕过封锁的分流工具汉化版（DFR11 fork），含 Telegram 机器人管理。",
+      "method": "script-link",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "",
+      "risk": "脚本类安装，本插件不一键执行；会改分流与 DNS 相关配置，按项目中文文档手动安装。",
+      "source": "GitHub：DFR11/bypass_keenetic（中文 fork）",
+      "url": "https://github.com/DFR11/bypass_keenetic",
+      "homepage": "https://github.com/DFR11/bypass_keenetic"
+    },
+    {
+      "id": "keenetic-tor-zh",
+      "name": "keenetic_tor 中文版",
+      "category": "中文汉化项目",
+      "description": "Keenetic 上 Tor 分流工具汉化版（用户 fork）。",
+      "method": "script-link",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "",
+      "risk": "脚本类安装，本插件不一键执行；Tor 出口速度慢且不可控。",
+      "source": "GitHub：erosionemelinda5993-a11y/keenetic_tor（中文 fork）",
+      "url": "https://github.com/erosionemelinda5993-a11y/keenetic_tor",
+      "homepage": "https://github.com/erosionemelinda5993-a11y/keenetic_tor"
+    },
+    {
+      "id": "susanin-keenetic",
+      "name": "Susanin.Keenetic",
+      "category": "中文汉化项目",
+      "description": "Keenetic 分流工具（上游俄语版；汉化版尚无公开 fork，未发布）。",
+      "method": "script-link",
+      "architectures": [
+        "mipsel-3.4",
+        "aarch64-3.10",
+        "mips-3.4"
+      ],
+      "size_hint": "",
+      "risk": "此处链接为上游原版，界面俄语；汉化版未发布，不要从不明来源下载所谓汉化包。",
+      "source": "GitHub 上游：R17a/Susanin.Keenetic",
+      "url": "https://github.com/R17a/Susanin.Keenetic",
+      "homepage": "https://github.com/R17a/Susanin.Keenetic"
+    }
+  ]
+}
