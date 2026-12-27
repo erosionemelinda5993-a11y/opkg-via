@@ -21,7 +21,7 @@ import (
 )
 
 // version is overridden at release build time via -ldflags -X.
-var version = "0.3.0"
+var version = "0.3.1"
 
 const defaultPort = 8931
 

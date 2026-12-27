@@ -30,6 +30,9 @@ pre{background:#0f172a;color:#d7e3f0;border-radius:8px;padding:10px;height:300px
 table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{border-bottom:1px solid #e5ebef;padding:5px 6px;text-align:left;vertical-align:top}
 .hidden{display:none}
+@keyframes confirmPulse{0%,100%{box-shadow:0 0 0 0 rgba(21,128,61,.55)}50%{box-shadow:0 0 0 9px rgba(21,128,61,0)}}
+button.pulse{animation:confirmPulse 1s ease-in-out 4}
+.stage-hint{font-weight:600;color:#166534;margin:10px 0 4px}
 .cat-item{border:1px solid #e5ebef;border-radius:8px;padding:10px 12px;margin-bottom:8px}
 .cat-item.disabled{opacity:.55}
 .cat-name{font-weight:600;font-size:14px}
@@ -130,21 +133,31 @@ td,th{border-bottom:1px solid #e5ebef;padding:5px 6px;text-align:left;vertical-a
 <div id="catalogList" style="margin-top:10px"></div>
 </section>
 
-<section>
+<section id="urlSection">
 <h2 data-i18n="urlTitle">通过 URL 安装 ipk（两步确认）</h2>
 <label data-i18n="urlLabel">ipk 直链（https）</label>
 <input type="text" id="urlInput" placeholder="https://github.com/…/xxx.ipk">
 <button id="stageUrlBtn" data-i18n="stageUrlBtn">第一步：经所选出口下载</button>
+<div id="stageBox" class="hidden">
+<p class="stage-hint" id="stageHint"></p>
 <div id="stageInfo" class="small"></div>
-<button id="confirmStageBtn" class="hidden" data-i18n="confirmStageBtn">第二步：确认安装此 ipk</button>
+<p class="small" id="stageEgressLine"></p>
+<button id="confirmStageBtn" data-i18n="confirmStageBtn">第二步：确认安装此 ipk</button>
+<button id="discardStageBtn" class="secondary" data-i18n="discardStageBtn">取消待确认</button>
+</div>
 </section>
 
-<section>
+<section id="uploadSection">
 <h2 data-i18n="uploadTitle">上传 ipk 离线安装</h2>
 <input type="file" id="uploadFile" accept=".ipk">
 <button id="uploadBtn" data-i18n="uploadBtn">上传并校验</button>
+<div id="uploadBox" class="hidden">
+<p class="stage-hint" id="uploadHint"></p>
 <div id="uploadInfo" class="small"></div>
-<button id="confirmUploadBtn" class="hidden" data-i18n="confirmUploadBtn">确认安装上传的 ipk</button>
+<p class="small" id="uploadEgressLine"></p>
+<button id="confirmUploadBtn" data-i18n="confirmUploadBtn">确认安装上传的 ipk</button>
+<button id="discardUploadBtn" class="secondary" data-i18n="discardStageBtn">取消待确认</button>
+</div>
 </section>
 
 <section>
@@ -188,7 +201,13 @@ confirmFeedInstall:"\n\n确认写入并经当前所选出口安装？",
 previewIpk:"【{name}】将经当前所选出口下载 ipk:\n{url}\n来源: {source}",
 confirmIpkDownload:"\n\n下载后会显示 SHA256，需再次确认才安装。继续？",
 stageFile:"文件 {name} · {size} 字节",stagePkg:"包 {pkg} {ver}（{arch}）",
-taskRunning:"进行中: {action}",taskDone:"已完成: {action}",taskFailed:"失败: {action} {err}"},
+taskRunning:"进行中: {action}",taskDone:"已完成: {action}",taskFailed:"失败: {action} {err}",
+stageReadyHint:"下载完成，请核对 SHA256 后点「第二步：确认安装此 ipk」。",
+uploadReadyHint:"上传校验完成，请核对 SHA256 后点确认安装。",
+egressWillUse:"确认安装将使用出口：{egress}（补依赖走此出口，可在上方改选；安装结束后恢复默认）",
+egressNameDefault:"系统默认出口",egressNameIface:"网口 {iface}",egressNameProxy:"代理 {proxy}",
+ipkPendingBtn:"已下载，待确认安装 ↓",discardStageBtn:"取消待确认",
+confirmDiscardStage:"取消这个待确认的 ipk？已下载的文件会被删除。",},
 en:{title:"opkg-via · Entware Egress Helper",subtitle:"Pick an egress interface for this install/update only; the default is restored automatically afterwards and router traffic splitting is untouched.",
 login:"Log in",passwordLabel:"Admin password (first time: see /opt/etc/opkg-via/initial-password)",status:"Status",logout:"Log out",loading:"Loading…",
 egressTitle:"Egress for this operation (one-time only; default restored afterwards)",egressMode:"Egress mode",modeDefault:"System default egress (no detour)",
@@ -219,7 +238,13 @@ confirmFeedInstall:"\n\nWrite it and install via the currently selected egress?"
 previewIpk:"[{name}] The ipk will be downloaded via the currently selected egress:\n{url}\nSource: {source}",
 confirmIpkDownload:"\n\nThe SHA256 will be shown after download; installation needs a second confirmation. Continue?",
 stageFile:"File {name} · {size} bytes",stagePkg:"Package {pkg} {ver} ({arch})",
-taskRunning:"Running: {action}",taskDone:"Done: {action}",taskFailed:"Failed: {action} {err}"},
+taskRunning:"Running: {action}",taskDone:"Done: {action}",taskFailed:"Failed: {action} {err}",
+stageReadyHint:"Download complete. Check the SHA256, then click \"Step 2: confirm installing this ipk\".",
+uploadReadyHint:"Upload verified. Check the SHA256, then confirm the install.",
+egressWillUse:"The install will use egress: {egress} (dependencies use it too; change it above if needed; the default is restored after install)",
+egressNameDefault:"system default egress",egressNameIface:"interface {iface}",egressNameProxy:"proxy {proxy}",
+ipkPendingBtn:"Downloaded — awaiting confirmation ↓",discardStageBtn:"Discard pending",
+confirmDiscardStage:"Discard this pending ipk? The downloaded file will be deleted.",},
 ru:{title:"opkg-via · Выход для Entware",subtitle:"Выберите интерфейс выхода только для этой установки/обновления; после завершения выход по умолчанию восстанавливается автоматически, разделение трафика роутера не меняется.",
 login:"Войти",passwordLabel:"Пароль администратора (первый раз: см. /opt/etc/opkg-via/initial-password)",status:"Состояние",logout:"Выйти",loading:"Загрузка…",
 egressTitle:"Выход для этой операции (только один раз; затем восстанавливается по умолчанию)",egressMode:"Режим выхода",modeDefault:"Выход по умолчанию (без обхода)",
@@ -250,7 +275,13 @@ confirmFeedInstall:"\n\nЗаписать её и установить через
 previewIpk:"[{name}] ipk будет скачан через текущий выбранный выход:\n{url}\nИсточник: {source}",
 confirmIpkDownload:"\n\nПосле загрузки будет показан SHA256; для установки потребуется второе подтверждение. Продолжить?",
 stageFile:"Файл {name} · {size} байт",stagePkg:"Пакет {pkg} {ver} ({arch})",
-taskRunning:"Выполняется: {action}",taskDone:"Готово: {action}",taskFailed:"Ошибка: {action} {err}"}
+taskRunning:"Выполняется: {action}",taskDone:"Готово: {action}",taskFailed:"Ошибка: {action} {err}",
+stageReadyHint:"Загрузка завершена. Проверьте SHA256 и нажмите «Шаг 2: подтвердить установку этого ipk».",
+uploadReadyHint:"Загрузка проверена. Проверьте SHA256 и подтвердите установку.",
+egressWillUse:"Установка будет использовать выход: {egress} (зависимости — тоже; при необходимости измените выше; после установки восстанавливается выход по умолчанию)",
+egressNameDefault:"выход по умолчанию",egressNameIface:"интерфейс {iface}",egressNameProxy:"прокси {proxy}",
+ipkPendingBtn:"Скачано — ожидает подтверждения ↓",discardStageBtn:"Отменить ожидание",
+confirmDiscardStage:"Отменить этот ожидающий ipk? Скачанный файл будет удалён.",}
 };
 function detectLang(){
   const saved=localStorage.getItem("opkg-via-lang");
@@ -267,6 +298,7 @@ function t(key,vars){
   return s;
 }
 let csrf="", pollTimer=null, logSince=0, stagingId="", uploadId="", resetForTask="", stagedForTask="";
+let pendingStage=null; // {kind:"stage"|"upload", data:stagedInfo} awaiting step-2 confirmation
 const $=id=>document.getElementById(id);
 function applyLang(){
   document.documentElement.lang={zh:"zh-CN",en:"en",ru:"ru"}[lang];
@@ -277,6 +309,7 @@ function applyLang(){
   if($("status").dataset.loaded!=="1")$("status").textContent=t("loading");
   if($("catalogMeta").dataset.loaded!=="1")$("catalogMeta").textContent=t("loading");
   if($("taskState").dataset.loaded!=="1")$("taskState").textContent=t("noTask");
+  updatePendingUI();
 }
 document.querySelectorAll(".lang-switch button").forEach(b=>b.onclick=()=>{
   lang=b.dataset.lang;
@@ -312,8 +345,80 @@ function ifaceWarn(){
   const sel=$("ifaceSelect"),opt=sel.options[sel.selectedIndex];
   $("ifaceWarn").textContent=opt?opt.dataset.warning||"":"";
 }
-$("egressMode").addEventListener("change",toggleEgress);
-$("ifaceSelect").addEventListener("change",ifaceWarn);
+$("egressMode").addEventListener("change",()=>{toggleEgress();updatePendingUI()});
+$("ifaceSelect").addEventListener("change",()=>{ifaceWarn();updatePendingUI()});
+$("proxyInput").addEventListener("input",updatePendingUI);
+
+function egressDesc(){
+  const e=egress();
+  if(e.mode==="iface")return t("egressNameIface",{iface:e.iface||"?"});
+  if(e.mode==="proxy")return t("egressNameProxy",{proxy:e.proxy||"?"});
+  return t("egressNameDefault");
+}
+function setEgress(spec){
+  if(!spec)return;
+  $("egressMode").value=spec.mode||"default";
+  if(spec.mode==="iface"&&spec.iface){
+    const sel=$("ifaceSelect");
+    if(![...sel.options].some(o=>o.value===spec.iface)){
+      const o=document.createElement("option");o.value=spec.iface;o.textContent=spec.iface;
+      sel.appendChild(o);
+    }
+    sel.value=spec.iface;
+  }
+  if(spec.mode==="proxy")$("proxyInput").value=spec.proxy||"";
+  $("dnsInput").value=(spec.dns||[]).join(", ");
+  $("allowInsecure").checked=!!spec.allow_insecure;
+  toggleEgress();
+}
+function updatePendingUI(){
+  if(!pendingStage)return;
+  const d=pendingStage.data, upload=pendingStage.kind==="upload";
+  $(upload?"uploadHint":"stageHint").textContent=t(upload?"uploadReadyHint":"stageReadyHint");
+  $(upload?"uploadInfo":"stageInfo").innerHTML=stageText(d);
+  $(upload?"uploadEgressLine":"stageEgressLine").textContent=t("egressWillUse",{egress:egressDesc()});
+}
+function showPending(kind,data,opts){
+  opts=opts||{};
+  pendingStage={kind:kind,data:data};
+  if(kind==="upload"){uploadId=data.id;$("uploadBox").classList.remove("hidden");$("stageBox").classList.add("hidden")}
+  else{stagingId=data.id;$("stageBox").classList.remove("hidden");$("uploadBox").classList.add("hidden")}
+  // Step 2 reuses the egress the download used (same two-step operation);
+  // the user can still change it, and it resets after the install task.
+  if(data.egress)setEgress(data.egress);
+  updatePendingUI();
+  if(catalogEntries.length)renderCatalog();
+  if(opts.scroll){
+    const sec=$(kind==="upload"?"uploadSection":"urlSection");
+    sec.scrollIntoView({behavior:"smooth",block:"center"});
+    const btn=$(kind==="upload"?"confirmUploadBtn":"confirmStageBtn");
+    btn.classList.remove("pulse");void btn.offsetWidth;btn.classList.add("pulse");
+    setTimeout(()=>btn.classList.remove("pulse"),4200);
+  }
+}
+function clearPending(){
+  pendingStage=null;stagingId="";uploadId="";
+  $("stageBox").classList.add("hidden");$("uploadBox").classList.add("hidden");
+  if(catalogEntries.length)renderCatalog();
+}
+async function discardPending(){
+  if(!pendingStage)return;
+  if(!confirm(t("confirmDiscardStage")))return;
+  try{await api("/api/staging/discard",{method:"POST",body:JSON.stringify({id:pendingStage.data.id})})}catch(e){}
+  clearPending();resetEgress();
+}
+async function replacePending(){
+  // A new download/upload supersedes an older pending confirmation.
+  if(!pendingStage)return;
+  try{await api("/api/staging/discard",{method:"POST",body:JSON.stringify({id:pendingStage.data.id})})}catch(e){}
+  clearPending();
+}
+async function restoreStaging(){
+  try{
+    const r=await api("/api/staging");
+    if(r.staging)showPending(r.staging.source==="upload"?"upload":"stage",r.staging,{});
+  }catch(e){/* none pending */}
+}
 
 async function loadStatus(){
   const s=await api("/api/status");
@@ -333,7 +438,10 @@ async function loadStatus(){
     if(!f.usable)o.disabled=true;
     sel.appendChild(o);
   });
-  if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+  if(prev&&![...sel.options].some(o=>o.value===prev)){
+    const o=document.createElement("option");o.value=prev;o.textContent=prev;sel.appendChild(o);
+  }
+  if(prev)sel.value=prev;
   else for(const o of sel.options){if(!o.disabled&&/^(nwg|wg|awg|ovpn|tun|ppp)/.test(o.value)){sel.value=o.value;break}}
   ifaceWarn();
 }
@@ -343,7 +451,7 @@ $("loginBtn").onclick=async()=>{
   try{
     const r=await api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})});
     csrf=r.csrf; $("loginBox").classList.add("hidden"); $("app").classList.remove("hidden");
-    await loadStatus(); loadCatalog(); pollTask();
+    await loadStatus(); loadCatalog(); restoreStaging(); pollTask();
   }catch(e){$("loginErr").textContent=e.message}
 };
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
@@ -386,7 +494,7 @@ $("listUpgradableBtn").onclick=()=>listPkgs("upgradable");
 $("listInstalledBtn").onclick=()=>listPkgs("installed");
 
 $("stageUrlBtn").onclick=async()=>{
-  stagingId="";$("confirmStageBtn").classList.add("hidden");
+  await replacePending();
   await startTask("stage-url",{url:$("urlInput").value.trim()});
 };
 $("confirmStageBtn").onclick=()=>startTask("install-staged",{staging_id:stagingId});
@@ -398,12 +506,13 @@ $("uploadBtn").onclick=async()=>{
     const r=await fetch("/api/stage-upload",{method:"POST",headers:{"X-CSRF-Token":csrf,"X-Lang":lang},body:fd});
     const data=await r.json();
     if(!r.ok)throw new Error(data.error||("HTTP "+r.status));
-    uploadId=data.id;
-    $("uploadInfo").innerHTML=stageText(data);
-    $("confirmUploadBtn").classList.remove("hidden");
+    await replacePending();
+    showPending("upload",data,{scroll:true});
   }catch(e){$("uploadInfo").innerHTML='<span class="err">'+escapeHtml(e.message)+"</span>"}
 };
 $("confirmUploadBtn").onclick=()=>startTask("install-staged",{staging_id:uploadId});
+$("discardStageBtn").onclick=discardPending;
+$("discardUploadBtn").onclick=discardPending;
 function stageText(d){
   return escapeHtml(t("stageFile",{name:d.filename,size:d.size}))+"<br>SHA256 "+escapeHtml(d.sha256)+
     "<br>"+escapeHtml(t("stagePkg",{pkg:d.info.package,ver:d.info.version,arch:d.info.architecture}))+
@@ -458,10 +567,17 @@ function renderCatalog(){
   }
   $("catalogList").innerHTML=html;
   document.querySelectorAll("[data-cat-install]").forEach(b=>b.onclick=()=>catalogInstall(b.dataset.catInstall));
+  document.querySelectorAll("[data-cat-pending]").forEach(b=>b.onclick=()=>{
+    $("urlSection").scrollIntoView({behavior:"smooth",block:"center"});
+    const btn=$("confirmStageBtn");btn.classList.remove("pulse");void btn.offsetWidth;btn.classList.add("pulse");
+    setTimeout(()=>btn.classList.remove("pulse"),4200);
+  });
 }
 function catalogButton(e){
   if(e.method==="script-link")
     return '<p class="small">'+t("scriptNote")+'<a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>";
+  if(e.method==="ipk-url"&&pendingStage&&pendingStage.kind==="stage"&&pendingStage.data.catalog_id===e.id)
+    return '<button data-cat-pending="1">'+t("ipkPendingBtn")+"</button>";
   const label=e.method==="feed"?(e.status==="upgradable"?t("upgradeVia"):t("installVia")):
     e.method==="thirdparty-feed"?t("feedInstallBtn"):t("ipkDownloadBtn");
   return '<button data-cat-install="'+escapeHtml(e.id)+'">'+label+"</button>";
@@ -488,7 +604,7 @@ async function catalogInstall(id){
     let msg=t("previewIpk",{name:e.name,url:p.url,source:p.source||""});
     if(e.risk)msg+=t("riskSuffix",{risk:e.risk});
     if(!confirm(msg+t("confirmIpkDownload")))return;
-    stagingId="";$("confirmStageBtn").classList.add("hidden");
+    await replacePending();
     await startTask("catalog-install",{catalog_id:id});
   }
 }
@@ -513,17 +629,20 @@ async function pollTask(){
         (tk.success?t("taskDone",{action:tk.action}):t("taskFailed",{action:tk.action,err:tk.error||""})))+
         (tk.restored?" · "+tk.restored:"");
       $("cancelBtn").classList.toggle("hidden",!tk.running);
+      ["confirmStageBtn","confirmUploadBtn","discardStageBtn","discardUploadBtn"].forEach(id=>$(id).disabled=tk.running);
       if(!tk.running&&tk.staging_id&&(tk.action==="stage-url"||tk.action==="catalog-install")&&stagedForTask!==tk.id){
         stagedForTask=tk.id;
-        stagingId=tk.staging_id;
-        const s=await api("/api/staging?id="+encodeURIComponent(stagingId));
-        $("stageInfo").innerHTML=stageText(s);
-        $("confirmStageBtn").classList.remove("hidden");
+        const s=await api("/api/staging?id="+encodeURIComponent(tk.staging_id));
+        if(!s.egress&&tk.egress)s.egress=tk.egress;
+        showPending("stage",s,{scroll:true});
       }
       if(!tk.running&&logSince>0&&resetForTask!==tk.id){
         // Temporary selection semantics: selector returns to default once.
+        // Exception: a pending step-2 confirmation keeps the download's
+        // egress until the install task ends or the user discards it.
         resetForTask=tk.id;
-        resetEgress();
+        if(tk.action==="install-staged"){clearPending();resetEgress()}
+        else if(!pendingStage)resetEgress();
         loadStatus().catch(()=>{}); loadCatalog();
       }
       if(tk.running){pollTimer=setTimeout(pollTask,1000);return}
@@ -534,7 +653,7 @@ async function pollTask(){
 applyLang();
 // Try existing session.
 (async()=>{
-  try{await loadStatus();loadCatalog();$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");pollTask()}
+  try{await loadStatus();loadCatalog();restoreStaging();$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");pollTask()}
   catch(e){}
 })();
 </script>

@@ -4,13 +4,16 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
+	"time"
 )
 
 type ipkInfo struct {
@@ -193,18 +196,34 @@ func parseControlFields(text string) (*ipkInfo, error) {
 
 // --- staging area for URL-downloaded / uploaded ipk files ---
 
+// stagingTTL bounds how long a downloaded/uploaded ipk stays confirmable.
+// Past it the pending confirmation is treated as expired and not restored.
+const stagingTTL = 24 * time.Hour
+
 type stagingInfo struct {
-	ID       string   `json:"id"`
-	Filename string   `json:"filename"`
-	Size     int64    `json:"size"`
-	SHA256   string   `json:"sha256"`
-	Info     *ipkInfo `json:"info"`
-	Path     string   `json:"-"`
+	ID        string      `json:"id"`
+	Filename  string      `json:"filename"`
+	Size      int64       `json:"size"`
+	SHA256    string      `json:"sha256"`
+	Info      *ipkInfo    `json:"info"`
+	Path      string      `json:"-"`
+	Egress    *EgressSpec `json:"egress,omitempty"`     // egress used for the download; confirm step reuses it
+	CatalogID string      `json:"catalog_id,omitempty"` // catalog entry it came from, if any
+	Source    string      `json:"source,omitempty"`     // url | catalog | upload
+	CreatedAt time.Time   `json:"created_at,omitempty"`
+}
+
+// stagingMeta is what stageFile records next to the ipk so the pending
+// confirmation (and its egress) survives a page refresh or service restart.
+type stagingMeta struct {
+	Egress    *EgressSpec
+	CatalogID string
+	Source    string
 }
 
 func stagingDir() string { return filepath.Join(dataDir(), "staging") }
 
-func stageFile(srcPath, filename string) (*stagingInfo, error) {
+func stageFile(srcPath, filename string, meta stagingMeta) (*stagingInfo, error) {
 	info, err := validateIPK(srcPath)
 	if err != nil {
 		return nil, err
@@ -246,21 +265,74 @@ func stageFile(srcPath, filename string) (*stagingInfo, error) {
 			return nil, err
 		}
 	}
-	// Sidecar metadata so confirm-install can find it after restart.
-	meta := fmt.Sprintf(`{"id":%q,"filename":%q,"size":%d,"sha256":%q}`,
-		id, safeName, size, sha)
-	_ = os.WriteFile(dst+".json", []byte(meta), 0o644)
-	return &stagingInfo{ID: id, Filename: safeName, Size: size, SHA256: sha, Info: info, Path: dst}, nil
+	staged := &stagingInfo{
+		ID: id, Filename: safeName, Size: size, SHA256: sha, Info: info, Path: dst,
+		Egress: meta.Egress, CatalogID: meta.CatalogID, Source: meta.Source,
+		CreatedAt: time.Now(),
+	}
+	// Sidecar metadata so confirm-install can find it after restart, and a
+	// refreshed page can restore the pending confirmation with its egress.
+	if data, err := json.Marshal(staged); err == nil {
+		_ = os.WriteFile(dst+".json", data, 0o644)
+	}
+	return staged, nil
 }
 
-func findStaging(id string) (*stagingInfo, error) {
+func validStagingID(id string) bool {
 	if len(id) != 16 {
-		return nil, errors.New(tr("staging_id_invalid"))
+		return false
 	}
 	for _, c := range id {
 		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
-			return nil, errors.New(tr("staging_id_invalid"))
+			return false
 		}
+	}
+	return true
+}
+
+// loadStagingFile rebuilds a stagingInfo from a staged ipk file plus its
+// sidecar metadata. The hash is recomputed so what the user confirms is
+// always what is on disk now.
+func loadStagingFile(path string) (*stagingInfo, error) {
+	base := filepath.Base(path)
+	id, filename, ok := strings.Cut(base, "-")
+	if !ok || !validStagingID(id) {
+		return nil, errors.New(tr("staging_not_found"))
+	}
+	info, err := validateIPK(path)
+	if err != nil {
+		return nil, err
+	}
+	sha, size, err := sha256File(path)
+	if err != nil {
+		return nil, err
+	}
+	staged := &stagingInfo{
+		ID: id, Filename: filename, Size: size, SHA256: sha, Info: info, Path: path,
+	}
+	if st, err := os.Stat(path); err == nil {
+		staged.CreatedAt = st.ModTime()
+	}
+	if data, err := os.ReadFile(path + ".json"); err == nil {
+		var meta stagingInfo
+		if json.Unmarshal(data, &meta) == nil {
+			staged.Egress = meta.Egress
+			staged.CatalogID = meta.CatalogID
+			staged.Source = meta.Source
+			if !meta.CreatedAt.IsZero() {
+				staged.CreatedAt = meta.CreatedAt
+			}
+		}
+	}
+	if time.Since(staged.CreatedAt) > stagingTTL {
+		return nil, errors.New(tr("staging_not_found"))
+	}
+	return staged, nil
+}
+
+func findStaging(id string) (*stagingInfo, error) {
+	if !validStagingID(id) {
+		return nil, errors.New(tr("staging_id_invalid"))
 	}
 	entries, err := os.ReadDir(stagingDir())
 	if err != nil {
@@ -268,22 +340,55 @@ func findStaging(id string) (*stagingInfo, error) {
 	}
 	for _, e := range entries {
 		if strings.HasPrefix(e.Name(), id+"-") && strings.HasSuffix(e.Name(), ".ipk") {
-			path := filepath.Join(stagingDir(), e.Name())
-			info, err := validateIPK(path)
-			if err != nil {
-				return nil, err
-			}
-			sha, size, err := sha256File(path)
-			if err != nil {
-				return nil, err
-			}
-			return &stagingInfo{
-				ID: id, Filename: strings.TrimPrefix(e.Name(), id+"-"),
-				Size: size, SHA256: sha, Info: info, Path: path,
-			}, nil
+			return loadStagingFile(filepath.Join(stagingDir(), e.Name()))
 		}
 	}
 	return nil, errors.New(tr("staging_not_found"))
+}
+
+// latestStaging returns the newest still-valid staged ipk, for restoring
+// the pending confirmation after a page refresh. Nil when none exists.
+func latestStaging() *stagingInfo {
+	entries, err := os.ReadDir(stagingDir())
+	if err != nil {
+		return nil
+	}
+	type candidate struct {
+		path string
+		mod  time.Time
+	}
+	var cands []candidate
+	for _, e := range entries {
+		if !strings.HasSuffix(e.Name(), ".ipk") {
+			continue
+		}
+		if id, _, ok := strings.Cut(e.Name(), "-"); !ok || !validStagingID(id) {
+			continue
+		}
+		st, err := e.Info()
+		if err != nil {
+			continue
+		}
+		cands = append(cands, candidate{filepath.Join(stagingDir(), e.Name()), st.ModTime()})
+	}
+	sort.Slice(cands, func(i, j int) bool { return cands[i].mod.After(cands[j].mod) })
+	for _, c := range cands {
+		if staged, err := loadStagingFile(c.path); err == nil {
+			return staged
+		}
+	}
+	return nil
+}
+
+// removeStaging deletes a staged ipk and its sidecar (after a successful
+// install, or when the user discards the pending confirmation).
+func removeStaging(id string) error {
+	staged, err := findStaging(id)
+	if err != nil {
+		return err
+	}
+	_ = os.Remove(staged.Path + ".json")
+	return os.Remove(staged.Path)
 }
 
 // --- interface listing ---

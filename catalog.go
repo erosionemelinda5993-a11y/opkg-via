@@ -467,7 +467,7 @@ func installCatalogEntry(ctx context.Context, t *Task, spec EgressSpec, entry *c
 		})
 	case "ipk-url":
 		// Download + hash confirmation happens in the staging flow.
-		return stageURLDownload(ctx, t, spec, entry.resolvedURL(arch))
+		return stageURLDownload(ctx, t, spec, entry.resolvedURL(arch), entry.ID)
 	default:
 		return fmt.Errorf(tr("catalog_script_not_supported"), entry.Name.get(curLang()))
 	}

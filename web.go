@@ -67,6 +67,7 @@ func serveWeb(ctx context.Context) error {
 	mux.HandleFunc("/api/packages", ws.requireAuth(ws.handlePackages))
 	mux.HandleFunc("/api/stage-upload", ws.requireAuth(ws.handleStageUpload))
 	mux.HandleFunc("/api/staging", ws.requireAuth(ws.handleStaging))
+	mux.HandleFunc("/api/staging/discard", ws.requireAuth(ws.handleStagingDiscard))
 	mux.HandleFunc("/api/catalog", ws.requireAuth(ws.handleCatalog))
 	mux.HandleFunc("/api/catalog/preview", ws.requireAuth(ws.handleCatalogPreview))
 	addr := listenAddr(cfg)
@@ -373,7 +374,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 		case "stage-url":
 			rawURL := strings.TrimSpace(body.URL)
 			fn = func(ctx context.Context, t *Task) error {
-				return stageURLDownload(ctx, t, spec, rawURL)
+				return stageURLDownload(ctx, t, spec, rawURL, "")
 			}
 		case "install-staged":
 			staged, err := findStaging(body.StagingID)
@@ -387,7 +388,11 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 			}
 			fn = func(ctx context.Context, t *Task) error {
 				t.logf(tr("install_confirmed_ipk"), staged.Filename, staged.SHA256)
-				return runOpkgOperation(ctx, t, req)
+				if err := runOpkgOperation(ctx, t, req); err != nil {
+					return err
+				}
+				_ = removeStaging(staged.ID)
+				return nil
 			}
 		case "catalog-update":
 			fn = func(ctx context.Context, t *Task) error {
@@ -421,7 +426,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 
 // stageURLDownload downloads an ipk via the selected egress into staging and
 // stops there; installation needs a second explicit confirmation.
-func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL string) error {
+func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL, catalogID string) error {
 	u, err := url.Parse(rawURL)
 	if err != nil || (u.Scheme != "https" && u.Scheme != "http") {
 		return errors.New(tr("ipk_url_scheme"))
@@ -476,7 +481,11 @@ func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL stri
 	}
 	t.logf(tr("download_done"), res.Bytes, res.FinalURL)
 	filename := filepath.Base(u.Path)
-	staged, err := stageFile(tmpPath, filename)
+	source := "url"
+	if catalogID != "" {
+		source = "catalog"
+	}
+	staged, err := stageFile(tmpPath, filename, stagingMeta{Egress: &spec, CatalogID: catalogID, Source: source})
 	if err != nil {
 		os.Remove(tmpPath)
 		return fmt.Errorf(tr("downloaded_not_ipk"), err)
@@ -486,6 +495,7 @@ func stageURLDownload(ctx context.Context, t *Task, spec EgressSpec, rawURL stri
 	t.logf(tr("staged_ipk"),
 		staged.Filename, staged.Size, staged.SHA256,
 		staged.Info.Package, staged.Info.Version, staged.Info.Architecture)
+	t.logf(tr("staged_confirm_hint"))
 	return nil
 }
 
@@ -551,7 +561,7 @@ func (ws *webServer) handleStageUpload(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	tmpFile.Close()
-	staged, err := stageFile(tmpPath, header.Filename)
+	staged, err := stageFile(tmpPath, header.Filename, stagingMeta{Source: "upload"})
 	os.Remove(tmpPath)
 	if err != nil {
 		writeErr(w, http.StatusBadRequest, err)
@@ -561,12 +571,47 @@ func (ws *webServer) handleStageUpload(w http.ResponseWriter, r *http.Request) {
 }
 
 func (ws *webServer) handleStaging(w http.ResponseWriter, r *http.Request) {
-	staged, err := findStaging(r.URL.Query().Get("id"))
+	id := r.URL.Query().Get("id")
+	if id == "" {
+		// Restore the pending confirmation after a page refresh.
+		staged := latestStaging()
+		if staged == nil {
+			writeJSON(w, http.StatusOK, map[string]any{"staging": nil})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"staging": staged})
+		return
+	}
+	staged, err := findStaging(id)
 	if err != nil {
 		writeErr(w, http.StatusNotFound, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, staged)
+}
+
+// handleStagingDiscard drops a pending confirmation the user abandoned.
+func (ws *webServer) handleStagingDiscard(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeErr(w, http.StatusMethodNotAllowed, errors.New("method not allowed"))
+		return
+	}
+	var body struct {
+		ID string `json:"id"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&body); err != nil {
+		writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
+		return
+	}
+	if t := tasks.get(); t != nil && t.Running {
+		writeErr(w, http.StatusConflict, errors.New(tr("task_busy")))
+		return
+	}
+	if err := removeStaging(body.ID); err != nil {
+		writeErr(w, http.StatusNotFound, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 
 func (ws *webServer) handleCatalog(w http.ResponseWriter, r *http.Request) {
