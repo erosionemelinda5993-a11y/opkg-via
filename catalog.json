@@ -1,2228 +1,2228 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-26",
-  "entries": [
-    {
-      "id": "awg-manager",
-      "name": {
-        "zh": "AWG Manager（上游俄语原版）",
-        "en": "AWG Manager (upstream Russian original)",
-        "ru": "AWG Manager (оригинал на русском)"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "AmneziaWG/WireGuard 隧道 Web 管理面板（上游俄语原版），Keenetic 上最常用的 AWG 客户端管理工具。中文版见清单末尾「中文汉化项目」分类。",
-        "en": "Web panel for managing AmneziaWG/WireGuard tunnels (upstream Russian original); the most common AWG client manager on Keenetic. For the Chinese version see the \"Chinese-localized Projects\" category at the end of the catalog.",
-        "ru": "Веб-панель управления туннелями AmneziaWG/WireGuard (оригинал на русском); самый распространённый менеджер AWG-клиентов на Keenetic. Китайская версия — в категории «Проекты с китайской локализацией» в конце каталога."
-      },
-      "method": "thirdparty-feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "约 10–20 MiB（含依赖）",
-        "en": "about 10-20 MiB (with dependencies)",
-        "ru": "около 10–20 МиБ (с зависимостями)"
-      },
-      "risk": {
-        "zh": "此条装的是上游俄语原版：若本机已装 AWG Manager 中文版，切勿用此条安装或启用此源，opkg 会把中文版覆盖回俄语原版，后续 upgrade 也会继续覆盖；中文版请用清单末尾「AWG Manager 中文版」条目。会改路由与防火墙规则管理隧道流量；第三方源为 http 明文源，索引与包无 TLS 保护，安装前请确认来源可信。需 KeeneticOS 已装 WireGuard 组件。",
-        "en": "This entry installs the upstream Russian original: if the Chinese version of AWG Manager is already installed, do NOT install from this entry or enable this feed — opkg will overwrite the Chinese version with the Russian original, and later upgrades will keep overwriting it. Use the \"AWG Manager (Chinese)\" entry at the end of the catalog instead. It changes routing and firewall rules to manage tunnel traffic; the third-party feed is plain http, so the index and packages have no TLS protection — make sure you trust the source before installing. Requires the WireGuard component in KeeneticOS.",
-        "ru": "Эта запись устанавливает оригинал на русском: если китайская версия AWG Manager уже установлена, НЕ устанавливайте из этой записи и не включайте этот репозиторий — opkg перезапишет китайскую версию русским оригиналом, и последующие обновления будут продолжать её перезаписывать. Вместо этого используйте запись «AWG Manager (китайская версия)» в конце каталога. Меняет правила маршрутизации и межсетевого экрана для управления трафиком туннелей; сторонний репозиторий работает по обычному http, индекс и пакеты не защищены TLS — перед установкой убедитесь, что доверяете источнику. Требуется компонент WireGuard в KeeneticOS."
-      },
-      "source": {
-        "zh": "第三方源 repo.hoaxisr.ru（AWG Manager 官方源），非 Entware 官方源",
-        "en": "Third-party feed repo.hoaxisr.ru (official AWG Manager feed), not the Entware feed",
-        "ru": "Сторонний репозиторий repo.hoaxisr.ru (официальный репозиторий AWG Manager), не репозиторий Entware"
-      },
-      "packages": [
-        "awg-manager"
-      ],
-      "homepage": "https://github.com/hoaxisr/awg-manager",
-      "feed_name": "hoaxisr",
-      "feed_url_template": "http://repo.hoaxisr.ru/{repo_arch}",
-      "feed_conf_file": "awg_manager.conf"
-    },
-    {
-      "id": "xkeen",
-      "name": {
-        "zh": "XKeen",
-        "en": "XKeen",
-        "ru": "XKeen"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "Keenetic 上 Xray/Mihomo 分流管理脚本，配合连接策略做域名/IP 分流。",
-        "en": "Xray/Mihomo traffic-splitting manager script for Keenetic; splits by domain/IP together with connection policies.",
-        "ru": "Скрипт управления разделением трафика Xray/Mihomo на Keenetic; разделяет по доменам/IP совместно с политиками подключений."
-      },
-      "method": "script-link",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "约 30–60 MiB（内核+规则）",
-        "en": "about 30-60 MiB (core + rules)",
-        "ru": "около 30–60 МиБ (ядро + правила)"
-      },
-      "risk": {
-        "zh": "官方安装方式为远程脚本（curl | sh），本插件不一键执行；会改 iptables 与分流策略，装前请阅读项目文档并备份配置。",
-        "en": "The official install method is a remote script (curl | sh); this plugin does not run it in one click. It changes iptables and splitting policies — read the project docs and back up your config first.",
-        "ru": "Официальный способ установки — удалённый скрипт (curl | sh); этот плагин не запускает его в один клик. Меняет iptables и политики разделения трафика — сначала прочитайте документацию проекта и сделайте резервную копию конфигурации."
-      },
-      "source": {
-        "zh": "GitHub 项目 jameszeroX/XKeen，脚本安装",
-        "en": "GitHub project jameszeroX/XKeen, script install",
-        "ru": "Проект GitHub jameszeroX/XKeen, установка скриптом"
-      },
-      "url": "https://github.com/jameszeroX/XKeen",
-      "homepage": "https://github.com/jameszeroX/XKeen"
-    },
-    {
-      "id": "xray-core",
-      "name": {
-        "zh": "Xray-core",
-        "en": "Xray-core",
-        "ru": "Xray-core"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "Xray 代理内核（VLESS/VMess/Trojan 等协议），XKeen 等分流工具的底层。",
-        "en": "Xray proxy core (VLESS/VMess/Trojan etc.), the engine under XKeen and similar splitting tools.",
-        "ru": "Прокси-ядро Xray (VLESS/VMess/Trojan и др.), основа XKeen и подобных инструментов разделения трафика."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 11 MiB",
-        "en": "package about 11 MiB",
-        "ru": "пакет около 11 МиБ"
-      },
-      "risk": {
-        "zh": "仅内核无面板，需自备配置；用作分流时会改路由/防火墙。",
-        "en": "Core only, no panel; bring your own config. Used for splitting it changes routing/firewall.",
-        "ru": "Только ядро, без панели; нужна собственная конфигурация. При разделении трафика меняет маршрутизацию/межсетевой экран."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "xray-core"
-      ],
-      "homepage": "https://github.com/XTLS/Xray-core"
-    },
-    {
-      "id": "mihomo",
-      "name": {
-        "zh": "Mihomo",
-        "en": "Mihomo",
-        "ru": "Mihomo"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "Clash.Meta 后继的规则代理内核，支持订阅与规则分流。",
-        "en": "Rule-based proxy core succeeding Clash.Meta, with subscriptions and rule splitting.",
-        "ru": "Прокси-ядро с правилами, наследник Clash.Meta; поддерживает подписки и разделение по правилам."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 21 MiB，内存占用较高",
-        "en": "package about 21 MiB, fairly high memory use",
-        "ru": "пакет около 21 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "仅内核；TUN/透明代理模式会改路由与 DNS。MT7628 等小内存机型慎装。",
-        "en": "Core only; TUN/transparent-proxy modes change routing and DNS. Think twice on low-memory models such as MT7628.",
-        "ru": "Только ядро; режимы TUN/прозрачного прокси меняют маршрутизацию и DNS. На моделях с малым объёмом памяти, например MT7628, устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "mihomo"
-      ],
-      "homepage": "https://github.com/MetaCubeX/mihomo"
-    },
-    {
-      "id": "sing-box-go",
-      "name": {
-        "zh": "sing-box",
-        "en": "sing-box",
-        "ru": "sing-box"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "多协议代理内核（官方源包名 sing-box-go），AWG Manager 等工具亦内嵌使用。",
-        "en": "Multi-protocol proxy core (feed package name sing-box-go), also embedded by tools such as AWG Manager.",
-        "ru": "Мультипротокольное прокси-ядро (имя пакета в репозитории — sing-box-go); также встраивается в такие инструменты, как AWG Manager."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 21 MiB",
-        "en": "package about 21 MiB",
-        "ru": "пакет около 21 МиБ"
-      },
-      "risk": {
-        "zh": "仅内核无面板；透明代理模式会改路由与 DNS。小内存机型慎装。",
-        "en": "Core only, no panel; transparent-proxy mode changes routing and DNS. Think twice on low-memory models.",
-        "ru": "Только ядро, без панели; режим прозрачного прокси меняет маршрутизацию и DNS. На моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "sing-box-go"
-      ],
-      "homepage": "https://github.com/SagerNet/sing-box"
-    },
-    {
-      "id": "shadowsocks-libev",
-      "name": {
-        "zh": "Shadowsocks (libev)",
-        "en": "Shadowsocks (libev)",
-        "ru": "Shadowsocks (libev)"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "轻量 Shadowsocks 客户端 ss-local，适合老机型做本地 SOCKS5 出口。",
-        "en": "Lightweight Shadowsocks client ss-local, suitable as a local SOCKS5 egress on older models.",
-        "ru": "Лёгкий клиент Shadowsocks ss-local; подходит как локальный SOCKS5-выход на старых моделях."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 60 KiB",
-        "en": "package about 60 KiB",
-        "ru": "пакет около 60 КиБ"
-      },
-      "risk": {
-        "zh": "协议较老，抗封锁能力弱；仅本地代理，不自动分流。",
-        "en": "Old protocol with weak censorship resistance; local proxy only, no automatic splitting.",
-        "ru": "Старый протокол со слабой устойчивостью к блокировкам; только локальный прокси, без автоматического разделения трафика."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "shadowsocks-libev-ss-local"
-      ]
-    },
-    {
-      "id": "trojan",
-      "name": {
-        "zh": "Trojan",
-        "en": "Trojan",
-        "ru": "Trojan"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "Trojan 代理客户端/服务端，TLS 伪装流量。",
-        "en": "Trojan proxy client/server with TLS-camouflaged traffic.",
-        "ru": "Прокси-клиент/сервер Trojan с трафиком, замаскированным под TLS."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 330 KiB",
-        "en": "package about 330 KiB",
-        "ru": "пакет около 330 КиБ"
-      },
-      "risk": {
-        "zh": "需自备服务器与域名证书。",
-        "en": "Requires your own server and domain certificate.",
-        "ru": "Требуются собственный сервер и сертификат на домен."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "trojan"
-      ]
-    },
-    {
-      "id": "tor",
-      "name": {
-        "zh": "Tor",
-        "en": "Tor",
-        "ru": "Tor"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "Tor 匿名网络客户端，可作 SOCKS5 出口。",
-        "en": "Tor anonymity network client, usable as a SOCKS5 egress.",
-        "ru": "Клиент анонимной сети Tor; можно использовать как SOCKS5-выход."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 1.6 MiB",
-        "en": "package about 1.6 MiB",
-        "ru": "пакет около 1,6 МиБ"
-      },
-      "risk": {
-        "zh": "速度慢；出口节点不可控，不适合作为日常主力出口。",
-        "en": "Slow; exit nodes are not under your control, not suitable as the main everyday egress.",
-        "ru": "Медленно; выходные узлы вне вашего контроля, не подходит как основной повседневный выход."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "tor"
-      ],
-      "homepage": "https://www.torproject.org"
-    },
-    {
-      "id": "zerotier",
-      "name": {
-        "zh": "ZeroTier",
-        "en": "ZeroTier",
-        "ru": "ZeroTier"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "虚拟局域网组网，异地设备如在同一局域网。",
-        "en": "Virtual LAN networking; remote devices act as if on the same LAN.",
-        "ru": "Виртуальная локальная сеть; удалённые устройства ведут себя как в одной локальной сети."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 0.7 MiB",
-        "en": "package about 0.7 MiB",
-        "ru": "пакет около 0,7 МиБ"
-      },
-      "risk": {
-        "zh": "会创建虚拟网口并改路由表；依赖 ZeroTier 官方根服务器。",
-        "en": "Creates a virtual interface and changes the routing table; depends on ZeroTier's root servers.",
-        "ru": "Создаёт виртуальный интерфейс и меняет таблицу маршрутизации; зависит от корневых серверов ZeroTier."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "zerotier"
-      ],
-      "homepage": "https://www.zerotier.com"
-    },
-    {
-      "id": "tailscale",
-      "name": {
-        "zh": "Tailscale",
-        "en": "Tailscale",
-        "ru": "Tailscale"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "基于 WireGuard 的组网工具，异地访问家庭内网。",
-        "en": "WireGuard-based networking tool for remote access to your home LAN.",
-        "ru": "Инструмент организации сети на базе WireGuard для удалённого доступа к домашней локальной сети."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 19 MiB，内存占用较高",
-        "en": "package about 19 MiB, fairly high memory use",
-        "ru": "пакет около 19 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "会创建虚拟网口改路由；需 Tailscale 账号。小内存机型慎装。",
-        "en": "Creates a virtual interface and changes routing; requires a Tailscale account. Think twice on low-memory models.",
-        "ru": "Создаёт виртуальный интерфейс и меняет маршрутизацию; требуется учётная запись Tailscale. На моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "tailscale"
-      ],
-      "homepage": "https://tailscale.com"
-    },
-    {
-      "id": "netbird",
-      "name": {
-        "zh": "NetBird",
-        "en": "NetBird",
-        "ru": "NetBird"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "开源组网工具（WireGuard 底层），可自建管理端。",
-        "en": "Open-source networking tool (WireGuard underneath) with optional self-hosted management.",
-        "ru": "Инструмент организации сети с открытым исходным кодом (в основе WireGuard); управление можно развернуть самостоятельно."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 14 MiB",
-        "en": "package about 14 MiB",
-        "ru": "пакет около 14 МиБ"
-      },
-      "risk": {
-        "zh": "会创建虚拟网口改路由；需账号或自建服务器。",
-        "en": "Creates a virtual interface and changes routing; requires an account or a self-hosted server.",
-        "ru": "Создаёт виртуальный интерфейс и меняет маршрутизацию; требуется учётная запись или собственный сервер."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "netbird"
-      ],
-      "homepage": "https://netbird.io"
-    },
-    {
-      "id": "wireguard-tools",
-      "name": {
-        "zh": "WireGuard 工具",
-        "en": "WireGuard tools",
-        "ru": "Инструменты WireGuard"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "wg/wg-quick 命令行工具，手动管理 WireGuard 接口。",
-        "en": "wg/wg-quick command-line tools for manually managing WireGuard interfaces.",
-        "ru": "Инструменты командной строки wg/wg-quick для ручного управления интерфейсами WireGuard."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 45 KiB",
-        "en": "package about 45 KiB",
-        "ru": "пакет около 45 КиБ"
-      },
-      "risk": {
-        "zh": "Keenetic 原生已有 WireGuard 客户端，一般无需另装；手动改接口可能与 NDMS 策略冲突。",
-        "en": "Keenetic already has a native WireGuard client, so this is usually unnecessary; manual interface changes may conflict with NDMS policies.",
-        "ru": "В Keenetic уже есть встроенный клиент WireGuard, поэтому это обычно не нужно; ручные изменения интерфейсов могут конфликтовать с политиками NDMS."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "wireguard-tools"
-      ]
-    },
-    {
-      "id": "openvpn",
-      "name": {
-        "zh": "OpenVPN",
-        "en": "OpenVPN",
-        "ru": "OpenVPN"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "OpenVPN 客户端/服务端（OpenSSL 版）。",
-        "en": "OpenVPN client/server (OpenSSL build).",
-        "ru": "Клиент/сервер OpenVPN (сборка с OpenSSL)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 330 KiB",
-        "en": "package about 330 KiB",
-        "ru": "пакет около 330 КиБ"
-      },
-      "risk": {
-        "zh": "Keenetic 原生支持 OpenVPN 客户端；Entware 版手动配置会改路由。",
-        "en": "Keenetic natively supports an OpenVPN client; manual Entware configuration changes routing.",
-        "ru": "Keenetic изначально поддерживает клиент OpenVPN; ручная настройка версии из Entware меняет маршрутизацию."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "openvpn-openssl"
-      ]
-    },
-    {
-      "id": "strongswan",
-      "name": {
-        "zh": "strongSwan",
-        "en": "strongSwan",
-        "ru": "strongSwan"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "IPsec/IKEv2 VPN 实现。",
-        "en": "IPsec/IKEv2 VPN implementation.",
-        "ru": "Реализация IPsec/IKEv2 VPN."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 200 KiB",
-        "en": "package about 200 KiB",
-        "ru": "пакет около 200 КиБ"
-      },
-      "risk": {
-        "zh": "配置复杂，会改路由与防火墙。",
-        "en": "Complex configuration; changes routing and firewall.",
-        "ru": "Сложная настройка; меняет маршрутизацию и межсетевой экран."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "strongswan"
-      ]
-    },
-    {
-      "id": "frp",
-      "name": {
-        "zh": "frp 内网穿透",
-        "en": "frp (NAT traversal)",
-        "ru": "frp (проброс через NAT)"
-      },
-      "category": "代理与 VPN",
-      "description": {
-        "zh": "frp 客户端/服务端，把内网服务经公网服务器映射出去（官方源包名 frp-go）。",
-        "en": "frp client/server that exposes LAN services through a public server (feed package name frp-go).",
-        "ru": "Клиент/сервер frp, публикующий сервисы локальной сети через публичный сервер (имя пакета в репозитории — frp-go)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 13 MiB",
-        "en": "package about 13 MiB",
-        "ru": "пакет около 13 МиБ"
-      },
-      "risk": {
-        "zh": "把内网服务暴露到公网，务必设强口令与访问控制。",
-        "en": "Exposes LAN services to the public Internet — always set a strong password and access control.",
-        "ru": "Публикует сервисы локальной сети в Интернет — обязательно задайте надёжный пароль и контроль доступа."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "frp-go"
-      ],
-      "homepage": "https://github.com/fatedier/frp"
-    },
-    {
-      "id": "adguardhome",
-      "name": {
-        "zh": "AdGuard Home",
-        "en": "AdGuard Home",
-        "ru": "AdGuard Home"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "全网广告过滤与 DNS 管理面板（官方源包名 adguardhome-go）。",
-        "en": "Network-wide ad filtering and DNS management panel (feed package name adguardhome-go).",
-        "ru": "Панель фильтрации рекламы и управления DNS для всей сети (имя пакета в репозитории — adguardhome-go)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 11 MiB，内存占用较高",
-        "en": "package about 11 MiB, fairly high memory use",
-        "ru": "пакет около 11 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "会接管局域网 DNS（53 端口），与 Keenetic 原生 DNS/DoT 功能冲突，装前确认 DNS 规划；小内存机型慎装。",
-        "en": "Takes over LAN DNS (port 53) and conflicts with Keenetic's native DNS/DoT features — plan your DNS setup first. Think twice on low-memory models.",
-        "ru": "Перехватывает DNS локальной сети (порт 53) и конфликтует со встроенными функциями DNS/DoT Keenetic — сначала продумайте схему DNS. На моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "adguardhome-go"
-      ],
-      "homepage": "https://github.com/AdguardTeam/AdGuardHome"
-    },
-    {
-      "id": "dnscrypt-proxy2",
-      "name": {
-        "zh": "dnscrypt-proxy",
-        "en": "dnscrypt-proxy",
-        "ru": "dnscrypt-proxy"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "加密 DNS 代理（DNSCrypt/DoH），防 DNS 污染与劫持。",
-        "en": "Encrypted DNS proxy (DNSCrypt/DoH) against DNS poisoning and hijacking.",
-        "ru": "Шифрующий DNS-прокси (DNSCrypt/DoH) против подмены и перехвата DNS."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 4.6 MiB",
-        "en": "package about 4.6 MiB",
-        "ru": "пакет около 4,6 МиБ"
-      },
-      "risk": {
-        "zh": "会改本机 DNS 解析路径，配置错误可能导致全网无法解析。",
-        "en": "Changes the local DNS resolution path; a wrong config can break name resolution for the whole network.",
-        "ru": "Меняет локальный путь разрешения DNS; неверная конфигурация может сломать разрешение имён во всей сети."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "dnscrypt-proxy2"
-      ],
-      "homepage": "https://github.com/DNSCrypt/dnscrypt-proxy"
-    },
-    {
-      "id": "smartdns",
-      "name": {
-        "zh": "SmartDNS",
-        "en": "SmartDNS",
-        "ru": "SmartDNS"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "智能 DNS 服务器，多上游并发查询取最快结果。",
-        "en": "Smart DNS server that queries multiple upstreams concurrently and takes the fastest answer.",
-        "ru": "Умный DNS-сервер: параллельно опрашивает несколько вышестоящих серверов и берёт самый быстрый ответ."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 200 KiB",
-        "en": "package about 200 KiB",
-        "ru": "пакет около 200 КиБ"
-      },
-      "risk": {
-        "zh": "接管 DNS 前确认与路由器原生 DNS 的分工。",
-        "en": "Before letting it take over DNS, decide how it coexists with the router's native DNS.",
-        "ru": "Прежде чем отдавать ему DNS, определите, как он будет сосуществовать со встроенным DNS роутера."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "smartdns"
-      ]
-    },
-    {
-      "id": "stubby",
-      "name": {
-        "zh": "Stubby",
-        "en": "Stubby",
-        "ru": "Stubby"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "DNS-over-TLS 加密解析客户端。",
-        "en": "DNS-over-TLS encrypted resolver client.",
-        "ru": "Клиент шифрованного разрешения DNS-over-TLS."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 21 KiB",
-        "en": "package about 21 KiB",
-        "ru": "пакет около 21 КиБ"
-      },
-      "risk": {
-        "zh": "会改本机 DNS 解析路径。",
-        "en": "Changes the local DNS resolution path.",
-        "ru": "Меняет локальный путь разрешения DNS."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "stubby"
-      ]
-    },
-    {
-      "id": "nextdns",
-      "name": {
-        "zh": "NextDNS CLI",
-        "en": "NextDNS CLI",
-        "ru": "NextDNS CLI"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "NextDNS 云端过滤 DNS 的本地客户端。",
-        "en": "Local client for the NextDNS cloud filtering DNS service.",
-        "ru": "Локальный клиент облачного фильтрующего DNS-сервиса NextDNS."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 3.7 MiB",
-        "en": "package about 3.7 MiB",
-        "ru": "пакет около 3,7 МиБ"
-      },
-      "risk": {
-        "zh": "依赖 NextDNS 云服务与账号；会改 DNS 路径。",
-        "en": "Depends on the NextDNS cloud service and account; changes the DNS path.",
-        "ru": "Зависит от облачного сервиса и учётной записи NextDNS; меняет путь DNS."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "nextdns"
-      ],
-      "homepage": "https://nextdns.io"
-    },
-    {
-      "id": "dnsmasq-full",
-      "name": {
-        "zh": "dnsmasq (full)",
-        "en": "dnsmasq (full)",
-        "ru": "dnsmasq (full)"
-      },
-      "category": "DNS 与广告过滤",
-      "description": {
-        "zh": "完整版 dnsmasq，DHCP/DNS 服务，常被分流工具用作 DNS 分流底座。",
-        "en": "Full dnsmasq build: DHCP/DNS service, often used by splitting tools as the DNS-splitting base.",
-        "ru": "Полная сборка dnsmasq: сервис DHCP/DNS; часто используется инструментами разделения трафика как основа DNS-разделения."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 200 KiB",
-        "en": "package about 200 KiB",
-        "ru": "пакет около 200 КиБ"
-      },
-      "risk": {
-        "zh": "与 Keenetic 原生 DHCP/DNS 冲突风险高，无明确需求不要装。",
-        "en": "High risk of conflicting with Keenetic's native DHCP/DNS; do not install without a clear need.",
-        "ru": "Высокий риск конфликта со встроенными DHCP/DNS Keenetic; без явной необходимости не устанавливайте."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "dnsmasq-full"
-      ]
-    },
-    {
-      "id": "transmission",
-      "name": {
-        "zh": "Transmission",
-        "en": "Transmission",
-        "ru": "Transmission"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "轻量 BT 下载客户端（守护进程+Web 界面）。",
-        "en": "Lightweight BitTorrent client (daemon + web interface).",
-        "ru": "Лёгкий BitTorrent-клиент (демон + веб-интерфейс)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 0.7 MiB，下载文件另占存储",
-        "en": "package about 0.7 MiB, downloads take extra storage",
-        "ru": "пакет около 0,7 МиБ, загрузки занимают дополнительное место"
-      },
-      "risk": {
-        "zh": "下载数据写 USB 硬盘/U 盘，长期写闪存会损耗寿命；注意端口转发与做种流量。",
-        "en": "Downloads write to the USB disk/stick; constant writes wear flash storage. Mind port forwarding and seeding traffic.",
-        "ru": "Загрузки пишутся на USB-диск/флешку; постоянная запись изнашивает флеш-память. Следите за пробросом портов и трафиком раздачи."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "transmission-daemon",
-        "transmission-web"
-      ],
-      "homepage": "https://transmissionbt.com"
-    },
-    {
-      "id": "aria2",
-      "name": {
-        "zh": "aria2",
-        "en": "aria2",
-        "ru": "aria2"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "多协议下载工具（HTTP/FTP/BT/磁力），可配 Web 前端。",
-        "en": "Multi-protocol download tool (HTTP/FTP/BT/magnet), can pair with a web front-end.",
-        "ru": "Мультипротокольный загрузчик (HTTP/FTP/BT/magnet); можно подключить веб-интерфейс."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 0.9 MiB",
-        "en": "package about 0.9 MiB",
-        "ru": "пакет около 0,9 МиБ"
-      },
-      "risk": {
-        "zh": "下载目录建议放 USB 存储。",
-        "en": "Put the download directory on USB storage.",
-        "ru": "Каталог загрузок лучше разместить на USB-носителе."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "aria2"
-      ]
-    },
-    {
-      "id": "qbittorrent",
-      "name": {
-        "zh": "qBittorrent",
-        "en": "qBittorrent",
-        "ru": "qBittorrent"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "功能完整的 BT 客户端（无头版+Web UI）。",
-        "en": "Full-featured BitTorrent client (headless + Web UI).",
-        "ru": "Полнофункциональный BitTorrent-клиент (без GUI + веб-интерфейс)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 8.2 MiB，内存占用较高",
-        "en": "package about 8.2 MiB, fairly high memory use",
-        "ru": "пакет около 8,2 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "小内存机型慎装；下载写 USB 存储。",
-        "en": "Think twice on low-memory models; downloads write to USB storage.",
-        "ru": "На моделях с малым объёмом памяти устанавливайте с осторожностью; загрузки пишутся на USB-носитель."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "qbittorrent"
-      ]
-    },
-    {
-      "id": "syncthing",
-      "name": {
-        "zh": "Syncthing",
-        "en": "Syncthing",
-        "ru": "Syncthing"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "去中心化文件同步，设备间自动同步文件夹。",
-        "en": "Decentralized file synchronization; folders sync automatically between devices.",
-        "ru": "Децентрализованная синхронизация файлов; папки автоматически синхронизируются между устройствами."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 13 MiB，内存占用较高",
-        "en": "package about 13 MiB, fairly high memory use",
-        "ru": "пакет около 13 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "同步数据占存储；小内存机型慎装。",
-        "en": "Synced data takes storage; think twice on low-memory models.",
-        "ru": "Синхронизируемые данные занимают место; на моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "syncthing"
-      ],
-      "homepage": "https://syncthing.net"
-    },
-    {
-      "id": "samba4-server",
-      "name": {
-        "zh": "Samba 服务器",
-        "en": "Samba server",
-        "ru": "Сервер Samba"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "SMB 文件共享服务（Keenetic 原生已有 SMB，一般无需另装）。",
-        "en": "SMB file sharing service (Keenetic already has native SMB, usually no need to install this).",
-        "ru": "Сервис общего доступа к файлам SMB (в Keenetic уже есть встроенный SMB, обычно устанавливать не нужно)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 240 KiB（依赖另计）",
-        "en": "package about 240 KiB (dependencies extra)",
-        "ru": "пакет около 240 КиБ (зависимости отдельно)"
-      },
-      "risk": {
-        "zh": "与原生 SMB 服务端口冲突，二选一。",
-        "en": "Port conflict with the native SMB service — use one or the other.",
-        "ru": "Конфликт портов со встроенным сервисом SMB — используйте что-то одно."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "samba4-server"
-      ]
-    },
-    {
-      "id": "minidlna",
-      "name": {
-        "zh": "MiniDLNA",
-        "en": "MiniDLNA",
-        "ru": "MiniDLNA"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "DLNA 媒体服务器，电视/盒子播放路由器硬盘里的视频。",
-        "en": "DLNA media server; TVs/boxes play videos from the router's disk.",
-        "ru": "Медиасервер DLNA; телевизоры/приставки воспроизводят видео с диска роутера."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 150 KiB",
-        "en": "package about 150 KiB",
-        "ru": "пакет около 150 КиБ"
-      },
-      "risk": {
-        "zh": "媒体库索引占 CPU 与存储。",
-        "en": "Media library indexing uses CPU and storage.",
-        "ru": "Индексация медиатеки нагружает процессор и занимает место."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "minidlna"
-      ]
-    },
-    {
-      "id": "vsftpd",
-      "name": {
-        "zh": "vsftpd",
-        "en": "vsftpd",
-        "ru": "vsftpd"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "FTP 服务器（无 TLS）。",
-        "en": "FTP server (no TLS).",
-        "ru": "FTP-сервер (без TLS)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 60 KiB",
-        "en": "package about 60 KiB",
-        "ru": "пакет около 60 КиБ"
-      },
-      "risk": {
-        "zh": "FTP 明文传输，不要暴露到公网。",
-        "en": "FTP transfers in plain text; do not expose it to the public Internet.",
-        "ru": "FTP передаёт данные открытым текстом; не публикуйте его в Интернет."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "vsftpd"
-      ]
-    },
-    {
-      "id": "filebrowser",
-      "name": {
-        "zh": "File Browser",
-        "en": "File Browser",
-        "ru": "File Browser"
-      },
-      "category": "下载与文件共享",
-      "description": {
-        "zh": "Web 文件管理器，浏览器里管理路由器文件。",
-        "en": "Web file manager; manage router files from the browser.",
-        "ru": "Веб-файловый менеджер; управление файлами роутера из браузера."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 15 MiB",
-        "en": "package about 15 MiB",
-        "ru": "пакет около 15 МиБ"
-      },
-      "risk": {
-        "zh": "等同文件系统远程访问权限，务必强口令、只绑 LAN。",
-        "en": "Equivalent to remote file-system access — strong password required, bind to LAN only.",
-        "ru": "Эквивалентно удалённому доступу к файловой системе — обязателен надёжный пароль, привязка только к LAN."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "filebrowser"
-      ],
-      "homepage": "https://filebrowser.org"
-    },
-    {
-      "id": "mc",
-      "name": {
-        "zh": "Midnight Commander",
-        "en": "Midnight Commander",
-        "ru": "Midnight Commander"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "终端双栏文件管理器 mc，SSH 下管理文件方便。",
-        "en": "Terminal dual-pane file manager mc; handy over SSH.",
-        "ru": "Терминальный двухпанельный файловый менеджер mc; удобен по SSH."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 1.2 MiB",
-        "en": "package about 1.2 MiB",
-        "ru": "пакет около 1,2 МиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "mc"
-      ]
-    },
-    {
-      "id": "htop",
-      "name": {
-        "zh": "htop",
-        "en": "htop",
-        "ru": "htop"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "进程与资源占用查看工具。",
-        "en": "Process and resource usage viewer.",
-        "ru": "Просмотр процессов и использования ресурсов."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 150 KiB",
-        "en": "package about 150 KiB",
-        "ru": "пакет около 150 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "htop"
-      ]
-    },
-    {
-      "id": "iperf3",
-      "name": {
-        "zh": "iperf3",
-        "en": "iperf3",
-        "ru": "iperf3"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "网络带宽测试工具。",
-        "en": "Network bandwidth testing tool.",
-        "ru": "Инструмент измерения пропускной способности сети."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 4 KiB（依赖另计）",
-        "en": "package about 4 KiB (dependencies extra)",
-        "ru": "пакет около 4 КиБ (зависимости отдельно)"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "iperf3"
-      ]
-    },
-    {
-      "id": "tcpdump",
-      "name": {
-        "zh": "tcpdump",
-        "en": "tcpdump",
-        "ru": "tcpdump"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "抓包分析工具。",
-        "en": "Packet capture and analysis tool.",
-        "ru": "Инструмент захвата и анализа пакетов."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 460 KiB",
-        "en": "package about 460 KiB",
-        "ru": "пакет около 460 КиБ"
-      },
-      "risk": {
-        "zh": "抓包内容含隐私，勿随意分享。",
-        "en": "Captures contain private data; do not share them casually.",
-        "ru": "Захваты содержат личные данные; не делитесь ими без необходимости."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "tcpdump"
-      ]
-    },
-    {
-      "id": "smartmontools",
-      "name": {
-        "zh": "smartmontools",
-        "en": "smartmontools",
-        "ru": "smartmontools"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "硬盘健康监测（smartctl），看 USB 硬盘 SMART 信息。",
-        "en": "Disk health monitoring (smartctl); read SMART info from USB disks.",
-        "ru": "Мониторинг здоровья дисков (smartctl); чтение SMART-информации USB-дисков."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 330 KiB",
-        "en": "package about 330 KiB",
-        "ru": "пакет около 330 КиБ"
-      },
-      "risk": {
-        "zh": "部分 USB 硬盘盒不支持 SMART 透传。",
-        "en": "Some USB enclosures do not pass SMART through.",
-        "ru": "Некоторые USB-боксы не пропускают SMART."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "smartmontools"
-      ]
-    },
-    {
-      "id": "sd-idle",
-      "name": {
-        "zh": "sd-idle",
-        "en": "sd-idle",
-        "ru": "sd-idle"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "硬盘闲置停转工具（官方源无 hd-idle，此为对应包）。",
-        "en": "Disk idle spin-down tool (the feed has no hd-idle; this is the equivalent package).",
-        "ru": "Инструмент остановки диска при простое (hd-idle в репозитории нет; это соответствующий пакет)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 6 KiB",
-        "en": "package about 6 KiB",
-        "ru": "пакет около 6 КиБ"
-      },
-      "risk": {
-        "zh": "频繁启停反而损硬盘，停转时间别设太短。",
-        "en": "Frequent spin-up/down wears the disk; do not set the idle time too short.",
-        "ru": "Частые остановки/запуски изнашивают диск; не задавайте слишком короткое время простоя."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "sd-idle"
-      ]
-    },
-    {
-      "id": "curl",
-      "name": {
-        "zh": "curl",
-        "en": "curl",
-        "ru": "curl"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "命令行 HTTP 客户端，许多安装脚本依赖它。",
-        "en": "Command-line HTTP client; many install scripts depend on it.",
-        "ru": "HTTP-клиент командной строки; от него зависят многие установочные скрипты."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 85 KiB（依赖另计）",
-        "en": "package about 85 KiB (dependencies extra)",
-        "ru": "пакет около 85 КиБ (зависимости отдельно)"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "curl"
-      ]
-    },
-    {
-      "id": "wget-ssl",
-      "name": {
-        "zh": "wget (SSL)",
-        "en": "wget (SSL)",
-        "ru": "wget (SSL)"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "支持 HTTPS 的完整版 wget（固件 busybox wget 可能不支持 HTTPS）。",
-        "en": "Full wget with HTTPS support (the firmware busybox wget may lack HTTPS).",
-        "ru": "Полноценный wget с поддержкой HTTPS (busybox wget из прошивки может не поддерживать HTTPS)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 250 KiB",
-        "en": "package about 250 KiB",
-        "ru": "пакет около 250 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "wget-ssl"
-      ]
-    },
-    {
-      "id": "ca-certificates",
-      "name": {
-        "zh": "CA 证书包",
-        "en": "CA certificate bundle",
-        "ru": "Пакет CA-сертификатов"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "系统根证书集合，HTTPS 校验依赖。",
-        "en": "System root certificate collection required for HTTPS verification.",
-        "ru": "Системный набор корневых сертификатов, необходимый для проверки HTTPS."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 116 KiB",
-        "en": "package about 116 KiB",
-        "ru": "пакет около 116 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "ca-certificates"
-      ]
-    },
-    {
-      "id": "iptables",
-      "name": {
-        "zh": "iptables",
-        "en": "iptables",
-        "ru": "iptables"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "防火墙规则工具（分流类插件常用依赖）。",
-        "en": "Firewall rules tool (common dependency of splitting plugins).",
-        "ru": "Инструмент правил межсетевого экрана (частая зависимость плагинов разделения трафика)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 200 KiB",
-        "en": "package about 200 KiB",
-        "ru": "пакет около 200 КиБ"
-      },
-      "risk": {
-        "zh": "NDMS 会刷新 netfilter 规则，手动规则可能被覆盖或与系统策略冲突。",
-        "en": "NDMS refreshes netfilter rules; manual rules may be overwritten or conflict with system policies.",
-        "ru": "NDMS обновляет правила netfilter; ручные правила могут перезаписываться или конфликтовать с системными политиками."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "iptables"
-      ]
-    },
-    {
-      "id": "ip-full",
-      "name": {
-        "zh": "ip-full",
-        "en": "ip-full",
-        "ru": "ip-full"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "完整版 iproute2（ip rule/route 等高级功能）。",
-        "en": "Full iproute2 (advanced ip rule/route features).",
-        "ru": "Полный iproute2 (расширенные возможности ip rule/route)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 160 KiB",
-        "en": "package about 160 KiB",
-        "ru": "пакет около 160 КиБ"
-      },
-      "risk": {
-        "zh": "手动改路由规则可能断网，改前记录原状。",
-        "en": "Manual routing changes can cut off the network; record the original state first.",
-        "ru": "Ручные изменения маршрутизации могут отрезать сеть; сначала запишите исходное состояние."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "ip-full"
-      ]
-    },
-    {
-      "id": "ffmpeg",
-      "name": {
-        "zh": "FFmpeg",
-        "en": "FFmpeg",
-        "ru": "FFmpeg"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "音视频转码/流媒体工具。",
-        "en": "Audio/video transcoding and streaming tool.",
-        "ru": "Инструмент перекодирования и потоковой передачи аудио/видео."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 160 KiB（依赖另计）",
-        "en": "package about 160 KiB (dependencies extra)",
-        "ru": "пакет около 160 КиБ (зависимости отдельно)"
-      },
-      "risk": {
-        "zh": "路由器 CPU 转码很慢，仅适合轻量任务。",
-        "en": "Router CPUs transcode slowly; only suitable for light tasks.",
-        "ru": "Процессоры роутеров перекодируют медленно; подходит только для лёгких задач."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "ffmpeg"
-      ]
-    },
-    {
-      "id": "ttyd",
-      "name": {
-        "zh": "ttyd",
-        "en": "ttyd",
-        "ru": "ttyd"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "Web 终端，浏览器里打开路由器 shell。",
-        "en": "Web terminal; open a router shell in the browser.",
-        "ru": "Веб-терминал; shell роутера прямо в браузере."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 440 KiB",
-        "en": "package about 440 KiB",
-        "ru": "пакет около 440 КиБ"
-      },
-      "risk": {
-        "zh": "等同 SSH 远程权限，务必强口令、只绑 LAN，不要暴露公网。",
-        "en": "Equivalent to SSH remote access — strong password required, bind to LAN only, never expose to the public Internet.",
-        "ru": "Эквивалентно удалённому доступу по SSH — обязателен надёжный пароль, привязка только к LAN, никогда не публикуйте в Интернет."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "ttyd"
-      ]
-    },
-    {
-      "id": "openssh-sftp-server",
-      "name": {
-        "zh": "OpenSSH SFTP",
-        "en": "OpenSSH SFTP",
-        "ru": "OpenSSH SFTP"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "SFTP 服务端组件，配合 Entware SSH 传文件。",
-        "en": "SFTP server component; file transfer together with Entware SSH.",
-        "ru": "Серверный компонент SFTP; передача файлов совместно с SSH из Entware."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 75 KiB",
-        "en": "package about 75 KiB",
-        "ru": "пакет около 75 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "openssh-sftp-server"
-      ]
-    },
-    {
-      "id": "socat",
-      "name": {
-        "zh": "socat",
-        "en": "socat",
-        "ru": "socat"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "多用途网络转发/调试工具。",
-        "en": "Multi-purpose network relay/debugging tool.",
-        "ru": "Многоцелевой инструмент сетевой ретрансляции и отладки."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 165 KiB",
-        "en": "package about 165 KiB",
-        "ru": "пакет около 165 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "socat"
-      ]
-    },
-    {
-      "id": "nmap",
-      "name": {
-        "zh": "Nmap",
-        "en": "Nmap",
-        "ru": "Nmap"
-      },
-      "category": "系统工具",
-      "description": {
-        "zh": "局域网扫描与端口探测。",
-        "en": "LAN scanning and port probing.",
-        "ru": "Сканирование локальной сети и проверка портов."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 2.7 MiB",
-        "en": "package about 2.7 MiB",
-        "ru": "пакет около 2,7 МиБ"
-      },
-      "risk": {
-        "zh": "只扫描自己有权管理的网络。",
-        "en": "Only scan networks you are authorized to manage.",
-        "ru": "Сканируйте только сети, которыми вы вправе управлять."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "nmap"
-      ]
-    },
-    {
-      "id": "git",
-      "name": {
-        "zh": "Git",
-        "en": "Git",
-        "ru": "Git"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "版本控制工具（完整版含 HTTP 传输组件）。",
-        "en": "Version control tool (full build with HTTP transport).",
-        "ru": "Инструмент контроля версий (полная сборка с HTTP-транспортом)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包合计约 10 MiB",
-        "en": "packages about 10 MiB in total",
-        "ru": "пакеты суммарно около 10 МиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "git",
-        "git-http"
-      ]
-    },
-    {
-      "id": "python3",
-      "name": {
-        "zh": "Python 3",
-        "en": "Python 3",
-        "ru": "Python 3"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "Python 解释器与标准库，许多脚本插件的运行环境。",
-        "en": "Python interpreter and standard library; runtime for many script plugins.",
-        "ru": "Интерпретатор Python и стандартная библиотека; среда выполнения многих скриптовых плагинов."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "元包，实际占用约 30–60 MiB",
-        "en": "meta-package, actual usage about 30-60 MiB",
-        "ru": "метапакет, фактический объём около 30–60 МиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "python3"
-      ]
-    },
-    {
-      "id": "node",
-      "name": {
-        "zh": "Node.js",
-        "en": "Node.js",
-        "ru": "Node.js"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "JavaScript 运行时（官方源无 mips 大端包）。",
-        "en": "JavaScript runtime (no big-endian MIPS package in the feed).",
-        "ru": "Среда выполнения JavaScript (пакета для MIPS big-endian в репозитории нет)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10"
-      ],
-      "size_hint": {
-        "zh": "包约 11 MiB，内存占用较高",
-        "en": "package about 11 MiB, fairly high memory use",
-        "ru": "пакет около 11 МиБ, довольно высокое потребление памяти"
-      },
-      "risk": {
-        "zh": "小内存机型慎装。",
-        "en": "Think twice on low-memory models.",
-        "ru": "На моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "node"
-      ]
-    },
-    {
-      "id": "nginx-ssl",
-      "name": {
-        "zh": "Nginx",
-        "en": "Nginx",
-        "ru": "Nginx"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "Web 服务器/反向代理（官方源包名 nginx-ssl）。",
-        "en": "Web server / reverse proxy (feed package name nginx-ssl).",
-        "ru": "Веб-сервер / обратный прокси (имя пакета в репозитории — nginx-ssl)."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 570 KiB",
-        "en": "package about 570 KiB",
-        "ru": "пакет около 570 КиБ"
-      },
-      "risk": {
-        "zh": "与路由器管理页面端口冲突时需改监听端口。",
-        "en": "If it conflicts with the router admin page port, change the listen port.",
-        "ru": "При конфликте с портом страницы управления роутера измените порт прослушивания."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "nginx-ssl"
-      ]
-    },
-    {
-      "id": "lighttpd",
-      "name": {
-        "zh": "lighttpd",
-        "en": "lighttpd",
-        "ru": "lighttpd"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "轻量 Web 服务器。",
-        "en": "Lightweight web server.",
-        "ru": "Лёгкий веб-сервер."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 235 KiB",
-        "en": "package about 235 KiB",
-        "ru": "пакет около 235 КиБ"
-      },
-      "risk": {
-        "zh": "注意与管理页面端口冲突。",
-        "en": "Mind port conflicts with the admin page.",
-        "ru": "Следите за конфликтами портов со страницей управления."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "lighttpd"
-      ]
-    },
-    {
-      "id": "php8",
-      "name": {
-        "zh": "PHP 8",
-        "en": "PHP 8",
-        "ru": "PHP 8"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "PHP 解释器与 FPM，跑小型 Web 应用。",
-        "en": "PHP interpreter and FPM for small web apps.",
-        "ru": "Интерпретатор PHP и FPM для небольших веб-приложений."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包合计约 2 MiB（依赖另计）",
-        "en": "packages about 2 MiB in total (dependencies extra)",
-        "ru": "пакеты суммарно около 2 МиБ (зависимости отдельно)"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "php8",
-        "php8-fpm"
-      ]
-    },
-    {
-      "id": "mariadb-server",
-      "name": {
-        "zh": "MariaDB",
-        "en": "MariaDB",
-        "ru": "MariaDB"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "MySQL 兼容数据库服务器。",
-        "en": "MySQL-compatible database server.",
-        "ru": "Сервер баз данных, совместимый с MySQL."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 11 MiB，内存与存储占用高",
-        "en": "package about 11 MiB, high memory and storage use",
-        "ru": "пакет около 11 МиБ, высокое потребление памяти и места"
-      },
-      "risk": {
-        "zh": "数据库文件放 USB 存储；小内存机型慎装。",
-        "en": "Put database files on USB storage; think twice on low-memory models.",
-        "ru": "Файлы базы данных размещайте на USB-носителе; на моделях с малым объёмом памяти устанавливайте с осторожностью."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "mariadb-server"
-      ]
-    },
-    {
-      "id": "redis-server",
-      "name": {
-        "zh": "Redis",
-        "en": "Redis",
-        "ru": "Redis"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "内存键值数据库。",
-        "en": "In-memory key-value database.",
-        "ru": "База данных «ключ-значение» в памяти."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 1.3 MiB",
-        "en": "package about 1.3 MiB",
-        "ru": "пакет около 1,3 МиБ"
-      },
-      "risk": {
-        "zh": "数据在内存，小内存机型注意上限。",
-        "en": "Data lives in RAM; mind the limit on low-memory models.",
-        "ru": "Данные хранятся в оперативной памяти; на моделях с малым объёмом следите за лимитом."
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "redis-server"
-      ]
-    },
-    {
-      "id": "sqlite3-cli",
-      "name": {
-        "zh": "SQLite3 CLI",
-        "en": "SQLite3 CLI",
-        "ru": "SQLite3 CLI"
-      },
-      "category": "开发运行环境",
-      "description": {
-        "zh": "SQLite 命令行工具。",
-        "en": "SQLite command-line tool.",
-        "ru": "Инструмент командной строки SQLite."
-      },
-      "method": "feed",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "包约 200 KiB",
-        "en": "package about 200 KiB",
-        "ru": "пакет около 200 КиБ"
-      },
-      "risk": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "source": {
-        "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
-        "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
-        "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
-      },
-      "packages": [
-        "sqlite3-cli"
-      ]
-    },
-    {
-      "id": "awg-manager-zh",
-      "name": {
-        "zh": "AWG Manager 中文版",
-        "en": "AWG Manager (Chinese)",
-        "ru": "AWG Manager (китайская версия)"
-      },
-      "category": "中文汉化项目",
-      "description": {
-        "zh": "AWG Manager 汉化版（中文 fork），界面与文档中文，更新指向 fork 不回上游。切勿再启用上游俄语源，否则 upgrade 会覆盖回原版。",
-        "en": "Chinese-localized AWG Manager (Chinese fork): Chinese UI and docs, updates point to the fork, never back to upstream. Never enable the upstream Russian feed again, or upgrade will overwrite it with the original.",
-        "ru": "AWG Manager с китайской локализацией (китайский форк): интерфейс и документация на китайском, обновления идут из форка и никогда не возвращаются к оригиналу. Никогда не включайте снова русский репозиторий оригинала, иначе upgrade перезапишет её оригиналом."
-      },
-      "method": "ipk-url",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "约 10–20 MiB（含依赖）",
-        "en": "about 10-20 MiB (with dependencies)",
-        "ru": "около 10–20 МиБ (с зависимостями)"
-      },
-      "risk": {
-        "zh": "安装前务必先核对该 Release 页面确有对应架构 ipk 资产（该 Release 曾出现空包问题）；下载后本插件会显示 SHA256，确认无误再安装。会改路由与防火墙。",
-        "en": "Before installing, verify on the Release page that an ipk asset for your architecture really exists (this Release once had an empty-asset problem); this plugin shows the SHA256 after download — confirm it before installing. Changes routing and firewall.",
-        "ru": "Перед установкой убедитесь на странице Release, что ipk для вашей архитектуры действительно существует (у этого Release уже была проблема с пустыми вложениями); после загрузки плагин покажет SHA256 — подтвердите его перед установкой. Меняет маршрутизацию и межсетевой экран."
-      },
-      "source": {
-        "zh": "GitHub Release：erosionemelinda5993-a11y/awg-manager（中文 fork）",
-        "en": "GitHub Release: erosionemelinda5993-a11y/awg-manager (Chinese fork)",
-        "ru": "GitHub Release: erosionemelinda5993-a11y/awg-manager (китайский форк)"
-      },
-      "packages": [
-        "awg-manager"
-      ],
-      "url": "https://github.com/erosionemelinda5993-a11y/awg-manager/releases/download/v2.22.0-zh.1/awg-manager_2.22.0-zh.1_{arch}-kn.ipk",
-      "homepage": "https://github.com/erosionemelinda5993-a11y/awg-manager"
-    },
-    {
-      "id": "bypass-keenetic-zh",
-      "name": {
-        "zh": "bypass_keenetic 中文版",
-        "en": "bypass_keenetic (Chinese)",
-        "ru": "bypass_keenetic (китайская версия)"
-      },
-      "category": "中文汉化项目",
-      "description": {
-        "zh": "按域名/IP 绕过封锁的分流工具汉化版（DFR11 fork），含 Telegram 机器人管理。",
-        "en": "Chinese-localized domain/IP censorship-bypass splitting tool (DFR11 fork), with Telegram bot management.",
-        "ru": "Инструмент разделения трафика для обхода блокировок по доменам/IP с китайской локализацией (форк DFR11), с управлением через Telegram-бота."
-      },
-      "method": "script-link",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "risk": {
-        "zh": "脚本类安装，本插件不一键执行；会改分流与 DNS 相关配置，按项目中文文档手动安装。",
-        "en": "Script-based install; this plugin does not run it in one click. It changes splitting and DNS-related settings — install manually following the project's Chinese docs.",
-        "ru": "Установка скриптом; этот плагин не запускает её в один клик. Меняет настройки разделения трафика и DNS — устанавливайте вручную по китайской документации проекта."
-      },
-      "source": {
-        "zh": "GitHub：DFR11/bypass_keenetic（中文 fork）",
-        "en": "GitHub: DFR11/bypass_keenetic (Chinese fork)",
-        "ru": "GitHub: DFR11/bypass_keenetic (китайский форк)"
-      },
-      "url": "https://github.com/DFR11/bypass_keenetic",
-      "homepage": "https://github.com/DFR11/bypass_keenetic"
-    },
-    {
-      "id": "keenetic-tor-zh",
-      "name": {
-        "zh": "keenetic_tor 中文版",
-        "en": "keenetic_tor (Chinese)",
-        "ru": "keenetic_tor (китайская версия)"
-      },
-      "category": "中文汉化项目",
-      "description": {
-        "zh": "Keenetic 上 Tor 分流工具汉化版（用户 fork）。",
-        "en": "Chinese-localized Tor splitting tool for Keenetic (user fork).",
-        "ru": "Инструмент разделения трафика через Tor для Keenetic с китайской локализацией (пользовательский форк)."
-      },
-      "method": "script-link",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "risk": {
-        "zh": "脚本类安装，本插件不一键执行；Tor 出口速度慢且不可控。",
-        "en": "Script-based install; this plugin does not run it in one click. Tor exits are slow and not under your control.",
-        "ru": "Установка скриптом; этот плагин не запускает её в один клик. Выходы Tor медленные и вне вашего контроля."
-      },
-      "source": {
-        "zh": "GitHub：erosionemelinda5993-a11y/keenetic_tor（中文 fork）",
-        "en": "GitHub: erosionemelinda5993-a11y/keenetic_tor (Chinese fork)",
-        "ru": "GitHub: erosionemelinda5993-a11y/keenetic_tor (китайский форк)"
-      },
-      "url": "https://github.com/erosionemelinda5993-a11y/keenetic_tor",
-      "homepage": "https://github.com/erosionemelinda5993-a11y/keenetic_tor"
-    },
-    {
-      "id": "susanin-keenetic",
-      "name": {
-        "zh": "Susanin.Keenetic",
-        "en": "Susanin.Keenetic",
-        "ru": "Susanin.Keenetic"
-      },
-      "category": "中文汉化项目",
-      "description": {
-        "zh": "Keenetic 分流工具（上游俄语版；汉化版尚无公开 fork，未发布）。",
-        "en": "Keenetic traffic-splitting tool (upstream Russian version; the Chinese localization has no public fork yet and is unreleased).",
-        "ru": "Инструмент разделения трафика для Keenetic (оригинал на русском; у китайской локализации пока нет публичного форка, она не выпущена)."
-      },
-      "method": "script-link",
-      "architectures": [
-        "mipsel-3.4",
-        "aarch64-3.10",
-        "mips-3.4"
-      ],
-      "size_hint": {
-        "zh": "",
-        "en": "",
-        "ru": ""
-      },
-      "risk": {
-        "zh": "此处链接为上游原版，界面俄语；汉化版未发布，不要从不明来源下载所谓汉化包。",
-        "en": "This link is the upstream original with a Russian UI; the Chinese version is unreleased — do not download so-called localized packages from unknown sources.",
-        "ru": "Эта ссылка ведёт на оригинал с русским интерфейсом; китайская версия не выпущена — не скачивайте так называемые локализованные пакеты из неизвестных источников."
-      },
-      "source": {
-        "zh": "GitHub 上游：R17a/Susanin.Keenetic",
-        "en": "GitHub upstream: R17a/Susanin.Keenetic",
-        "ru": "GitHub, оригинал: R17a/Susanin.Keenetic"
-      },
-      "url": "https://github.com/R17a/Susanin.Keenetic",
-      "homepage": "https://github.com/R17a/Susanin.Keenetic"
-    }
-  ]
+ "schema_version": 1,
+ "updated_at": "2026-12-27",
+ "entries": [
+  {
+   "id": "awg-manager",
+   "name": {
+    "zh": "AWG Manager（上游俄语原版）",
+    "en": "AWG Manager (upstream Russian original)",
+    "ru": "AWG Manager (оригинал на русском)"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "AmneziaWG/WireGuard 隧道 Web 管理面板（上游俄语原版），Keenetic 上最常用的 AWG 客户端管理工具。中文版见清单末尾「中文汉化项目」分类。",
+    "en": "Web panel for managing AmneziaWG/WireGuard tunnels (upstream Russian original); the most common AWG client manager on Keenetic. For the Chinese version see the \"Chinese-localized Projects\" category at the end of the catalog.",
+    "ru": "Веб-панель управления туннелями AmneziaWG/WireGuard (оригинал на русском); самый распространённый менеджер AWG-клиентов на Keenetic. Китайская версия — в категории «Проекты с китайской локализацией» в конце каталога."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "约 10–20 MiB（含依赖）",
+    "en": "about 10-20 MiB (with dependencies)",
+    "ru": "около 10–20 МиБ (с зависимостями)"
+   },
+   "risk": {
+    "zh": "此条装的是上游俄语原版：若本机已装 AWG Manager 中文版，切勿用此条安装或启用此源，opkg 会把中文版覆盖回俄语原版，后续 upgrade 也会继续覆盖；中文版请用清单末尾「AWG Manager 中文版」条目。会改路由与防火墙规则管理隧道流量；第三方源为 http 明文源，索引与包无 TLS 保护，安装前请确认来源可信。需 KeeneticOS 已装 WireGuard 组件。",
+    "en": "This entry installs the upstream Russian original: if the Chinese version of AWG Manager is already installed, do NOT install from this entry or enable this feed — opkg will overwrite the Chinese version with the Russian original, and later upgrades will keep overwriting it. Use the \"AWG Manager (Chinese)\" entry at the end of the catalog instead. It changes routing and firewall rules to manage tunnel traffic; the third-party feed is plain http, so the index and packages have no TLS protection — make sure you trust the source before installing. Requires the WireGuard component in KeeneticOS.",
+    "ru": "Эта запись устанавливает оригинал на русском: если китайская версия AWG Manager уже установлена, НЕ устанавливайте из этой записи и не включайте этот репозиторий — opkg перезапишет китайскую версию русским оригиналом, и последующие обновления будут продолжать её перезаписывать. Вместо этого используйте запись «AWG Manager (китайская версия)» в конце каталога. Меняет правила маршрутизации и межсетевого экрана для управления трафиком туннелей; сторонний репозиторий работает по обычному http, индекс и пакеты не защищены TLS — перед установкой убедитесь, что доверяете источнику. Требуется компонент WireGuard в KeeneticOS."
+   },
+   "source": {
+    "zh": "第三方源 repo.hoaxisr.ru（AWG Manager 官方源），非 Entware 官方源",
+    "en": "Third-party feed repo.hoaxisr.ru (official AWG Manager feed), not the Entware feed",
+    "ru": "Сторонний репозиторий repo.hoaxisr.ru (официальный репозиторий AWG Manager), не репозиторий Entware"
+   },
+   "packages": [
+    "awg-manager"
+   ],
+   "homepage": "https://github.com/hoaxisr/awg-manager",
+   "feed_name": "hoaxisr",
+   "feed_url_template": "http://repo.hoaxisr.ru/{repo_arch}",
+   "feed_conf_file": "awg_manager.conf"
+  },
+  {
+   "id": "xkeen",
+   "name": {
+    "zh": "XKeen",
+    "en": "XKeen",
+    "ru": "XKeen"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "Keenetic 上 Xray/Mihomo 分流管理脚本，配合连接策略做域名/IP 分流。",
+    "en": "Xray/Mihomo traffic-splitting manager script for Keenetic; splits by domain/IP together with connection policies.",
+    "ru": "Скрипт управления разделением трафика Xray/Mihomo на Keenetic; разделяет по доменам/IP совместно с политиками подключений."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "约 30–60 MiB（内核+规则）",
+    "en": "about 30-60 MiB (core + rules)",
+    "ru": "около 30–60 МиБ (ядро + правила)"
+   },
+   "risk": {
+    "zh": "官方安装方式为远程脚本（curl | sh），本插件不一键执行；会改 iptables 与分流策略，装前请阅读项目文档并备份配置。",
+    "en": "The official install method is a remote script (curl | sh); this plugin does not run it in one click. It changes iptables and splitting policies — read the project docs and back up your config first.",
+    "ru": "Официальный способ установки — удалённый скрипт (curl | sh); этот плагин не запускает его в один клик. Меняет iptables и политики разделения трафика — сначала прочитайте документацию проекта и сделайте резервную копию конфигурации."
+   },
+   "source": {
+    "zh": "GitHub 项目 jameszeroX/XKeen，脚本安装",
+    "en": "GitHub project jameszeroX/XKeen, script install",
+    "ru": "Проект GitHub jameszeroX/XKeen, установка скриптом"
+   },
+   "url": "https://github.com/jameszeroX/XKeen",
+   "homepage": "https://github.com/jameszeroX/XKeen"
+  },
+  {
+   "id": "xray-core",
+   "name": {
+    "zh": "Xray-core",
+    "en": "Xray-core",
+    "ru": "Xray-core"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "Xray 代理内核（VLESS/VMess/Trojan 等协议），XKeen 等分流工具的底层。",
+    "en": "Xray proxy core (VLESS/VMess/Trojan etc.), the engine under XKeen and similar splitting tools.",
+    "ru": "Прокси-ядро Xray (VLESS/VMess/Trojan и др.), основа XKeen и подобных инструментов разделения трафика."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 11 MiB",
+    "en": "package about 11 MiB",
+    "ru": "пакет около 11 МиБ"
+   },
+   "risk": {
+    "zh": "仅内核无面板，需自备配置；用作分流时会改路由/防火墙。",
+    "en": "Core only, no panel; bring your own config. Used for splitting it changes routing/firewall.",
+    "ru": "Только ядро, без панели; нужна собственная конфигурация. При разделении трафика меняет маршрутизацию/межсетевой экран."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "xray-core"
+   ],
+   "homepage": "https://github.com/XTLS/Xray-core"
+  },
+  {
+   "id": "mihomo",
+   "name": {
+    "zh": "Mihomo",
+    "en": "Mihomo",
+    "ru": "Mihomo"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "Clash.Meta 后继的规则代理内核，支持订阅与规则分流。",
+    "en": "Rule-based proxy core succeeding Clash.Meta, with subscriptions and rule splitting.",
+    "ru": "Прокси-ядро с правилами, наследник Clash.Meta; поддерживает подписки и разделение по правилам."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 21 MiB，内存占用较高",
+    "en": "package about 21 MiB, fairly high memory use",
+    "ru": "пакет около 21 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "仅内核；TUN/透明代理模式会改路由与 DNS。MT7628 等小内存机型慎装。",
+    "en": "Core only; TUN/transparent-proxy modes change routing and DNS. Think twice on low-memory models such as MT7628.",
+    "ru": "Только ядро; режимы TUN/прозрачного прокси меняют маршрутизацию и DNS. На моделях с малым объёмом памяти, например MT7628, устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "mihomo"
+   ],
+   "homepage": "https://github.com/MetaCubeX/mihomo"
+  },
+  {
+   "id": "sing-box-go",
+   "name": {
+    "zh": "sing-box",
+    "en": "sing-box",
+    "ru": "sing-box"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "多协议代理内核（官方源包名 sing-box-go），AWG Manager 等工具亦内嵌使用。",
+    "en": "Multi-protocol proxy core (feed package name sing-box-go), also embedded by tools such as AWG Manager.",
+    "ru": "Мультипротокольное прокси-ядро (имя пакета в репозитории — sing-box-go); также встраивается в такие инструменты, как AWG Manager."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 21 MiB",
+    "en": "package about 21 MiB",
+    "ru": "пакет около 21 МиБ"
+   },
+   "risk": {
+    "zh": "仅内核无面板；透明代理模式会改路由与 DNS。小内存机型慎装。",
+    "en": "Core only, no panel; transparent-proxy mode changes routing and DNS. Think twice on low-memory models.",
+    "ru": "Только ядро, без панели; режим прозрачного прокси меняет маршрутизацию и DNS. На моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "sing-box-go"
+   ],
+   "homepage": "https://github.com/SagerNet/sing-box"
+  },
+  {
+   "id": "shadowsocks-libev",
+   "name": {
+    "zh": "Shadowsocks (libev)",
+    "en": "Shadowsocks (libev)",
+    "ru": "Shadowsocks (libev)"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "轻量 Shadowsocks 客户端 ss-local，适合老机型做本地 SOCKS5 出口。",
+    "en": "Lightweight Shadowsocks client ss-local, suitable as a local SOCKS5 egress on older models.",
+    "ru": "Лёгкий клиент Shadowsocks ss-local; подходит как локальный SOCKS5-выход на старых моделях."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 60 KiB",
+    "en": "package about 60 KiB",
+    "ru": "пакет около 60 КиБ"
+   },
+   "risk": {
+    "zh": "协议较老，抗封锁能力弱；仅本地代理，不自动分流。",
+    "en": "Old protocol with weak censorship resistance; local proxy only, no automatic splitting.",
+    "ru": "Старый протокол со слабой устойчивостью к блокировкам; только локальный прокси, без автоматического разделения трафика."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "shadowsocks-libev-ss-local"
+   ]
+  },
+  {
+   "id": "trojan",
+   "name": {
+    "zh": "Trojan",
+    "en": "Trojan",
+    "ru": "Trojan"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "Trojan 代理客户端/服务端，TLS 伪装流量。",
+    "en": "Trojan proxy client/server with TLS-camouflaged traffic.",
+    "ru": "Прокси-клиент/сервер Trojan с трафиком, замаскированным под TLS."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 330 KiB",
+    "en": "package about 330 KiB",
+    "ru": "пакет около 330 КиБ"
+   },
+   "risk": {
+    "zh": "需自备服务器与域名证书。",
+    "en": "Requires your own server and domain certificate.",
+    "ru": "Требуются собственный сервер и сертификат на домен."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "trojan"
+   ]
+  },
+  {
+   "id": "tor",
+   "name": {
+    "zh": "Tor",
+    "en": "Tor",
+    "ru": "Tor"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "Tor 匿名网络客户端，可作 SOCKS5 出口。",
+    "en": "Tor anonymity network client, usable as a SOCKS5 egress.",
+    "ru": "Клиент анонимной сети Tor; можно использовать как SOCKS5-выход."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 1.6 MiB",
+    "en": "package about 1.6 MiB",
+    "ru": "пакет около 1,6 МиБ"
+   },
+   "risk": {
+    "zh": "速度慢；出口节点不可控，不适合作为日常主力出口。",
+    "en": "Slow; exit nodes are not under your control, not suitable as the main everyday egress.",
+    "ru": "Медленно; выходные узлы вне вашего контроля, не подходит как основной повседневный выход."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "tor"
+   ],
+   "homepage": "https://www.torproject.org"
+  },
+  {
+   "id": "zerotier",
+   "name": {
+    "zh": "ZeroTier",
+    "en": "ZeroTier",
+    "ru": "ZeroTier"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "虚拟局域网组网，异地设备如在同一局域网。",
+    "en": "Virtual LAN networking; remote devices act as if on the same LAN.",
+    "ru": "Виртуальная локальная сеть; удалённые устройства ведут себя как в одной локальной сети."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 0.7 MiB",
+    "en": "package about 0.7 MiB",
+    "ru": "пакет около 0,7 МиБ"
+   },
+   "risk": {
+    "zh": "会创建虚拟网口并改路由表；依赖 ZeroTier 官方根服务器。",
+    "en": "Creates a virtual interface and changes the routing table; depends on ZeroTier's root servers.",
+    "ru": "Создаёт виртуальный интерфейс и меняет таблицу маршрутизации; зависит от корневых серверов ZeroTier."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "zerotier"
+   ],
+   "homepage": "https://www.zerotier.com"
+  },
+  {
+   "id": "tailscale",
+   "name": {
+    "zh": "Tailscale",
+    "en": "Tailscale",
+    "ru": "Tailscale"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "基于 WireGuard 的组网工具，异地访问家庭内网。",
+    "en": "WireGuard-based networking tool for remote access to your home LAN.",
+    "ru": "Инструмент организации сети на базе WireGuard для удалённого доступа к домашней локальной сети."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 19 MiB，内存占用较高",
+    "en": "package about 19 MiB, fairly high memory use",
+    "ru": "пакет около 19 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "会创建虚拟网口改路由；需 Tailscale 账号。小内存机型慎装。",
+    "en": "Creates a virtual interface and changes routing; requires a Tailscale account. Think twice on low-memory models.",
+    "ru": "Создаёт виртуальный интерфейс и меняет маршрутизацию; требуется учётная запись Tailscale. На моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "tailscale"
+   ],
+   "homepage": "https://tailscale.com"
+  },
+  {
+   "id": "netbird",
+   "name": {
+    "zh": "NetBird",
+    "en": "NetBird",
+    "ru": "NetBird"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "开源组网工具（WireGuard 底层），可自建管理端。",
+    "en": "Open-source networking tool (WireGuard underneath) with optional self-hosted management.",
+    "ru": "Инструмент организации сети с открытым исходным кодом (в основе WireGuard); управление можно развернуть самостоятельно."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 14 MiB",
+    "en": "package about 14 MiB",
+    "ru": "пакет около 14 МиБ"
+   },
+   "risk": {
+    "zh": "会创建虚拟网口改路由；需账号或自建服务器。",
+    "en": "Creates a virtual interface and changes routing; requires an account or a self-hosted server.",
+    "ru": "Создаёт виртуальный интерфейс и меняет маршрутизацию; требуется учётная запись или собственный сервер."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "netbird"
+   ],
+   "homepage": "https://netbird.io"
+  },
+  {
+   "id": "wireguard-tools",
+   "name": {
+    "zh": "WireGuard 工具",
+    "en": "WireGuard tools",
+    "ru": "Инструменты WireGuard"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "wg/wg-quick 命令行工具，手动管理 WireGuard 接口。",
+    "en": "wg/wg-quick command-line tools for manually managing WireGuard interfaces.",
+    "ru": "Инструменты командной строки wg/wg-quick для ручного управления интерфейсами WireGuard."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 45 KiB",
+    "en": "package about 45 KiB",
+    "ru": "пакет около 45 КиБ"
+   },
+   "risk": {
+    "zh": "Keenetic 原生已有 WireGuard 客户端，一般无需另装；手动改接口可能与 NDMS 策略冲突。",
+    "en": "Keenetic already has a native WireGuard client, so this is usually unnecessary; manual interface changes may conflict with NDMS policies.",
+    "ru": "В Keenetic уже есть встроенный клиент WireGuard, поэтому это обычно не нужно; ручные изменения интерфейсов могут конфликтовать с политиками NDMS."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "wireguard-tools"
+   ]
+  },
+  {
+   "id": "openvpn",
+   "name": {
+    "zh": "OpenVPN",
+    "en": "OpenVPN",
+    "ru": "OpenVPN"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "OpenVPN 客户端/服务端（OpenSSL 版）。",
+    "en": "OpenVPN client/server (OpenSSL build).",
+    "ru": "Клиент/сервер OpenVPN (сборка с OpenSSL)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 330 KiB",
+    "en": "package about 330 KiB",
+    "ru": "пакет около 330 КиБ"
+   },
+   "risk": {
+    "zh": "Keenetic 原生支持 OpenVPN 客户端；Entware 版手动配置会改路由。",
+    "en": "Keenetic natively supports an OpenVPN client; manual Entware configuration changes routing.",
+    "ru": "Keenetic изначально поддерживает клиент OpenVPN; ручная настройка версии из Entware меняет маршрутизацию."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "openvpn-openssl"
+   ]
+  },
+  {
+   "id": "strongswan",
+   "name": {
+    "zh": "strongSwan",
+    "en": "strongSwan",
+    "ru": "strongSwan"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "IPsec/IKEv2 VPN 实现。",
+    "en": "IPsec/IKEv2 VPN implementation.",
+    "ru": "Реализация IPsec/IKEv2 VPN."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 200 KiB",
+    "en": "package about 200 KiB",
+    "ru": "пакет около 200 КиБ"
+   },
+   "risk": {
+    "zh": "配置复杂，会改路由与防火墙。",
+    "en": "Complex configuration; changes routing and firewall.",
+    "ru": "Сложная настройка; меняет маршрутизацию и межсетевой экран."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "strongswan"
+   ]
+  },
+  {
+   "id": "frp",
+   "name": {
+    "zh": "frp 内网穿透",
+    "en": "frp (NAT traversal)",
+    "ru": "frp (проброс через NAT)"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "frp 客户端/服务端，把内网服务经公网服务器映射出去（官方源包名 frp-go）。",
+    "en": "frp client/server that exposes LAN services through a public server (feed package name frp-go).",
+    "ru": "Клиент/сервер frp, публикующий сервисы локальной сети через публичный сервер (имя пакета в репозитории — frp-go)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 13 MiB",
+    "en": "package about 13 MiB",
+    "ru": "пакет около 13 МиБ"
+   },
+   "risk": {
+    "zh": "把内网服务暴露到公网，务必设强口令与访问控制。",
+    "en": "Exposes LAN services to the public Internet — always set a strong password and access control.",
+    "ru": "Публикует сервисы локальной сети в Интернет — обязательно задайте надёжный пароль и контроль доступа."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "frp-go"
+   ],
+   "homepage": "https://github.com/fatedier/frp"
+  },
+  {
+   "id": "adguardhome",
+   "name": {
+    "zh": "AdGuard Home",
+    "en": "AdGuard Home",
+    "ru": "AdGuard Home"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "全网广告过滤与 DNS 管理面板（官方源包名 adguardhome-go）。",
+    "en": "Network-wide ad filtering and DNS management panel (feed package name adguardhome-go).",
+    "ru": "Панель фильтрации рекламы и управления DNS для всей сети (имя пакета в репозитории — adguardhome-go)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 11 MiB，内存占用较高",
+    "en": "package about 11 MiB, fairly high memory use",
+    "ru": "пакет около 11 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "会接管局域网 DNS（53 端口），与 Keenetic 原生 DNS/DoT 功能冲突，装前确认 DNS 规划；小内存机型慎装。",
+    "en": "Takes over LAN DNS (port 53) and conflicts with Keenetic's native DNS/DoT features — plan your DNS setup first. Think twice on low-memory models.",
+    "ru": "Перехватывает DNS локальной сети (порт 53) и конфликтует со встроенными функциями DNS/DoT Keenetic — сначала продумайте схему DNS. На моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "adguardhome-go"
+   ],
+   "homepage": "https://github.com/AdguardTeam/AdGuardHome"
+  },
+  {
+   "id": "dnscrypt-proxy2",
+   "name": {
+    "zh": "dnscrypt-proxy",
+    "en": "dnscrypt-proxy",
+    "ru": "dnscrypt-proxy"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "加密 DNS 代理（DNSCrypt/DoH），防 DNS 污染与劫持。",
+    "en": "Encrypted DNS proxy (DNSCrypt/DoH) against DNS poisoning and hijacking.",
+    "ru": "Шифрующий DNS-прокси (DNSCrypt/DoH) против подмены и перехвата DNS."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 4.6 MiB",
+    "en": "package about 4.6 MiB",
+    "ru": "пакет около 4,6 МиБ"
+   },
+   "risk": {
+    "zh": "会改本机 DNS 解析路径，配置错误可能导致全网无法解析。",
+    "en": "Changes the local DNS resolution path; a wrong config can break name resolution for the whole network.",
+    "ru": "Меняет локальный путь разрешения DNS; неверная конфигурация может сломать разрешение имён во всей сети."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "dnscrypt-proxy2"
+   ],
+   "homepage": "https://github.com/DNSCrypt/dnscrypt-proxy"
+  },
+  {
+   "id": "smartdns",
+   "name": {
+    "zh": "SmartDNS",
+    "en": "SmartDNS",
+    "ru": "SmartDNS"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "智能 DNS 服务器，多上游并发查询取最快结果。",
+    "en": "Smart DNS server that queries multiple upstreams concurrently and takes the fastest answer.",
+    "ru": "Умный DNS-сервер: параллельно опрашивает несколько вышестоящих серверов и берёт самый быстрый ответ."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 200 KiB",
+    "en": "package about 200 KiB",
+    "ru": "пакет около 200 КиБ"
+   },
+   "risk": {
+    "zh": "接管 DNS 前确认与路由器原生 DNS 的分工。",
+    "en": "Before letting it take over DNS, decide how it coexists with the router's native DNS.",
+    "ru": "Прежде чем отдавать ему DNS, определите, как он будет сосуществовать со встроенным DNS роутера."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "smartdns"
+   ]
+  },
+  {
+   "id": "stubby",
+   "name": {
+    "zh": "Stubby",
+    "en": "Stubby",
+    "ru": "Stubby"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "DNS-over-TLS 加密解析客户端。",
+    "en": "DNS-over-TLS encrypted resolver client.",
+    "ru": "Клиент шифрованного разрешения DNS-over-TLS."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 21 KiB",
+    "en": "package about 21 KiB",
+    "ru": "пакет около 21 КиБ"
+   },
+   "risk": {
+    "zh": "会改本机 DNS 解析路径。",
+    "en": "Changes the local DNS resolution path.",
+    "ru": "Меняет локальный путь разрешения DNS."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "stubby"
+   ]
+  },
+  {
+   "id": "nextdns",
+   "name": {
+    "zh": "NextDNS CLI",
+    "en": "NextDNS CLI",
+    "ru": "NextDNS CLI"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "NextDNS 云端过滤 DNS 的本地客户端。",
+    "en": "Local client for the NextDNS cloud filtering DNS service.",
+    "ru": "Локальный клиент облачного фильтрующего DNS-сервиса NextDNS."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 3.7 MiB",
+    "en": "package about 3.7 MiB",
+    "ru": "пакет около 3,7 МиБ"
+   },
+   "risk": {
+    "zh": "依赖 NextDNS 云服务与账号；会改 DNS 路径。",
+    "en": "Depends on the NextDNS cloud service and account; changes the DNS path.",
+    "ru": "Зависит от облачного сервиса и учётной записи NextDNS; меняет путь DNS."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "nextdns"
+   ],
+   "homepage": "https://nextdns.io"
+  },
+  {
+   "id": "dnsmasq-full",
+   "name": {
+    "zh": "dnsmasq (full)",
+    "en": "dnsmasq (full)",
+    "ru": "dnsmasq (full)"
+   },
+   "category": "DNS 与广告过滤",
+   "description": {
+    "zh": "完整版 dnsmasq，DHCP/DNS 服务，常被分流工具用作 DNS 分流底座。",
+    "en": "Full dnsmasq build: DHCP/DNS service, often used by splitting tools as the DNS-splitting base.",
+    "ru": "Полная сборка dnsmasq: сервис DHCP/DNS; часто используется инструментами разделения трафика как основа DNS-разделения."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 200 KiB",
+    "en": "package about 200 KiB",
+    "ru": "пакет около 200 КиБ"
+   },
+   "risk": {
+    "zh": "与 Keenetic 原生 DHCP/DNS 冲突风险高，无明确需求不要装。",
+    "en": "High risk of conflicting with Keenetic's native DHCP/DNS; do not install without a clear need.",
+    "ru": "Высокий риск конфликта со встроенными DHCP/DNS Keenetic; без явной необходимости не устанавливайте."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "dnsmasq-full"
+   ]
+  },
+  {
+   "id": "transmission",
+   "name": {
+    "zh": "Transmission",
+    "en": "Transmission",
+    "ru": "Transmission"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "轻量 BT 下载客户端（守护进程+Web 界面）。",
+    "en": "Lightweight BitTorrent client (daemon + web interface).",
+    "ru": "Лёгкий BitTorrent-клиент (демон + веб-интерфейс)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 0.7 MiB，下载文件另占存储",
+    "en": "package about 0.7 MiB, downloads take extra storage",
+    "ru": "пакет около 0,7 МиБ, загрузки занимают дополнительное место"
+   },
+   "risk": {
+    "zh": "下载数据写 USB 硬盘/U 盘，长期写闪存会损耗寿命；注意端口转发与做种流量。",
+    "en": "Downloads write to the USB disk/stick; constant writes wear flash storage. Mind port forwarding and seeding traffic.",
+    "ru": "Загрузки пишутся на USB-диск/флешку; постоянная запись изнашивает флеш-память. Следите за пробросом портов и трафиком раздачи."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "transmission-daemon",
+    "transmission-web"
+   ],
+   "homepage": "https://transmissionbt.com"
+  },
+  {
+   "id": "aria2",
+   "name": {
+    "zh": "aria2",
+    "en": "aria2",
+    "ru": "aria2"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "多协议下载工具（HTTP/FTP/BT/磁力），可配 Web 前端。",
+    "en": "Multi-protocol download tool (HTTP/FTP/BT/magnet), can pair with a web front-end.",
+    "ru": "Мультипротокольный загрузчик (HTTP/FTP/BT/magnet); можно подключить веб-интерфейс."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 0.9 MiB",
+    "en": "package about 0.9 MiB",
+    "ru": "пакет около 0,9 МиБ"
+   },
+   "risk": {
+    "zh": "下载目录建议放 USB 存储。",
+    "en": "Put the download directory on USB storage.",
+    "ru": "Каталог загрузок лучше разместить на USB-носителе."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "aria2"
+   ]
+  },
+  {
+   "id": "qbittorrent",
+   "name": {
+    "zh": "qBittorrent",
+    "en": "qBittorrent",
+    "ru": "qBittorrent"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "功能完整的 BT 客户端（无头版+Web UI）。",
+    "en": "Full-featured BitTorrent client (headless + Web UI).",
+    "ru": "Полнофункциональный BitTorrent-клиент (без GUI + веб-интерфейс)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 8.2 MiB，内存占用较高",
+    "en": "package about 8.2 MiB, fairly high memory use",
+    "ru": "пакет около 8,2 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "小内存机型慎装；下载写 USB 存储。",
+    "en": "Think twice on low-memory models; downloads write to USB storage.",
+    "ru": "На моделях с малым объёмом памяти устанавливайте с осторожностью; загрузки пишутся на USB-носитель."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "qbittorrent"
+   ]
+  },
+  {
+   "id": "syncthing",
+   "name": {
+    "zh": "Syncthing",
+    "en": "Syncthing",
+    "ru": "Syncthing"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "去中心化文件同步，设备间自动同步文件夹。",
+    "en": "Decentralized file synchronization; folders sync automatically between devices.",
+    "ru": "Децентрализованная синхронизация файлов; папки автоматически синхронизируются между устройствами."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 13 MiB，内存占用较高",
+    "en": "package about 13 MiB, fairly high memory use",
+    "ru": "пакет около 13 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "同步数据占存储；小内存机型慎装。",
+    "en": "Synced data takes storage; think twice on low-memory models.",
+    "ru": "Синхронизируемые данные занимают место; на моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "syncthing"
+   ],
+   "homepage": "https://syncthing.net"
+  },
+  {
+   "id": "samba4-server",
+   "name": {
+    "zh": "Samba 服务器",
+    "en": "Samba server",
+    "ru": "Сервер Samba"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "SMB 文件共享服务（Keenetic 原生已有 SMB，一般无需另装）。",
+    "en": "SMB file sharing service (Keenetic already has native SMB, usually no need to install this).",
+    "ru": "Сервис общего доступа к файлам SMB (в Keenetic уже есть встроенный SMB, обычно устанавливать не нужно)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 240 KiB（依赖另计）",
+    "en": "package about 240 KiB (dependencies extra)",
+    "ru": "пакет около 240 КиБ (зависимости отдельно)"
+   },
+   "risk": {
+    "zh": "与原生 SMB 服务端口冲突，二选一。",
+    "en": "Port conflict with the native SMB service — use one or the other.",
+    "ru": "Конфликт портов со встроенным сервисом SMB — используйте что-то одно."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "samba4-server"
+   ]
+  },
+  {
+   "id": "minidlna",
+   "name": {
+    "zh": "MiniDLNA",
+    "en": "MiniDLNA",
+    "ru": "MiniDLNA"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "DLNA 媒体服务器，电视/盒子播放路由器硬盘里的视频。",
+    "en": "DLNA media server; TVs/boxes play videos from the router's disk.",
+    "ru": "Медиасервер DLNA; телевизоры/приставки воспроизводят видео с диска роутера."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 150 KiB",
+    "en": "package about 150 KiB",
+    "ru": "пакет около 150 КиБ"
+   },
+   "risk": {
+    "zh": "媒体库索引占 CPU 与存储。",
+    "en": "Media library indexing uses CPU and storage.",
+    "ru": "Индексация медиатеки нагружает процессор и занимает место."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "minidlna"
+   ]
+  },
+  {
+   "id": "vsftpd",
+   "name": {
+    "zh": "vsftpd",
+    "en": "vsftpd",
+    "ru": "vsftpd"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "FTP 服务器（无 TLS）。",
+    "en": "FTP server (no TLS).",
+    "ru": "FTP-сервер (без TLS)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 60 KiB",
+    "en": "package about 60 KiB",
+    "ru": "пакет около 60 КиБ"
+   },
+   "risk": {
+    "zh": "FTP 明文传输，不要暴露到公网。",
+    "en": "FTP transfers in plain text; do not expose it to the public Internet.",
+    "ru": "FTP передаёт данные открытым текстом; не публикуйте его в Интернет."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "vsftpd"
+   ]
+  },
+  {
+   "id": "filebrowser",
+   "name": {
+    "zh": "File Browser",
+    "en": "File Browser",
+    "ru": "File Browser"
+   },
+   "category": "下载与文件共享",
+   "description": {
+    "zh": "Web 文件管理器，浏览器里管理路由器文件。",
+    "en": "Web file manager; manage router files from the browser.",
+    "ru": "Веб-файловый менеджер; управление файлами роутера из браузера."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 15 MiB",
+    "en": "package about 15 MiB",
+    "ru": "пакет около 15 МиБ"
+   },
+   "risk": {
+    "zh": "等同文件系统远程访问权限，务必强口令、只绑 LAN。",
+    "en": "Equivalent to remote file-system access — strong password required, bind to LAN only.",
+    "ru": "Эквивалентно удалённому доступу к файловой системе — обязателен надёжный пароль, привязка только к LAN."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "filebrowser"
+   ],
+   "homepage": "https://filebrowser.org"
+  },
+  {
+   "id": "mc",
+   "name": {
+    "zh": "Midnight Commander",
+    "en": "Midnight Commander",
+    "ru": "Midnight Commander"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "终端双栏文件管理器 mc，SSH 下管理文件方便。",
+    "en": "Terminal dual-pane file manager mc; handy over SSH.",
+    "ru": "Терминальный двухпанельный файловый менеджер mc; удобен по SSH."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 1.2 MiB",
+    "en": "package about 1.2 MiB",
+    "ru": "пакет около 1,2 МиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "mc"
+   ]
+  },
+  {
+   "id": "htop",
+   "name": {
+    "zh": "htop",
+    "en": "htop",
+    "ru": "htop"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "进程与资源占用查看工具。",
+    "en": "Process and resource usage viewer.",
+    "ru": "Просмотр процессов и использования ресурсов."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 150 KiB",
+    "en": "package about 150 KiB",
+    "ru": "пакет около 150 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "htop"
+   ]
+  },
+  {
+   "id": "iperf3",
+   "name": {
+    "zh": "iperf3",
+    "en": "iperf3",
+    "ru": "iperf3"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "网络带宽测试工具。",
+    "en": "Network bandwidth testing tool.",
+    "ru": "Инструмент измерения пропускной способности сети."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 4 KiB（依赖另计）",
+    "en": "package about 4 KiB (dependencies extra)",
+    "ru": "пакет около 4 КиБ (зависимости отдельно)"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "iperf3"
+   ]
+  },
+  {
+   "id": "tcpdump",
+   "name": {
+    "zh": "tcpdump",
+    "en": "tcpdump",
+    "ru": "tcpdump"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "抓包分析工具。",
+    "en": "Packet capture and analysis tool.",
+    "ru": "Инструмент захвата и анализа пакетов."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 460 KiB",
+    "en": "package about 460 KiB",
+    "ru": "пакет около 460 КиБ"
+   },
+   "risk": {
+    "zh": "抓包内容含隐私，勿随意分享。",
+    "en": "Captures contain private data; do not share them casually.",
+    "ru": "Захваты содержат личные данные; не делитесь ими без необходимости."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "tcpdump"
+   ]
+  },
+  {
+   "id": "smartmontools",
+   "name": {
+    "zh": "smartmontools",
+    "en": "smartmontools",
+    "ru": "smartmontools"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "硬盘健康监测（smartctl），看 USB 硬盘 SMART 信息。",
+    "en": "Disk health monitoring (smartctl); read SMART info from USB disks.",
+    "ru": "Мониторинг здоровья дисков (smartctl); чтение SMART-информации USB-дисков."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 330 KiB",
+    "en": "package about 330 KiB",
+    "ru": "пакет около 330 КиБ"
+   },
+   "risk": {
+    "zh": "部分 USB 硬盘盒不支持 SMART 透传。",
+    "en": "Some USB enclosures do not pass SMART through.",
+    "ru": "Некоторые USB-боксы не пропускают SMART."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "smartmontools"
+   ]
+  },
+  {
+   "id": "sd-idle",
+   "name": {
+    "zh": "sd-idle",
+    "en": "sd-idle",
+    "ru": "sd-idle"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "硬盘闲置停转工具（官方源无 hd-idle，此为对应包）。",
+    "en": "Disk idle spin-down tool (the feed has no hd-idle; this is the equivalent package).",
+    "ru": "Инструмент остановки диска при простое (hd-idle в репозитории нет; это соответствующий пакет)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 6 KiB",
+    "en": "package about 6 KiB",
+    "ru": "пакет около 6 КиБ"
+   },
+   "risk": {
+    "zh": "频繁启停反而损硬盘，停转时间别设太短。",
+    "en": "Frequent spin-up/down wears the disk; do not set the idle time too short.",
+    "ru": "Частые остановки/запуски изнашивают диск; не задавайте слишком короткое время простоя."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "sd-idle"
+   ]
+  },
+  {
+   "id": "curl",
+   "name": {
+    "zh": "curl",
+    "en": "curl",
+    "ru": "curl"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "命令行 HTTP 客户端，许多安装脚本依赖它。",
+    "en": "Command-line HTTP client; many install scripts depend on it.",
+    "ru": "HTTP-клиент командной строки; от него зависят многие установочные скрипты."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 85 KiB（依赖另计）",
+    "en": "package about 85 KiB (dependencies extra)",
+    "ru": "пакет около 85 КиБ (зависимости отдельно)"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "curl"
+   ]
+  },
+  {
+   "id": "wget-ssl",
+   "name": {
+    "zh": "wget (SSL)",
+    "en": "wget (SSL)",
+    "ru": "wget (SSL)"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "支持 HTTPS 的完整版 wget（固件 busybox wget 可能不支持 HTTPS）。",
+    "en": "Full wget with HTTPS support (the firmware busybox wget may lack HTTPS).",
+    "ru": "Полноценный wget с поддержкой HTTPS (busybox wget из прошивки может не поддерживать HTTPS)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 250 KiB",
+    "en": "package about 250 KiB",
+    "ru": "пакет около 250 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "wget-ssl"
+   ]
+  },
+  {
+   "id": "ca-certificates",
+   "name": {
+    "zh": "CA 证书包",
+    "en": "CA certificate bundle",
+    "ru": "Пакет CA-сертификатов"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "系统根证书集合，HTTPS 校验依赖。",
+    "en": "System root certificate collection required for HTTPS verification.",
+    "ru": "Системный набор корневых сертификатов, необходимый для проверки HTTPS."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 116 KiB",
+    "en": "package about 116 KiB",
+    "ru": "пакет около 116 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "ca-certificates"
+   ]
+  },
+  {
+   "id": "iptables",
+   "name": {
+    "zh": "iptables",
+    "en": "iptables",
+    "ru": "iptables"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "防火墙规则工具（分流类插件常用依赖）。",
+    "en": "Firewall rules tool (common dependency of splitting plugins).",
+    "ru": "Инструмент правил межсетевого экрана (частая зависимость плагинов разделения трафика)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 200 KiB",
+    "en": "package about 200 KiB",
+    "ru": "пакет около 200 КиБ"
+   },
+   "risk": {
+    "zh": "NDMS 会刷新 netfilter 规则，手动规则可能被覆盖或与系统策略冲突。",
+    "en": "NDMS refreshes netfilter rules; manual rules may be overwritten or conflict with system policies.",
+    "ru": "NDMS обновляет правила netfilter; ручные правила могут перезаписываться или конфликтовать с системными политиками."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "iptables"
+   ]
+  },
+  {
+   "id": "ip-full",
+   "name": {
+    "zh": "ip-full",
+    "en": "ip-full",
+    "ru": "ip-full"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "完整版 iproute2（ip rule/route 等高级功能）。",
+    "en": "Full iproute2 (advanced ip rule/route features).",
+    "ru": "Полный iproute2 (расширенные возможности ip rule/route)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 160 KiB",
+    "en": "package about 160 KiB",
+    "ru": "пакет около 160 КиБ"
+   },
+   "risk": {
+    "zh": "手动改路由规则可能断网，改前记录原状。",
+    "en": "Manual routing changes can cut off the network; record the original state first.",
+    "ru": "Ручные изменения маршрутизации могут отрезать сеть; сначала запишите исходное состояние."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "ip-full"
+   ]
+  },
+  {
+   "id": "ffmpeg",
+   "name": {
+    "zh": "FFmpeg",
+    "en": "FFmpeg",
+    "ru": "FFmpeg"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "音视频转码/流媒体工具。",
+    "en": "Audio/video transcoding and streaming tool.",
+    "ru": "Инструмент перекодирования и потоковой передачи аудио/видео."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 160 KiB（依赖另计）",
+    "en": "package about 160 KiB (dependencies extra)",
+    "ru": "пакет около 160 КиБ (зависимости отдельно)"
+   },
+   "risk": {
+    "zh": "路由器 CPU 转码很慢，仅适合轻量任务。",
+    "en": "Router CPUs transcode slowly; only suitable for light tasks.",
+    "ru": "Процессоры роутеров перекодируют медленно; подходит только для лёгких задач."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "id": "ttyd",
+   "name": {
+    "zh": "ttyd",
+    "en": "ttyd",
+    "ru": "ttyd"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "Web 终端，浏览器里打开路由器 shell。",
+    "en": "Web terminal; open a router shell in the browser.",
+    "ru": "Веб-терминал; shell роутера прямо в браузере."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 440 KiB",
+    "en": "package about 440 KiB",
+    "ru": "пакет около 440 КиБ"
+   },
+   "risk": {
+    "zh": "等同 SSH 远程权限，务必强口令、只绑 LAN，不要暴露公网。",
+    "en": "Equivalent to SSH remote access — strong password required, bind to LAN only, never expose to the public Internet.",
+    "ru": "Эквивалентно удалённому доступу по SSH — обязателен надёжный пароль, привязка только к LAN, никогда не публикуйте в Интернет."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "ttyd"
+   ]
+  },
+  {
+   "id": "openssh-sftp-server",
+   "name": {
+    "zh": "OpenSSH SFTP",
+    "en": "OpenSSH SFTP",
+    "ru": "OpenSSH SFTP"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "SFTP 服务端组件，配合 Entware SSH 传文件。",
+    "en": "SFTP server component; file transfer together with Entware SSH.",
+    "ru": "Серверный компонент SFTP; передача файлов совместно с SSH из Entware."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 75 KiB",
+    "en": "package about 75 KiB",
+    "ru": "пакет около 75 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "openssh-sftp-server"
+   ]
+  },
+  {
+   "id": "socat",
+   "name": {
+    "zh": "socat",
+    "en": "socat",
+    "ru": "socat"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "多用途网络转发/调试工具。",
+    "en": "Multi-purpose network relay/debugging tool.",
+    "ru": "Многоцелевой инструмент сетевой ретрансляции и отладки."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 165 KiB",
+    "en": "package about 165 KiB",
+    "ru": "пакет около 165 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "socat"
+   ]
+  },
+  {
+   "id": "nmap",
+   "name": {
+    "zh": "Nmap",
+    "en": "Nmap",
+    "ru": "Nmap"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "局域网扫描与端口探测。",
+    "en": "LAN scanning and port probing.",
+    "ru": "Сканирование локальной сети и проверка портов."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 2.7 MiB",
+    "en": "package about 2.7 MiB",
+    "ru": "пакет около 2,7 МиБ"
+   },
+   "risk": {
+    "zh": "只扫描自己有权管理的网络。",
+    "en": "Only scan networks you are authorized to manage.",
+    "ru": "Сканируйте только сети, которыми вы вправе управлять."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "nmap"
+   ]
+  },
+  {
+   "id": "git",
+   "name": {
+    "zh": "Git",
+    "en": "Git",
+    "ru": "Git"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "版本控制工具（完整版含 HTTP 传输组件）。",
+    "en": "Version control tool (full build with HTTP transport).",
+    "ru": "Инструмент контроля версий (полная сборка с HTTP-транспортом)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包合计约 10 MiB",
+    "en": "packages about 10 MiB in total",
+    "ru": "пакеты суммарно около 10 МиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "git",
+    "git-http"
+   ]
+  },
+  {
+   "id": "python3",
+   "name": {
+    "zh": "Python 3",
+    "en": "Python 3",
+    "ru": "Python 3"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "Python 解释器与标准库，许多脚本插件的运行环境。",
+    "en": "Python interpreter and standard library; runtime for many script plugins.",
+    "ru": "Интерпретатор Python и стандартная библиотека; среда выполнения многих скриптовых плагинов."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "元包，实际占用约 30–60 MiB",
+    "en": "meta-package, actual usage about 30-60 MiB",
+    "ru": "метапакет, фактический объём около 30–60 МиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "python3"
+   ]
+  },
+  {
+   "id": "node",
+   "name": {
+    "zh": "Node.js",
+    "en": "Node.js",
+    "ru": "Node.js"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "JavaScript 运行时（官方源无 mips 大端包）。",
+    "en": "JavaScript runtime (no big-endian MIPS package in the feed).",
+    "ru": "Среда выполнения JavaScript (пакета для MIPS big-endian в репозитории нет)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10"
+   ],
+   "size_hint": {
+    "zh": "包约 11 MiB，内存占用较高",
+    "en": "package about 11 MiB, fairly high memory use",
+    "ru": "пакет около 11 МиБ, довольно высокое потребление памяти"
+   },
+   "risk": {
+    "zh": "小内存机型慎装。",
+    "en": "Think twice on low-memory models.",
+    "ru": "На моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "node"
+   ]
+  },
+  {
+   "id": "nginx-ssl",
+   "name": {
+    "zh": "Nginx",
+    "en": "Nginx",
+    "ru": "Nginx"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "Web 服务器/反向代理（官方源包名 nginx-ssl）。",
+    "en": "Web server / reverse proxy (feed package name nginx-ssl).",
+    "ru": "Веб-сервер / обратный прокси (имя пакета в репозитории — nginx-ssl)."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 570 KiB",
+    "en": "package about 570 KiB",
+    "ru": "пакет около 570 КиБ"
+   },
+   "risk": {
+    "zh": "与路由器管理页面端口冲突时需改监听端口。",
+    "en": "If it conflicts with the router admin page port, change the listen port.",
+    "ru": "При конфликте с портом страницы управления роутера измените порт прослушивания."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "nginx-ssl"
+   ]
+  },
+  {
+   "id": "lighttpd",
+   "name": {
+    "zh": "lighttpd",
+    "en": "lighttpd",
+    "ru": "lighttpd"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "轻量 Web 服务器。",
+    "en": "Lightweight web server.",
+    "ru": "Лёгкий веб-сервер."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 235 KiB",
+    "en": "package about 235 KiB",
+    "ru": "пакет около 235 КиБ"
+   },
+   "risk": {
+    "zh": "注意与管理页面端口冲突。",
+    "en": "Mind port conflicts with the admin page.",
+    "ru": "Следите за конфликтами портов со страницей управления."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "lighttpd"
+   ]
+  },
+  {
+   "id": "php8",
+   "name": {
+    "zh": "PHP 8",
+    "en": "PHP 8",
+    "ru": "PHP 8"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "PHP 解释器与 FPM，跑小型 Web 应用。",
+    "en": "PHP interpreter and FPM for small web apps.",
+    "ru": "Интерпретатор PHP и FPM для небольших веб-приложений."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包合计约 2 MiB（依赖另计）",
+    "en": "packages about 2 MiB in total (dependencies extra)",
+    "ru": "пакеты суммарно около 2 МиБ (зависимости отдельно)"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "php8",
+    "php8-fpm"
+   ]
+  },
+  {
+   "id": "mariadb-server",
+   "name": {
+    "zh": "MariaDB",
+    "en": "MariaDB",
+    "ru": "MariaDB"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "MySQL 兼容数据库服务器。",
+    "en": "MySQL-compatible database server.",
+    "ru": "Сервер баз данных, совместимый с MySQL."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 11 MiB，内存与存储占用高",
+    "en": "package about 11 MiB, high memory and storage use",
+    "ru": "пакет около 11 МиБ, высокое потребление памяти и места"
+   },
+   "risk": {
+    "zh": "数据库文件放 USB 存储；小内存机型慎装。",
+    "en": "Put database files on USB storage; think twice on low-memory models.",
+    "ru": "Файлы базы данных размещайте на USB-носителе; на моделях с малым объёмом памяти устанавливайте с осторожностью."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "mariadb-server"
+   ]
+  },
+  {
+   "id": "redis-server",
+   "name": {
+    "zh": "Redis",
+    "en": "Redis",
+    "ru": "Redis"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "内存键值数据库。",
+    "en": "In-memory key-value database.",
+    "ru": "База данных «ключ-значение» в памяти."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 1.3 MiB",
+    "en": "package about 1.3 MiB",
+    "ru": "пакет около 1,3 МиБ"
+   },
+   "risk": {
+    "zh": "数据在内存，小内存机型注意上限。",
+    "en": "Data lives in RAM; mind the limit on low-memory models.",
+    "ru": "Данные хранятся в оперативной памяти; на моделях с малым объёмом следите за лимитом."
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "redis-server"
+   ]
+  },
+  {
+   "id": "sqlite3-cli",
+   "name": {
+    "zh": "SQLite3 CLI",
+    "en": "SQLite3 CLI",
+    "ru": "SQLite3 CLI"
+   },
+   "category": "开发运行环境",
+   "description": {
+    "zh": "SQLite 命令行工具。",
+    "en": "SQLite command-line tool.",
+    "ru": "Инструмент командной строки SQLite."
+   },
+   "method": "feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 200 KiB",
+    "en": "package about 200 KiB",
+    "ru": "пакет около 200 КиБ"
+   },
+   "risk": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "source": {
+    "zh": "Entware 官方源（bin.entware.net），包名已于 2026-12-26 用三架构 Packages 索引核对",
+    "en": "Official Entware feed (bin.entware.net); package name verified against the three-architecture Packages indexes on 2026-12-26",
+    "ru": "Официальный репозиторий Entware (bin.entware.net); имя пакета проверено по индексам Packages трёх архитектур 26.12.2026"
+   },
+   "packages": [
+    "sqlite3-cli"
+   ]
+  },
+  {
+   "id": "awg-manager-zh",
+   "name": {
+    "zh": "AWG Manager 中文版",
+    "en": "AWG Manager (Chinese)",
+    "ru": "AWG Manager (китайская версия)"
+   },
+   "category": "中文汉化项目",
+   "description": {
+    "zh": "AWG Manager 汉化版（中文 fork），界面与文档中文，更新指向 fork 不回上游。切勿再启用上游俄语源，否则 upgrade 会覆盖回原版。",
+    "en": "Chinese-localized AWG Manager (Chinese fork): Chinese UI and docs, updates point to the fork, never back to upstream. Never enable the upstream Russian feed again, or upgrade will overwrite it with the original.",
+    "ru": "AWG Manager с китайской локализацией (китайский форк): интерфейс и документация на китайском, обновления идут из форка и никогда не возвращаются к оригиналу. Никогда не включайте снова русский репозиторий оригинала, иначе upgrade перезапишет её оригиналом."
+   },
+   "method": "ipk-url",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "约 10–20 MiB（含依赖）",
+    "en": "about 10-20 MiB (with dependencies)",
+    "ru": "около 10–20 МиБ (с зависимостями)"
+   },
+   "risk": {
+    "zh": "当前指向 v2.22.2-zh.1（2026-12-27 已核对三架构 ipk 资产存在）；下载后本插件会显示 SHA256，确认无误再安装。会改路由与防火墙。",
+    "en": "Currently points to v2.22.2-zh.1 (ipk assets for all three architectures verified on 2026-12-27); this plugin shows the SHA256 after download — confirm it before installing. Changes routing and firewall.",
+    "ru": "Сейчас указывает на v2.22.2-zh.1 (наличие ipk для всех трёх архитектур проверено 2026-12-27); после загрузки плагин покажет SHA256 — подтвердите его перед установкой. Меняет маршрутизацию и межсетевой экран."
+   },
+   "source": {
+    "zh": "GitHub Release：erosionemelinda5993-a11y/awg-manager（中文 fork）",
+    "en": "GitHub Release: erosionemelinda5993-a11y/awg-manager (Chinese fork)",
+    "ru": "GitHub Release: erosionemelinda5993-a11y/awg-manager (китайский форк)"
+   },
+   "packages": [
+    "awg-manager"
+   ],
+   "url": "https://github.com/erosionemelinda5993-a11y/awg-manager/releases/download/v2.22.2-zh.1/awg-manager_2.22.2-zh.1_{arch}-kn.ipk",
+   "homepage": "https://github.com/erosionemelinda5993-a11y/awg-manager"
+  },
+  {
+   "id": "bypass-keenetic-zh",
+   "name": {
+    "zh": "bypass_keenetic 中文版",
+    "en": "bypass_keenetic (Chinese)",
+    "ru": "bypass_keenetic (китайская версия)"
+   },
+   "category": "中文汉化项目",
+   "description": {
+    "zh": "按域名/IP 绕过封锁的分流工具汉化版（DFR11 fork），含 Telegram 机器人管理。",
+    "en": "Chinese-localized domain/IP censorship-bypass splitting tool (DFR11 fork), with Telegram bot management.",
+    "ru": "Инструмент разделения трафика для обхода блокировок по доменам/IP с китайской локализацией (форк DFR11), с управлением через Telegram-бота."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "risk": {
+    "zh": "脚本类安装，本插件不一键执行；会改分流与 DNS 相关配置，按项目中文文档手动安装。",
+    "en": "Script-based install; this plugin does not run it in one click. It changes splitting and DNS-related settings — install manually following the project's Chinese docs.",
+    "ru": "Установка скриптом; этот плагин не запускает её в один клик. Меняет настройки разделения трафика и DNS — устанавливайте вручную по китайской документации проекта."
+   },
+   "source": {
+    "zh": "GitHub：DFR11/bypass_keenetic（中文 fork）",
+    "en": "GitHub: DFR11/bypass_keenetic (Chinese fork)",
+    "ru": "GitHub: DFR11/bypass_keenetic (китайский форк)"
+   },
+   "url": "https://github.com/DFR11/bypass_keenetic",
+   "homepage": "https://github.com/DFR11/bypass_keenetic"
+  },
+  {
+   "id": "keenetic-tor-zh",
+   "name": {
+    "zh": "keenetic_tor 中文版",
+    "en": "keenetic_tor (Chinese)",
+    "ru": "keenetic_tor (китайская версия)"
+   },
+   "category": "中文汉化项目",
+   "description": {
+    "zh": "Keenetic 上 Tor 分流工具汉化版（用户 fork）。",
+    "en": "Chinese-localized Tor splitting tool for Keenetic (user fork).",
+    "ru": "Инструмент разделения трафика через Tor для Keenetic с китайской локализацией (пользовательский форк)."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "risk": {
+    "zh": "脚本类安装，本插件不一键执行；Tor 出口速度慢且不可控。",
+    "en": "Script-based install; this plugin does not run it in one click. Tor exits are slow and not under your control.",
+    "ru": "Установка скриптом; этот плагин не запускает её в один клик. Выходы Tor медленные и вне вашего контроля."
+   },
+   "source": {
+    "zh": "GitHub：erosionemelinda5993-a11y/keenetic_tor（中文 fork）",
+    "en": "GitHub: erosionemelinda5993-a11y/keenetic_tor (Chinese fork)",
+    "ru": "GitHub: erosionemelinda5993-a11y/keenetic_tor (китайский форк)"
+   },
+   "url": "https://github.com/erosionemelinda5993-a11y/keenetic_tor",
+   "homepage": "https://github.com/erosionemelinda5993-a11y/keenetic_tor"
+  },
+  {
+   "id": "susanin-keenetic",
+   "name": {
+    "zh": "Susanin.Keenetic",
+    "en": "Susanin.Keenetic",
+    "ru": "Susanin.Keenetic"
+   },
+   "category": "中文汉化项目",
+   "description": {
+    "zh": "Keenetic 分流工具（上游俄语版；汉化版尚无公开 fork，未发布）。",
+    "en": "Keenetic traffic-splitting tool (upstream Russian version; the Chinese localization has no public fork yet and is unreleased).",
+    "ru": "Инструмент разделения трафика для Keenetic (оригинал на русском; у китайской локализации пока нет публичного форка, она не выпущена)."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "",
+    "en": "",
+    "ru": ""
+   },
+   "risk": {
+    "zh": "此处链接为上游原版，界面俄语；汉化版未发布，不要从不明来源下载所谓汉化包。",
+    "en": "This link is the upstream original with a Russian UI; the Chinese version is unreleased — do not download so-called localized packages from unknown sources.",
+    "ru": "Эта ссылка ведёт на оригинал с русским интерфейсом; китайская версия не выпущена — не скачивайте так называемые локализованные пакеты из неизвестных источников."
+   },
+   "source": {
+    "zh": "GitHub 上游：R17a/Susanin.Keenetic",
+    "en": "GitHub upstream: R17a/Susanin.Keenetic",
+    "ru": "GitHub, оригинал: R17a/Susanin.Keenetic"
+   },
+   "url": "https://github.com/R17a/Susanin.Keenetic",
+   "homepage": "https://github.com/R17a/Susanin.Keenetic"
+  }
+ ]
 }

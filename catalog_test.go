@@ -93,7 +93,7 @@ func TestCatalogFeedConfAndURL(t *testing.T) {
 		t.Errorf("feed conf = %q", got)
 	}
 	zh := cat.find("awg-manager-zh")
-	if zh == nil || !strings.Contains(zh.resolvedURL("mipsel-3.4"), "awg-manager_2.22.0-zh.1_mipsel-3.4-kn.ipk") {
+	if zh == nil || !strings.Contains(zh.resolvedURL("mipsel-3.4"), "awg-manager_2.22.2-zh.1_mipsel-3.4-kn.ipk") {
 		t.Errorf("zh resolved URL wrong: %+v", zh)
 	}
 }
