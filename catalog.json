@@ -79,7 +79,8 @@
     "ru": "Проект GitHub jameszeroX/XKeen, установка скриптом"
    },
    "url": "https://github.com/jameszeroX/XKeen",
-   "homepage": "https://github.com/jameszeroX/XKeen"
+   "homepage": "https://github.com/jameszeroX/XKeen",
+   "installer_url": "https://raw.githubusercontent.com/jameszeroX/XKeen/main/install.sh"
   },
   {
    "id": "xray-core",
@@ -2108,7 +2109,8 @@
     "ru": "Проект GitHub Fifth-Ace/routerforge (MIT), официальная установка bootstrap-скриптом; включён с учётом его реестра App Center"
    },
    "url": "https://github.com/Fifth-Ace/routerforge",
-   "homepage": "https://github.com/Fifth-Ace/routerforge"
+   "homepage": "https://github.com/Fifth-Ace/routerforge",
+   "installer_url": "https://github.com/Fifth-Ace/routerforge/releases/download/routerforge-stable/routerforge-stable-bootstrap.sh"
   },
   {
    "id": "hydraroute-neo",
@@ -2145,7 +2147,8 @@
     "ru": "Проект GitHub Ground-Zerro/HydraRoute; официальный скрипт или ручное добавление репозитория"
    },
    "url": "https://github.com/Ground-Zerro/HydraRoute",
-   "homepage": "https://github.com/Ground-Zerro/HydraRoute"
+   "homepage": "https://github.com/Ground-Zerro/HydraRoute",
+   "installer_url": "https://ground-zerro.github.io/release/keenetic/install-neo.sh"
   },
   {
    "id": "keen-pbr",
@@ -2303,7 +2306,8 @@
     "ru": "Проект GitHub jinndi/SKeen; официальная интерактивная установка скриптом"
    },
    "url": "https://github.com/jinndi/SKeen",
-   "homepage": "https://github.com/jinndi/SKeen"
+   "homepage": "https://github.com/jinndi/SKeen",
+   "installer_url": "https://raw.githubusercontent.com/jinndi/SKeen/static/install.sh"
   },
   {
    "id": "xkeen-ui",
@@ -2340,7 +2344,8 @@
     "ru": "Проект GitHub zxc-rv/XKeen-UI; официальная установка скриптом"
    },
    "url": "https://github.com/zxc-rv/XKeen-UI",
-   "homepage": "https://github.com/zxc-rv/XKeen-UI"
+   "homepage": "https://github.com/zxc-rv/XKeen-UI",
+   "installer_url": "https://raw.githubusercontent.com/zxc-rv/XKeen-UI/main/setup.sh"
   },
   {
    "id": "kvas",
@@ -2454,7 +2459,8 @@
     "ru": "Проект GitHub CoOre/keenetic-sing-box-ui (MIT); скрипт с компьютера / пакет установщика opkg disk"
    },
    "url": "https://github.com/CoOre/keenetic-sing-box-ui",
-   "homepage": "https://github.com/CoOre/keenetic-sing-box-ui"
+   "homepage": "https://github.com/CoOre/keenetic-sing-box-ui",
+   "installer_url": "https://raw.githubusercontent.com/CoOre/keenetic-sing-box-ui/main/scripts/install.sh"
   },
   {
    "id": "chur-keenetic",
@@ -2536,6 +2542,7 @@
     "keenetic-entware-extras"
    ],
    "homepage": "https://github.com/0xkee/keenetic-entware-extras",
+   "installer_url": "https://raw.githubusercontent.com/0xkee/keenetic-entware-extras/master/scripts/install.sh",
    "feed_name": "kee",
    "feed_url_template": "https://0xkee.github.io/keenetic-entware-extras/stable",
    "feed_conf_file": "kee.conf"
@@ -2575,7 +2582,8 @@
     "ru": "Проект GitHub rustrict/keenetic-traffic-via-vpn (Unlicense); официальная установка скриптом"
    },
    "url": "https://github.com/rustrict/keenetic-traffic-via-vpn",
-   "homepage": "https://github.com/rustrict/keenetic-traffic-via-vpn"
+   "homepage": "https://github.com/rustrict/keenetic-traffic-via-vpn",
+   "installer_url": "https://raw.githubusercontent.com/rustrict/keenetic-traffic-via-vpn/main/install.sh"
   },
   {
    "id": "opffk",
@@ -2610,7 +2618,8 @@
     "ru": "Проект GitHub upiok/opffk (GPL-3.0); официальная установка скриптом"
    },
    "url": "https://github.com/upiok/opffk",
-   "homepage": "https://github.com/upiok/opffk"
+   "homepage": "https://github.com/upiok/opffk",
+   "installer_url": "https://raw.githubusercontent.com/upiok/opffk/main/install.sh"
   },
   {
    "id": "awg-manager-zh",

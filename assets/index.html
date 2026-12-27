@@ -16,7 +16,7 @@ main{max-width:900px;margin:0 auto;padding:14px}
 section{background:#fff;border:1px solid #dbe2e8;border-radius:10px;padding:14px 16px;margin-bottom:14px}
 h2{font-size:15px;margin:0 0 10px}
 label{display:block;font-size:13px;margin:8px 0 4px;color:#43536a}
-select,input[type=text],input[type=password]{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b9c4cf;border-radius:6px;font-size:14px}
+select,input[type=text],input[type=password],textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #b9c4cf;border-radius:6px;font-size:14px}
 button{background:#15803d;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer;margin:6px 6px 0 0}
 button.secondary{background:#e8edf1;color:#1c2733}
 button.danger{background:#b91c1c}
@@ -43,6 +43,8 @@ button.pulse{animation:confirmPulse 1s ease-in-out 4}
 .cat-meta{font-size:12px;color:#5b6b7c}
 .check{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:8px}
 .check input{width:auto}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:84px;resize:vertical}
+.hist-item{display:block;width:100%;text-align:left;background:#e8edf1;color:#1c2733;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -160,6 +162,15 @@ button.pulse{animation:confirmPulse 1s ease-in-out 4}
 </div>
 </section>
 
+<section id="customCmdSection">
+<h2 data-i18n="customCmdTitle">自定义命令（高级）</h2>
+<p class="warn" data-i18n="customCmdBoundary"></p>
+<label data-i18n="customCmdLabel">命令（以 root 经 sh -c 运行；遵守代理环境变量的下载借所选出口）</label>
+<textarea id="customCmdInput" spellcheck="false" placeholder="curl -fsSL https://example.com/install.sh | sh"></textarea>
+<button id="customCmdRunBtn" class="danger" data-i18n="customCmdRunBtn">经所选出口运行</button>
+<div id="customCmdHistory" style="margin-top:8px"></div>
+</section>
+
 <section>
 <h2 data-i18n="taskLogTitle">任务日志</h2>
 <p class="small" id="taskState">无任务</p>
@@ -207,7 +218,15 @@ uploadReadyHint:"上传校验完成，请核对 SHA256 后点确认安装。",
 egressWillUse:"确认安装将使用出口：{egress}（补依赖走此出口，可在上方改选；安装结束后恢复默认）",
 egressNameDefault:"系统默认出口",egressNameIface:"网口 {iface}",egressNameProxy:"代理 {proxy}",
 ipkPendingBtn:"已下载，待确认安装 ↓",discardStageBtn:"取消待确认",
-confirmDiscardStage:"取消这个待确认的 ipk？已下载的文件会被删除。",},
+confirmDiscardStage:"取消这个待确认的 ipk？已下载的文件会被删除。",
+customCmdTitle:"自定义命令（高级）",
+customCmdBoundary:"边界说明：遵守代理环境变量的下载（curl/wget/git，opkg 经 wget shim）会借所选出口；脚本若硬编码 DNS、直连 IP、自带下载器忽略代理，或改路由/防火墙，其流量可能不走所选出口，无法像 opkg 下载那样保证全部 fail-closed。选默认出口则直连运行。隧道不通时借道下载会报错，不静默直连。命令以 root 执行，运行前请逐字核对。",
+customCmdLabel:"命令（以 root 经 sh -c 运行；遵守代理环境变量的下载借所选出口）",customCmdRunBtn:"经所选出口运行",
+customCmdEmpty:"命令为空，未执行",customCmdHistory:"最近运行（点击填入，仅存本浏览器）",
+confirmCustomCmd:"将以 root 运行以下命令：\n\n{cmd}\n\n出口：{egress}\n\n遵守代理环境变量的下载会借所选出口；脚本硬编码 DNS、直连 IP、自带下载器忽略代理或改路由/防火墙的部分可能不走所选出口，无法保证全部 fail-closed。确认运行？",
+fillCustomCmdBtn:"填入自定义命令",fillCustomCmdNote:"已填入下方自定义命令区，核对后再点运行（不会自动执行）。",
+fillComment:"# {name}：官方安装方式见项目主页，核对文档后在此填写命令\n# {url}\n",
+scriptNote2:"脚本类：可填入自定义命令借所选出口运行，运行前逐字核对脚本来源。",},
 en:{title:"opkg-via · Entware Egress Helper",subtitle:"Pick an egress interface for this install/update only; the default is restored automatically afterwards and router traffic splitting is untouched.",
 login:"Log in",passwordLabel:"Admin password (first time: see /opt/etc/opkg-via/initial-password)",status:"Status",logout:"Log out",loading:"Loading…",
 egressTitle:"Egress for this operation (one-time only; default restored afterwards)",egressMode:"Egress mode",modeDefault:"System default egress (no detour)",
@@ -244,7 +263,15 @@ uploadReadyHint:"Upload verified. Check the SHA256, then confirm the install.",
 egressWillUse:"The install will use egress: {egress} (dependencies use it too; change it above if needed; the default is restored after install)",
 egressNameDefault:"system default egress",egressNameIface:"interface {iface}",egressNameProxy:"proxy {proxy}",
 ipkPendingBtn:"Downloaded — awaiting confirmation ↓",discardStageBtn:"Discard pending",
-confirmDiscardStage:"Discard this pending ipk? The downloaded file will be deleted.",},
+confirmDiscardStage:"Discard this pending ipk? The downloaded file will be deleted.",
+customCmdTitle:"Custom Command (advanced)",
+customCmdBoundary:"Boundary: downloads that honor proxy environment variables (curl/wget/git, opkg via the wget shim) use the selected egress; a script that hardcodes DNS, dials IPs directly, ships its own downloader ignoring proxy env, or rewrites routing/firewall may bypass it — full fail-closed like opkg downloads cannot be guaranteed. With the default egress the command runs direct. If the tunnel is down, borrowed downloads error out instead of silently going direct. Commands run as root; check every character before running.",
+customCmdLabel:"Command (runs as root via sh -c; proxy-env-honoring downloads use the selected egress)",customCmdRunBtn:"Run via selected egress",
+customCmdEmpty:"Command is empty; nothing was run",customCmdHistory:"Recent commands (click to fill; stored only in this browser)",
+confirmCustomCmd:"The following command will run as root:\n\n{cmd}\n\nEgress: {egress}\n\nDownloads honoring proxy env vars use the selected egress; parts that hardcode DNS, dial IPs directly, ignore proxy env, or rewrite routing/firewall may bypass it — full fail-closed cannot be guaranteed. Run it?",
+fillCustomCmdBtn:"Fill into custom command",fillCustomCmdNote:"Filled into the custom-command area below; review it, then click Run (nothing runs automatically).",
+fillComment:"# {name}: see the project homepage for the official install method; write the command here after reviewing the docs\n# {url}\n",
+scriptNote2:"Script-based: can be filled into the custom command to run via the selected egress; verify the script source character by character first.",},
 ru:{title:"opkg-via · Выход для Entware",subtitle:"Выберите интерфейс выхода только для этой установки/обновления; после завершения выход по умолчанию восстанавливается автоматически, разделение трафика роутера не меняется.",
 login:"Войти",passwordLabel:"Пароль администратора (первый раз: см. /opt/etc/opkg-via/initial-password)",status:"Состояние",logout:"Выйти",loading:"Загрузка…",
 egressTitle:"Выход для этой операции (только один раз; затем восстанавливается по умолчанию)",egressMode:"Режим выхода",modeDefault:"Выход по умолчанию (без обхода)",
@@ -281,7 +308,15 @@ uploadReadyHint:"Загрузка проверена. Проверьте SHA256 
 egressWillUse:"Установка будет использовать выход: {egress} (зависимости — тоже; при необходимости измените выше; после установки восстанавливается выход по умолчанию)",
 egressNameDefault:"выход по умолчанию",egressNameIface:"интерфейс {iface}",egressNameProxy:"прокси {proxy}",
 ipkPendingBtn:"Скачано — ожидает подтверждения ↓",discardStageBtn:"Отменить ожидание",
-confirmDiscardStage:"Отменить этот ожидающий ipk? Скачанный файл будет удалён.",}
+confirmDiscardStage:"Отменить этот ожидающий ipk? Скачанный файл будет удалён.",
+customCmdTitle:"Пользовательская команда (расширенный режим)",
+customCmdBoundary:"Граница: загрузки, учитывающие переменные прокси (curl/wget/git, opkg через wget shim), идут через выбранный выход; скрипт с жёстко заданным DNS, прямыми IP, собственным загрузчиком, игнорирующим прокси, или меняющий маршрутизацию/межсетевой экран, может обойти его — полный fail-closed, как у загрузок opkg, не гарантируется. При выходе по умолчанию команда выполняется напрямую. Если туннель недоступен, загрузки через обход завершатся ошибкой, а не тихим прямым соединением. Команды выполняются от root; проверяйте каждый символ перед запуском.",
+customCmdLabel:"Команда (выполняется от root через sh -c; загрузки с учётом переменных прокси идут через выбранный выход)",customCmdRunBtn:"Выполнить через выбранный выход",
+customCmdEmpty:"Команда пуста; ничего не выполнено",customCmdHistory:"Недавние команды (нажмите, чтобы подставить; хранятся только в этом браузере)",
+confirmCustomCmd:"Следующая команда будет выполнена от root:\n\n{cmd}\n\nВыход: {egress}\n\nЗагрузки с учётом переменных прокси идут через выбранный выход; части с жёстко заданным DNS, прямыми IP, игнорированием прокси или изменением маршрутизации/межсетевого экрана могут обойти его — полный fail-closed не гарантируется. Выполнить?",
+fillCustomCmdBtn:"Подставить в пользовательскую команду",fillCustomCmdNote:"Подставлено в область пользовательской команды ниже; проверьте и нажмите «Выполнить» (автоматически ничего не запускается).",
+fillComment:"# {name}: официальный способ установки см. на странице проекта; впишите команду здесь после изучения документации\n# {url}\n",
+scriptNote2:"Скриптовая установка: можно подставить в пользовательскую команду для выполнения через выбранный выход; сначала проверьте источник скрипта посимвольно.",}
 };
 function detectLang(){
   const saved=localStorage.getItem("opkg-via-lang");
@@ -310,6 +345,7 @@ function applyLang(){
   if($("catalogMeta").dataset.loaded!=="1")$("catalogMeta").textContent=t("loading");
   if($("taskState").dataset.loaded!=="1")$("taskState").textContent=t("noTask");
   updatePendingUI();
+  if(typeof renderCmdHistory==="function")renderCmdHistory();
 }
 document.querySelectorAll(".lang-switch button").forEach(b=>b.onclick=()=>{
   lang=b.dataset.lang;
@@ -567,6 +603,7 @@ function renderCatalog(){
   }
   $("catalogList").innerHTML=html;
   document.querySelectorAll("[data-cat-install]").forEach(b=>b.onclick=()=>catalogInstall(b.dataset.catInstall));
+  document.querySelectorAll("[data-cat-fill]").forEach(b=>b.onclick=()=>fillCustomCommand(b.dataset.catFill));
   document.querySelectorAll("[data-cat-pending]").forEach(b=>b.onclick=()=>{
     $("urlSection").scrollIntoView({behavior:"smooth",block:"center"});
     const btn=$("confirmStageBtn");btn.classList.remove("pulse");void btn.offsetWidth;btn.classList.add("pulse");
@@ -575,12 +612,14 @@ function renderCatalog(){
 }
 function catalogButton(e){
   if(e.method==="script-link")
-    return '<p class="small">'+t("scriptNote")+'<a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>";
+    return '<p class="small">'+t("scriptNote2")+'<br><a href="'+escapeHtml(e.resolved_url||e.url)+'" target="_blank" rel="noopener">'+escapeHtml(e.resolved_url||e.url)+"</a></p>"+
+      '<button class="secondary" data-cat-fill="'+escapeHtml(e.id)+'">'+t("fillCustomCmdBtn")+"</button>";
   if(e.method==="ipk-url"&&pendingStage&&pendingStage.kind==="stage"&&pendingStage.data.catalog_id===e.id)
     return '<button data-cat-pending="1">'+t("ipkPendingBtn")+"</button>";
   const label=e.method==="feed"?(e.status==="upgradable"?t("upgradeVia"):t("installVia")):
     e.method==="thirdparty-feed"?t("feedInstallBtn"):t("ipkDownloadBtn");
-  return '<button data-cat-install="'+escapeHtml(e.id)+'">'+label+"</button>";
+  return '<button data-cat-install="'+escapeHtml(e.id)+'">'+label+"</button>"+
+    (e.installer_url?'<button class="secondary" data-cat-fill="'+escapeHtml(e.id)+'">'+t("fillCustomCmdBtn")+"</button>":"");
 }
 async function catalogInstall(id){
   const e=catalogEntries.find(x=>x.id===id); if(!e)return;
@@ -612,6 +651,36 @@ $("catalogSearch").addEventListener("input",renderCatalog);
 $("catalogCategory").addEventListener("change",renderCatalog);
 $("catalogRefreshBtn").onclick=loadCatalog;
 $("catalogUpdateBtn").onclick=()=>startTask("catalog-update");
+
+function fillCustomCommand(id){
+  const e=catalogEntries.find(x=>x.id===id); if(!e)return;
+  $("customCmdInput").value=e.installer_url?
+    "curl -fsSL "+e.installer_url+" | sh":
+    t("fillComment",{name:e.name,url:e.homepage||e.resolved_url||e.url||""});
+  $("customCmdSection").scrollIntoView({behavior:"smooth",block:"center"});
+  $("customCmdInput").focus();
+}
+function cmdHistory(){
+  try{return JSON.parse(localStorage.getItem("opkg-via-cmd-history")||"[]")}catch(e){return[]}
+}
+function renderCmdHistory(){
+  const h=cmdHistory(),box=$("customCmdHistory");
+  if(!h.length){box.innerHTML="";return}
+  box.innerHTML='<p class="small">'+escapeHtml(t("customCmdHistory"))+"</p>"+
+    h.map((c,i)=>'<button class="hist-item" data-hist="'+i+'">'+escapeHtml(c.split("\n")[0])+"</button>").join("");
+  box.querySelectorAll("[data-hist]").forEach(b=>b.onclick=()=>{$("customCmdInput").value=h[+b.dataset.hist]});
+}
+$("customCmdRunBtn").onclick=async()=>{
+  const cmd=$("customCmdInput").value;
+  if(!cmd.trim()){alert(t("customCmdEmpty"));return}
+  if(!confirm(t("confirmCustomCmd",{cmd:cmd,egress:egressDesc()})))return;
+  const h=[cmd,...cmdHistory().filter(c=>c!==cmd)].slice(0,10);
+  localStorage.setItem("opkg-via-cmd-history",JSON.stringify(h));
+  renderCmdHistory();
+  await startTask("custom-command",{command:cmd});
+  $("log").scrollIntoView({behavior:"smooth",block:"center"});
+};
+renderCmdHistory();
 
 async function pollTask(){
   if(pollTimer)clearTimeout(pollTimer);

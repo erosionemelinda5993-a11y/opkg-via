@@ -221,6 +221,19 @@ var serverMessages = map[string][3]string{
 	"install_phase_fail": {"安装阶段失败: %w", "Installation phase failed: %w", "Этап установки завершился с ошибкой: %w"},
 	"start_opkg_fail":  {"启动 opkg 失败: %w", "Failed to start opkg: %w", "Не удалось запустить opkg: %w"},
 	"op_cancelled":     {"操作已取消", "Operation cancelled", "Операция отменена"},
+
+	// custom command
+	"custom_cmd_empty":        {"命令为空，未执行", "Command is empty; nothing was run", "Команда пуста; ничего не выполнено"},
+	"custom_cmd_too_long":     {"命令过长（上限 %d KiB），未执行", "Command too long (limit %d KiB); nothing was run", "Команда слишком длинная (предел %d КиБ); ничего не выполнено"},
+	"custom_proxy_started":    {"已在本机回环启动临时借道代理，下载经网口 %s 出站（任务结束即关闭）", "Temporary egress proxy started on loopback; downloads leave via interface %s (closed when the task ends)", "Временный прокси выхода запущен на loopback; загрузки идут через интерфейс %s (закроется по завершении задачи)"},
+	"custom_proxy_start_fail": {"启动临时借道代理失败: %v", "Failed to start the temporary egress proxy: %v", "Не удалось запустить временный прокси выхода: %v"},
+	"custom_proxy_connect_fail": {"借道代理连接 %s 失败（未回退直连）: %v", "Egress proxy failed to connect to %s (no fallback to direct): %v", "Прокси выхода не смог подключиться к %s (без перехода на прямое соединение): %v"},
+	"custom_cmd_start":        {"运行自定义命令，出口: %s（仅本次有效）", "Running custom command, egress: %s (this operation only)", "Выполняется пользовательская команда, выход: %s (только для этой операции)"},
+	"custom_cmd_default_warn": {"注意: 当前为系统默认出口，命令及其下载直连运行，不借道", "Note: system default egress selected; the command and its downloads run direct, with no detour", "Внимание: выбран выход по умолчанию; команда и её загрузки идут напрямую, без обхода"},
+	"custom_cmd_boundary_warn": {"注意: 遵守代理环境变量的下载（curl/wget/git、opkg 经 wget shim）会借所选出口；脚本若硬编码 DNS、直连 IP、自带下载器忽略代理或改路由/防火墙，其流量可能不走所选出口，无法保证全部 fail-closed。隧道不通时借道下载会报错，不静默直连", "Note: downloads that honor proxy environment variables (curl/wget/git, opkg via the wget shim) use the selected egress; a script that hardcodes DNS, dials IPs directly, ships its own downloader ignoring proxy env, or rewrites routing/firewall may bypass it — full fail-closed cannot be guaranteed for arbitrary commands. If the tunnel is down, borrowed downloads error out instead of silently going direct", "Внимание: загрузки, учитывающие переменные прокси (curl/wget/git, opkg через wget shim), идут через выбранный выход; скрипт с жёстко заданным DNS, прямыми IP, собственным загрузчиком, игнорирующим прокси, или меняющий маршрутизацию/межсетевой экран, может обойти его — полный fail-closed для произвольных команд не гарантируется. Если туннель недоступен, загрузки через обход завершатся ошибкой, а не тихим прямым соединением"},
+	"custom_cmd_start_fail":   {"启动命令失败: %v", "Failed to start command: %v", "Не удалось запустить команду: %v"},
+	"custom_cmd_timeout":      {"命令超时（上限 %s），已终止进程组", "Command timed out (limit %s); process group terminated", "Команда превысила лимит времени (%s); группа процессов завершена"},
+	"custom_cmd_exit":         {"命令退出码 %d", "Command exited with code %d", "Команда завершилась с кодом %d"},
 	"readonly_not_allowed": {"不允许的只读命令: %v", "Read-only command not allowed: %v", "Команда только для чтения не разрешена: %v"},
 
 	// egress spec / config

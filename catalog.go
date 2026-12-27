@@ -36,6 +36,7 @@ type catalogEntry struct {
 	Method        string        `json:"method"` // feed | thirdparty-feed | ipk-url | script-link
 	Packages      []string      `json:"packages,omitempty"`
 	URL           string        `json:"url,omitempty"`
+	InstallerURL  string        `json:"installer_url,omitempty"` // official install script (https); UI only fills it into the custom-command box
 	Homepage      string        `json:"homepage,omitempty"`
 	Architectures []string      `json:"architectures"`
 	SizeHint      localizedText `json:"size_hint,omitempty"`
@@ -133,6 +134,16 @@ func validateCatalogEntry(e *catalogEntry) error {
 			return fmt.Errorf(tr("catalog_arch_unknown"), a)
 		}
 	}
+	if e.InstallerURL != "" {
+		if err := validateHTTPSURL(e.InstallerURL); err != nil {
+			return fmt.Errorf(tr("catalog_url_invalid"), err)
+		}
+		for _, ph := range placeholderRe.FindAllString(e.InstallerURL, -1) {
+			if ph != "{arch}" {
+				return fmt.Errorf(tr("catalog_url_placeholder"), ph)
+			}
+		}
+	}
 	if e.Homepage != "" {
 		if err := validateHTTPSURL(e.Homepage); err != nil {
 			return fmt.Errorf(tr("catalog_homepage_invalid"), err)
@@ -221,6 +232,10 @@ func (e *catalogEntry) resolvedURL(arch string) string {
 	return strings.ReplaceAll(e.URL, "{arch}", arch)
 }
 
+func (e *catalogEntry) resolvedInstallerURL(arch string) string {
+	return strings.ReplaceAll(e.InstallerURL, "{arch}", arch)
+}
+
 func (e *catalogEntry) archSupported(arch string) bool {
 	for _, a := range e.Architectures {
 		if a == arch {
@@ -303,6 +318,7 @@ type catalogEntryView struct {
 	UpgradableVer string   `json:"upgradable_version,omitempty"`
 	ArchSupported bool     `json:"arch_supported"`
 	ResolvedURL   string   `json:"resolved_url,omitempty"`
+	InstallerURL  string   `json:"installer_url,omitempty"`
 }
 
 // catalogViews enriches entries with local install status (no network).
@@ -332,6 +348,9 @@ func catalogViews(ctx context.Context, cat *catalog, arch string) []catalogEntry
 		}
 		if e.Method == "ipk-url" || e.Method == "script-link" {
 			v.ResolvedURL = e.resolvedURL(arch)
+		}
+		if e.InstallerURL != "" {
+			v.InstallerURL = e.resolvedInstallerURL(arch)
 		}
 		if known && len(e.Packages) > 0 {
 			v.Status = "not-installed"

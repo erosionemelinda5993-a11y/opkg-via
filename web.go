@@ -335,6 +335,7 @@ type taskRequest struct {
 	StagingID   string     `json:"staging_id"`
 	SkipUpdate  bool       `json:"skip_update"`
 	CatalogID   string     `json:"catalog_id"`
+	Command     string     `json:"command"`
 	ConfirmFeed bool       `json:"confirm_feed"`
 	Egress      EgressSpec `json:"egress"`
 }
@@ -352,7 +353,7 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"task": snap, "next": next})
 	case http.MethodPost:
 		var body taskRequest
-		if err := json.NewDecoder(io.LimitReader(r.Body, 32768)).Decode(&body); err != nil {
+		if err := json.NewDecoder(io.LimitReader(r.Body, 131072)).Decode(&body); err != nil {
 			writeErr(w, http.StatusBadRequest, errors.New(tr("bad_request")))
 			return
 		}
@@ -408,6 +409,15 @@ func (ws *webServer) handleTask(w http.ResponseWriter, r *http.Request) {
 			confirmFeed := body.ConfirmFeed
 			fn = func(ctx context.Context, t *Task) error {
 				return installCatalogEntry(ctx, t, spec, entry, confirmFeed)
+			}
+		case "custom-command":
+			command := body.Command
+			if err := validateCustomCommand(command); err != nil {
+				writeErr(w, http.StatusBadRequest, err)
+				return
+			}
+			fn = func(ctx context.Context, t *Task) error {
+				return runCustomCommand(ctx, t, spec, command)
 			}
 		default:
 			writeErr(w, http.StatusBadRequest, fmt.Errorf(tr("action_not_allowed"), body.Action))
@@ -667,6 +677,9 @@ func (ws *webServer) handleCatalogPreview(w http.ResponseWriter, r *http.Request
 		preview["url"] = entry.resolvedURL(arch)
 	case "script-link":
 		preview["url"] = entry.resolvedURL(arch)
+		if entry.InstallerURL != "" {
+			preview["installer_url"] = entry.resolvedInstallerURL(arch)
+		}
 	case "feed":
 		preview["packages"] = entry.Packages
 	}
