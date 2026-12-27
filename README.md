@@ -10,7 +10,7 @@ Keenetic 路由器 Entware 插件：临时选择出口网口（或本地代理�
 （按芯片选 ipk，见下表）
 
 Keenetic 路由器本机流量不走 LAN 连接策略，`opkg update` / 安装 / 升级插件时
-实际直连物理 WAN。在中国网络环境下，即使 VPN 已连接，Entware 插件更新也
+实际直连物理 WAN。有时即使虚拟接口已连接到服务器，Entware 插件更新也
 经常中途断开（network error、connection dropped）。
 
 opkg-via 让您**临时**选择一个出口网口（或本地代理），只为这一次
