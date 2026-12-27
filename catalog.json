@@ -2074,6 +2074,545 @@
    ]
   },
   {
+   "id": "routerforge",
+   "name": {
+    "zh": "RouterForge",
+    "en": "RouterForge",
+    "ru": "RouterForge"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "Keenetic/Netcraze 模块化 Web 管理平台（Core + 可选模块：DNS、监控、App Center 等），Web UI 端口 2233。aarch64 为主力平台，mipsel/mips 为实验性支持。",
+    "en": "Modular web management platform for Keenetic/Netcraze (Core plus optional DNS, monitoring and App Center modules); Web UI on port 2233. aarch64 is the primary platform; mipsel/mips support is experimental.",
+    "ru": "Модульная веб-платформа управления для Keenetic/Netcraze (Core и опциональные модули DNS, мониторинга и App Center); веб-интерфейс на порту 2233. Основная платформа — aarch64; поддержка mipsel/mips экспериментальная."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "Core 约数 MiB，模块另计",
+    "en": "Core a few MiB, modules extra",
+    "ru": "Core — несколько МиБ, модули отдельно"
+   },
+   "risk": {
+    "zh": "管理面等同 root 级远程权限（文件管理、终端、改 DNS/防火墙的模块），2233 切勿暴露公网；mipsel/mips 仅实验性，升级/回滚未完整验证。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "The management surface equals root-level remote access (file manager, terminal, modules that change DNS/firewall) — never expose port 2233 to the Internet. mipsel/mips are experimental; upgrade/rollback are not fully verified. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Панель управления равна удалённому доступу уровня root (файловый менеджер, терминал, модули, меняющие DNS/межсетевой экран) — никогда не публикуйте порт 2233 в Интернет. mipsel/mips экспериментальны; обновление/откат проверены не полностью. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 Fifth-Ace/routerforge（MIT），官方 bootstrap 脚本安装，参考其 App Center registry 收录",
+    "en": "GitHub project Fifth-Ace/routerforge (MIT), official bootstrap script install; listed with reference to its App Center registry",
+    "ru": "Проект GitHub Fifth-Ace/routerforge (MIT), официальная установка bootstrap-скриптом; включён с учётом его реестра App Center"
+   },
+   "url": "https://github.com/Fifth-Ace/routerforge",
+   "homepage": "https://github.com/Fifth-Ace/routerforge"
+  },
+  {
+   "id": "hydraroute-neo",
+   "name": {
+    "zh": "HydraRoute Neo",
+    "en": "HydraRoute Neo",
+    "ru": "HydraRoute Neo"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "按域名/CIDR 分流守护进程：拦截 DNS 应答、ipset 标记后经 Keenetic 访问策略或接口走隧道，可选 L7（SNI/HTTP/QUIC）通道；HRweb 面板端口 2000。",
+    "en": "Domain/CIDR traffic-splitting daemon: intercepts DNS answers, marks IPs via ipset and routes them through Keenetic policies or interfaces, with optional L7 (SNI/HTTP/QUIC) channel; HRweb panel on port 2000.",
+    "ru": "Демон разделения трафика по доменам/CIDR: перехватывает ответы DNS, помечает IP через ipset и направляет через политики или интерфейсы Keenetic, опционально L7-канал (SNI/HTTP/QUIC); панель HRweb на порту 2000."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "hrneo 约 0.1 MiB，hrweb 约 4 MiB，hrdns 约 2.6 MiB",
+    "en": "hrneo ~0.1 MiB, hrweb ~4 MiB, hrdns ~2.6 MiB",
+    "ru": "hrneo ~0,1 МиБ, hrweb ~4 МиБ, hrdns ~2,6 МиБ"
+   },
+   "risk": {
+    "zh": "硬性前置：KeeneticOS 高于 4.3.6 且已装 Xtables-addons for Netfilter 组件，opkg 无法校验。会改 iptables/ipset/ip rule 并拦截 DNS 应答。项目有第三方 feed（ground-zerro.github.io/release/keenetic/<架构目录>，包 hrneo/hrweb/hrdns），但目录命名与本插件模板不兼容，需按官方文档手动添加 feed 或用官方脚本；该 feed 为作者综合源，含 xray 等其他包，upgrade 影响面不止本项目。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "Hard requirements: KeeneticOS newer than 4.3.6 and the Xtables-addons for Netfilter component; opkg cannot verify these. It changes iptables/ipset/ip rule and intercepts DNS answers. A third-party feed exists (ground-zerro.github.io/release/keenetic/<arch-dir>, packages hrneo/hrweb/hrdns) but its directory naming is incompatible with this plugin's template — add the feed manually per official docs or use the official script. That feed is the author's combined feed (also xray etc.), so upgrades affect more than this project. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Жёсткие требования: KeeneticOS новее 4.3.6 и компонент Xtables-addons for Netfilter; opkg не может их проверить. Меняет iptables/ipset/ip rule и перехватывает ответы DNS. Есть сторонний репозиторий (ground-zerro.github.io/release/keenetic/<каталог-архитектуры>, пакеты hrneo/hrweb/hrdns), но именование каталогов несовместимо с шаблоном этого плагина — добавляйте репозиторий вручную по официальной документации или используйте официальный скрипт. Это общий репозиторий автора (также xray и др.), поэтому обновления затрагивают не только этот проект. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 Ground-Zerro/HydraRoute，官方脚本或手动 feed 安装",
+    "en": "GitHub project Ground-Zerro/HydraRoute; official script or manual feed install",
+    "ru": "Проект GitHub Ground-Zerro/HydraRoute; официальный скрипт или ручное добавление репозитория"
+   },
+   "url": "https://github.com/Ground-Zerro/HydraRoute",
+   "homepage": "https://github.com/Ground-Zerro/HydraRoute"
+  },
+  {
+   "id": "keen-pbr",
+   "name": {
+    "zh": "keen-pbr",
+    "en": "keen-pbr",
+    "ru": "keen-pbr"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "策略路由守护进程：按域名列表/IP 段/端口/源地址把选定流量送往 VPN、WAN 或黑洞，带 failover 与健康检查；完整版含 Web UI（端口 12121），另有 headless 版。",
+    "en": "Policy-based routing daemon: sends selected traffic by domain lists, IP ranges, ports or source addresses to VPN, WAN or blackhole, with failover and health checks; the full build includes a Web UI (port 12121), a headless build also exists.",
+    "ru": "Демон policy-based routing: направляет выбранный трафик по спискам доменов, диапазонам IP, портам или адресам источника в VPN, WAN или blackhole, с failover и проверками здоровья; полная версия с веб-интерфейсом (порт 12121), есть headless-версия."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "完整版安装约 4.2 MiB，headless 约 3.2 MiB",
+    "en": "full build ~4.2 MiB installed, headless ~3.2 MiB",
+    "ru": "полная версия ~4,2 МиБ, headless ~3,2 МиБ"
+   },
+   "risk": {
+    "zh": "需 KeeneticOS 组件 Netfilter Subsystem Kernel Modules 与 Xtables-addons，opkg 无法校验。用 fwmark+iptables/ipset 做策略路由，RAW 模式与 Keenetic 连接策略绑定冲突。官方有 opkg feed（repo.keen-pbr.fyi/repository/stable/keenetic/current/<短架构名>，包 keen-pbr/keen-pbr-headless），但目录为短架构名、与本插件模板不兼容，需按官方文档手动添加 feed。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "Requires the Netfilter Subsystem Kernel Modules and Xtables-addons KeeneticOS components; opkg cannot verify these. Uses fwmark + iptables/ipset for policy routing; RAW mode conflicts with Keenetic connection-policy binding. An official opkg feed exists (repo.keen-pbr.fyi/repository/stable/keenetic/current/<short-arch>, packages keen-pbr/keen-pbr-headless) but uses short arch directory names incompatible with this plugin's template — add the feed manually per official docs. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Требуются компоненты KeeneticOS Netfilter Subsystem Kernel Modules и Xtables-addons; opkg не может их проверить. Использует fwmark + iptables/ipset; режим RAW конфликтует с привязкой политик подключений Keenetic. Есть официальный opkg-репозиторий (repo.keen-pbr.fyi/repository/stable/keenetic/current/<короткая-архитектура>, пакеты keen-pbr/keen-pbr-headless), но каталоги с короткими именами несовместимы с шаблоном этого плагина — добавляйте репозиторий вручную по официальной документации. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 maksimkurb/keen-pbr，官方 feed 手动添加（文档 keen-pbr.fyi）",
+    "en": "GitHub project maksimkurb/keen-pbr; official feed added manually (docs at keen-pbr.fyi)",
+    "ru": "Проект GitHub maksimkurb/keen-pbr; официальный репозиторий добавляется вручную (документация keen-pbr.fyi)"
+   },
+   "url": "https://github.com/maksimkurb/keen-pbr",
+   "homepage": "https://github.com/maksimkurb/keen-pbr"
+  },
+  {
+   "id": "nfqws2",
+   "name": {
+    "zh": "nfqws2",
+    "en": "nfqws2",
+    "ru": "nfqws2"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "基于 NFQUEUE 的 TCP/UDP 包级修改工具（zapret2 系 Keenetic 版），处理 DPI 干扰；管理面板见清单 nfqws Web UI 条目。",
+    "en": "NFQUEUE-based TCP/UDP packet modification tool (zapret2 family, Keenetic build) for dealing with DPI interference; see the nfqws Web UI entry for the management panel.",
+    "ru": "Инструмент модификации TCP/UDP-пакетов на NFQUEUE (семейство zapret2, сборка для Keenetic) против DPI-помех; панель управления — см. запись nfqws Web UI."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "通用包约 2.4 MiB",
+    "en": "universal package ~2.4 MiB",
+    "ru": "универсальный пакет ~2,4 МиБ"
+   },
+   "risk": {
+    "zh": "前置：KeeneticOS 需装 Netfilter Subsystem Kernel Modules 组件；https feed 需先装 ca-certificates 与 wget-ssl（可用本插件经所选出口先装），否则 opkg update 拉索引会失败。会写 iptables 链把流量送 NFQUEUE，策略配错影响站点连通；与旧 nfqws-keenetic 冲突，装前须移除旧版。",
+    "en": "Prerequisites: the Netfilter Subsystem Kernel Modules KeeneticOS component; the https feed needs ca-certificates and wget-ssl installed first (this plugin can install them via the chosen egress), otherwise opkg update fails to fetch the index. It writes iptables chains sending traffic to NFQUEUE; a wrong strategy breaks site connectivity. Conflicts with legacy nfqws-keenetic — remove the old one first.",
+    "ru": "Требования: компонент KeeneticOS Netfilter Subsystem Kernel Modules; для https-репозитория сначала нужны ca-certificates и wget-ssl (этот плагин может установить их через выбранный выход), иначе opkg update не получит индекс. Пишет цепочки iptables с отправкой трафика в NFQUEUE; неверная стратегия ломает доступ к сайтам. Конфликтует со старым nfqws-keenetic — сначала удалите его."
+   },
+   "source": {
+    "zh": "第三方源 nfqws.github.io（nfqws2-keenetic 官方源），非 Entware 官方源；2026-12-27 核实 Packages 索引与包名",
+    "en": "Third-party feed nfqws.github.io (official nfqws2-keenetic feed), not the Entware feed; Packages index and package name verified 2026-12-27",
+    "ru": "Сторонний репозиторий nfqws.github.io (официальный репозиторий nfqws2-keenetic), не репозиторий Entware; индекс Packages и имя пакета проверены 27.12.2026"
+   },
+   "packages": [
+    "nfqws2-keenetic"
+   ],
+   "homepage": "https://github.com/nfqws/nfqws2-keenetic",
+   "feed_name": "nfqws2-keenetic",
+   "feed_url_template": "https://nfqws.github.io/nfqws2-keenetic/all",
+   "feed_conf_file": "nfqws2-keenetic.conf"
+  },
+  {
+   "id": "nfqws-web",
+   "name": {
+    "zh": "nfqws Web UI",
+    "en": "nfqws Web UI",
+    "ru": "nfqws Web UI"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "nfqws/nfqws2 的官方 Web 管理面板（PHP + lighttpd），端口 90；需先装 nfqws2（见清单条目）。",
+    "en": "Official web management panel for nfqws/nfqws2 (PHP + lighttpd), port 90; install nfqws2 first (see its catalog entry).",
+    "ru": "Официальная веб-панель управления nfqws/nfqws2 (PHP + lighttpd), порт 90; сначала установите nfqws2 (см. его запись в каталоге)."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包约 0.4 MiB，另拉 php8/lighttpd 依赖",
+    "en": "package ~0.4 MiB plus php8/lighttpd dependencies",
+    "ru": "пакет ~0,4 МиБ плюс зависимости php8/lighttpd"
+   },
+   "risk": {
+    "zh": "前置同 nfqws2：Netfilter 组件、ca-certificates + wget-ssl。面板端口 90，鉴权用 Entware 账号（默认 root/keenetic）且可关闭鉴权——务必改默认口令、只绑 LAN。PHP 内存上限默认 8 MiB，大列表可能加载失败。",
+    "en": "Same prerequisites as nfqws2: Netfilter component, ca-certificates + wget-ssl. Panel on port 90, authenticated with the Entware account (default root/keenetic) and authentication can be disabled — change the default password and keep it LAN-only. PHP memory limit defaults to 8 MiB; large lists may fail to load.",
+    "ru": "Те же требования, что у nfqws2: компонент Netfilter, ca-certificates + wget-ssl. Панель на порту 90, вход по аккаунту Entware (по умолчанию root/keenetic), аутентификацию можно отключить — смените пароль по умолчанию и держите только в LAN. Лимит памяти PHP по умолчанию 8 МиБ; большие списки могут не загружаться."
+   },
+   "source": {
+    "zh": "第三方源 nfqws.github.io（nfqws-keenetic-web 官方源），非 Entware 官方源；2026-12-27 核实 Packages 索引与包名",
+    "en": "Third-party feed nfqws.github.io (official nfqws-keenetic-web feed), not the Entware feed; Packages index and package name verified 2026-12-27",
+    "ru": "Сторонний репозиторий nfqws.github.io (официальный репозиторий nfqws-keenetic-web), не репозиторий Entware; индекс Packages и имя пакета проверены 27.12.2026"
+   },
+   "packages": [
+    "nfqws-keenetic-web"
+   ],
+   "homepage": "https://github.com/nfqws/nfqws-keenetic-web",
+   "feed_name": "nfqws-keenetic-web",
+   "feed_url_template": "https://nfqws.github.io/nfqws-keenetic-web/all",
+   "feed_conf_file": "nfqws-keenetic-web.conf"
+  },
+  {
+   "id": "skeen",
+   "name": {
+    "zh": "SKeen",
+    "en": "SKeen",
+    "ru": "SKeen"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "基于 sing-box 的透明代理工具集（TProxy/Redirect/Hybrid/Tun、FakeIP、DNS 拦截），带 Web 面板（默认端口 3000）。",
+    "en": "sing-box based transparent proxy toolkit (TProxy/Redirect/Hybrid/Tun, FakeIP, DNS interception) with a web dashboard (default port 3000).",
+    "ru": "Набор прозрачного прокси на sing-box (TProxy/Redirect/Hybrid/Tun, FakeIP, перехват DNS) с веб-панелью (порт 3000 по умолчанию)."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "/opt 至少空闲 30 MiB，推荐 256 MiB RAM",
+    "en": "at least 30 MiB free in /opt, 256 MiB RAM recommended",
+    "ru": "минимум 30 МиБ свободно в /opt, рекомендуется 256 МиБ RAM"
+   },
+   "risk": {
+    "zh": "交互式安装需选 sing-box 内核渠道（部分为实验性第三方构建）；深度改路由/DNS/防火墙，接管全网流量路径。Web 面板默认无鉴权、允许任意来源，装后务必设密钥并只绑 LAN。需固件 4.3+ 与 Netfilter 组件。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "Interactive install asks you to choose a sing-box core channel (some are experimental third-party builds); it deeply changes routing/DNS/firewall and takes over the whole LAN traffic path. The web dashboard has no authentication by default and allows any origin — set a key after install and keep it LAN-only. Requires firmware 4.3+ and the Netfilter component. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Интерактивная установка предлагает выбрать канал ядра sing-box (часть — экспериментальные сторонние сборки); глубоко меняет маршрутизацию/DNS/межсетевой экран и берёт на себя весь трафик LAN. Веб-панель по умолчанию без аутентификации и разрешает любой источник — после установки задайте ключ и держите только в LAN. Требуются прошивка 4.3+ и компонент Netfilter. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 jinndi/SKeen，官方交互脚本安装",
+    "en": "GitHub project jinndi/SKeen; official interactive script install",
+    "ru": "Проект GitHub jinndi/SKeen; официальная интерактивная установка скриптом"
+   },
+   "url": "https://github.com/jinndi/SKeen",
+   "homepage": "https://github.com/jinndi/SKeen"
+  },
+  {
+   "id": "xkeen-ui",
+   "name": {
+    "zh": "XKeen UI",
+    "en": "XKeen UI",
+    "ru": "XKeen UI"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "XKeen 的轻量 Web 管理面板：服务监控、Xray/Mihomo 配置编辑校验、日志与内核切换，默认端口 1000；需先装 XKeen。",
+    "en": "Lightweight web panel for XKeen: service monitoring, Xray/Mihomo config editing with validation, logs and core switching; default port 1000. Requires XKeen installed first.",
+    "ru": "Лёгкая веб-панель для XKeen: мониторинг служб, редактирование конфигов Xray/Mihomo с проверкой, логи и переключение ядер; порт 1000 по умолчанию. Требуется заранее установленный XKeen."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "单二进制，数 MiB",
+    "en": "single binary, a few MiB",
+    "ru": "один бинарный файл, несколько МиБ"
+   },
+   "risk": {
+    "zh": "安装脚本不检查 XKeen 是否已装，请先装 XKeen。面板能改代理配置与换内核，等同代理全权控制面，勿暴露公网（KeenDNS 暴露须开鉴权）。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "The setup script does not check whether XKeen is installed — install XKeen first. The panel can edit proxy configs and swap cores, i.e. full control of the proxy; never expose it to the Internet (enable authentication if exposed via KeenDNS). The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Скрипт установки не проверяет наличие XKeen — сначала установите XKeen. Панель может менять конфиги прокси и ядра, то есть полный контроль над прокси; не публикуйте в Интернет (при доступе через KeenDNS включите аутентификацию). Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 zxc-rv/XKeen-UI，官方脚本安装",
+    "en": "GitHub project zxc-rv/XKeen-UI; official script install",
+    "ru": "Проект GitHub zxc-rv/XKeen-UI; официальная установка скриптом"
+   },
+   "url": "https://github.com/zxc-rv/XKeen-UI",
+   "homepage": "https://github.com/zxc-rv/XKeen-UI"
+  },
+  {
+   "id": "kvas",
+   "name": {
+    "zh": "КВАС / Kvas",
+    "en": "Kvas (КВАС)",
+    "ru": "КВАС"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "域名分流客户端外壳：白名单域名流量走 VPN/Shadowsocks，其余直连，附广告拦截与 DNS 加密；CLI 管理，无 Web UI。",
+    "en": "Domain-splitting client shell: whitelisted domains go via VPN/Shadowsocks, the rest direct, with ad blocking and encrypted DNS; CLI-managed, no Web UI.",
+    "ru": "Оболочка разделения по доменам: домены из белого списка идут через VPN/Shadowsocks, остальное напрямую, плюс блокировка рекламы и шифрованный DNS; управление из CLI, без веб-интерфейса."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包为 all 架构，另拉 DNS 栈依赖",
+    "en": "all-architecture package plus DNS stack dependencies",
+    "ru": "пакет архитектуры all плюс зависимости DNS-стека"
+   },
+   "risk": {
+    "zh": "官方安装命令首跳为 http 明文（kvas.zeleza.ru/install 再 301 跳 https），首跳可被中间人改跳转目标，风险显著。会接管 DNS（opkg dns-override）、改路由/ipset，并有强制卸载 nano 等副作用；装后需交互配置向导。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "The official install command starts over plain http (kvas.zeleza.ru/install then 301-redirects to https); the first hop can be MITM-redirected — a real risk. It takes over DNS (opkg dns-override), changes routing/ipset, and has side effects such as force-removing nano; an interactive setup wizard follows install. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Официальная команда установки начинается с открытого http (kvas.zeleza.ru/install, затем 301 на https); первый переход можно перехватить и перенаправить — это реальный риск. Берёт на себя DNS (opkg dns-override), меняет маршрутизацию/ipset и имеет побочные эффекты вроде принудительного удаления nano; после установки — интерактивный мастер настройки. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 qzeleza/kvas，官方脚本安装（http 首跳）",
+    "en": "GitHub project qzeleza/kvas; official script install (http first hop)",
+    "ru": "Проект GitHub qzeleza/kvas; официальная установка скриптом (первый переход по http)"
+   },
+   "url": "https://github.com/qzeleza/kvas",
+   "homepage": "https://github.com/qzeleza/kvas"
+  },
+  {
+   "id": "antiscan",
+   "name": {
+    "zh": "Antiscan",
+    "en": "Antiscan",
+    "ru": "Antiscan"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "入站扫描/爆破防护：按连接频率、子网聚集、黑白名单与地理名单封禁可疑 IP，带 honeypot 陷阱端口；无自带 Web UI。",
+    "en": "Inbound scan/brute-force protection: bans suspicious IPs by connection rate, subnet clustering, black/white lists and geo lists, with honeypot trap ports; no built-in Web UI.",
+    "ru": "Защита от входящего сканирования и перебора: банит подозрительные IP по частоте подключений, кластеризации подсетей, чёрным/белым и гео-спискам, с honeypot-портами; собственного веб-интерфейса нет."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "包很小，另拉 ipset/iptables/curl/jq/cron 依赖",
+    "en": "small package plus ipset/iptables/curl/jq/cron dependencies",
+    "ru": "небольшой пакет плюс зависимости ipset/iptables/curl/jq/cron"
+   },
+   "risk": {
+    "zh": "仅 IPv4、仅 TCP；需 Netfilter 组件。会写 iptables/ipset 与 netfilter.d 钩子并加 cron 任务。装后必须先改 /opt/etc/antiscan/ascn.conf 的 ISP 接口名（默认 eth3）与端口并配好白名单再启动，封禁默认 10 天，误封可能把自己锁在外面。",
+    "en": "IPv4-only, TCP-only; needs the Netfilter component. Writes iptables/ipset rules, a netfilter.d hook and cron jobs. After install, first fix the ISP interface name (default eth3) and ports in /opt/etc/antiscan/ascn.conf and set up the whitelist before starting; bans last 10 days by default and a false ban can lock you out.",
+    "ru": "Только IPv4 и только TCP; нужен компонент Netfilter. Пишет правила iptables/ipset, хук netfilter.d и задания cron. После установки сначала исправьте имя ISP-интерфейса (по умолчанию eth3) и порты в /opt/etc/antiscan/ascn.conf и настройте белый список; баны по умолчанию на 10 дней, ложный бан может заблокировать вас самих."
+   },
+   "source": {
+    "zh": "第三方源 dimon27254.github.io（Antiscan 官方源），非 Entware 官方源；2026-12-27 核实 Packages 索引与包名",
+    "en": "Third-party feed dimon27254.github.io (official Antiscan feed), not the Entware feed; Packages index and package name verified 2026-12-27",
+    "ru": "Сторонний репозиторий dimon27254.github.io (официальный репозиторий Antiscan), не репозиторий Entware; индекс Packages и имя пакета проверены 27.12.2026"
+   },
+   "packages": [
+    "antiscan"
+   ],
+   "homepage": "https://github.com/dimon27254/antiscan",
+   "feed_name": "antiscan",
+   "feed_url_template": "https://dimon27254.github.io/antiscan/all",
+   "feed_conf_file": "antiscan.conf"
+  },
+  {
+   "id": "keenetic-sing-box-ui",
+   "name": {
+    "zh": "Keenetic sing-box UI",
+    "en": "Keenetic sing-box UI",
+    "ru": "Keenetic sing-box UI"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "sing-box 的 Web 管理界面（VLESS-Reality/Trojan/SS/VMess/Hysteria2 等、订阅、链式 detour），透明代理按域名/CIDR 分流，端口 9091；仅 aarch64。",
+    "en": "Web management UI for sing-box (VLESS-Reality/Trojan/SS/VMess/Hysteria2 etc., subscriptions, chained detours) with transparent-proxy domain/CIDR splitting; port 9091, aarch64 only.",
+    "ru": "Веб-интерфейс управления sing-box (VLESS-Reality/Trojan/SS/VMess/Hysteria2 и др., подписки, цепочки detour) с разделением прозрачного прокси по доменам/CIDR; порт 9091, только aarch64."
+   },
+   "method": "script-link",
+   "architectures": [
+    "aarch64-3.10"
+   ],
+   "size_hint": {
+    "zh": "sing-box 本体约 76 MiB，建议 ext4 USB",
+    "en": "sing-box core ~76 MiB; ext4 USB recommended",
+    "ru": "ядро sing-box ~76 МиБ; рекомендуется ext4 USB"
+   },
+   "risk": {
+    "zh": "仅 aarch64，mipsel/mips 不支持。安装方式特殊：从电脑跑脚本或用 KeeneticOS 的 opkg disk 装安装包，不是路由器上 opkg install。TProxy 模式需 Netfilter 内核模块组件并改 iptables/ipset；首登设密码，9091 只绑 LAN。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "aarch64 only; mipsel/mips unsupported. Installation is special: run a script from your computer or use KeeneticOS opkg disk with the installer package — not opkg install on the router. TProxy mode needs the Netfilter kernel modules component and changes iptables/ipset; set a password at first login and keep 9091 LAN-only. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Только aarch64; mipsel/mips не поддерживаются. Установка особая: скрипт с компьютера или пакет установщика через opkg disk в KeeneticOS, а не opkg install на роутере. Режим TProxy требует компонент модулей ядра Netfilter и меняет iptables/ipset; задайте пароль при первом входе и держите 9091 только в LAN. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 CoOre/keenetic-sing-box-ui（MIT），电脑端脚本/opkg disk 安装包",
+    "en": "GitHub project CoOre/keenetic-sing-box-ui (MIT); computer-side script / opkg disk installer package",
+    "ru": "Проект GitHub CoOre/keenetic-sing-box-ui (MIT); скрипт с компьютера / пакет установщика opkg disk"
+   },
+   "url": "https://github.com/CoOre/keenetic-sing-box-ui",
+   "homepage": "https://github.com/CoOre/keenetic-sing-box-ui"
+  },
+  {
+   "id": "chur-keenetic",
+   "name": {
+    "zh": "Chur Keenetic",
+    "en": "Chur Keenetic",
+    "ru": "Chur Keenetic"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "AmneziaWG 接口 Web 管理器（多接口、上传 .conf、改名/MTU），面板端口 8088；AmneziaWG runtime 由面板按需再装。",
+    "en": "Web manager for AmneziaWG interfaces (multiple interfaces, .conf upload, rename/MTU); panel on port 8088. The AmneziaWG runtime is installed on demand from the panel.",
+    "ru": "Веб-менеджер интерфейсов AmneziaWG (несколько интерфейсов, загрузка .conf, переименование/MTU); панель на порту 8088. Runtime AmneziaWG ставится по запросу из панели."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "主包小，runtime 另计",
+    "en": "small main package, runtime extra",
+    "ru": "основной пакет небольшой, runtime отдельно"
+   },
+   "risk": {
+    "zh": "https feed 需先装 wget-ssl 与 ca-certificates。会创建 VPN 接口并改接口配置；卸载须用其 init 脚本 remove（连带删接口与配置）。面板鉴权未在项目 README 说明，8088 只绑 LAN、勿暴露公网。",
+    "en": "The https feed needs wget-ssl and ca-certificates first. It creates VPN interfaces and changes interface configuration; uninstall via its init script remove (also deletes interfaces and config). Panel authentication is not documented in the project README — keep 8088 LAN-only, never expose it.",
+    "ru": "Для https-репозитория сначала нужны wget-ssl и ca-certificates. Создаёт VPN-интерфейсы и меняет их конфигурацию; удаление — через его init-скрипт remove (удаляет и интерфейсы с конфигом). Аутентификация панели в README проекта не описана — держите 8088 только в LAN и не публикуйте."
+   },
+   "source": {
+    "zh": "第三方源 ward-sentry.github.io（Chur Keenetic 官方源，Chur Keenetic by Sergey Forlove），非 Entware 官方源；2026-12-27 核实三架构 Packages 索引与包名",
+    "en": "Third-party feed ward-sentry.github.io (official Chur Keenetic feed, Chur Keenetic by Sergey Forlove), not the Entware feed; three-architecture Packages indexes and package name verified 2026-12-27",
+    "ru": "Сторонний репозиторий ward-sentry.github.io (официальный репозиторий Chur Keenetic, Chur Keenetic by Sergey Forlove), не репозиторий Entware; индексы Packages трёх архитектур и имя пакета проверены 27.12.2026"
+   },
+   "packages": [
+    "chur-keenetic"
+   ],
+   "homepage": "https://github.com/ward-sentry/chur-keenetic",
+   "feed_name": "chur",
+   "feed_url_template": "https://ward-sentry.github.io/chur-keenetic/latest/{arch}",
+   "feed_conf_file": "chur.conf"
+  },
+  {
+   "id": "keenetic-entware-extras",
+   "name": {
+    "zh": "Keenetic Entware Extras",
+    "en": "Keenetic Entware Extras",
+    "ru": "Keenetic Entware Extras"
+   },
+   "category": "系统工具",
+   "description": {
+    "zh": "一组可选 ipk：geo-split 按国家分流、SmartDNS 集成与 DNS 重定向、net-check 诊断、webui 仪表盘（端口 8080）、sys-tune zram。本条只装基础包，其余包加源后按名安装。",
+    "en": "A set of optional ipks: geo-split country-based routing, SmartDNS integration and DNS redirect, net-check diagnostics, webui dashboard (port 8080), sys-tune zram. This entry installs only the base package; install the rest by name after adding the feed.",
+    "ru": "Набор опциональных ipk: geo-split (маршрутизация по странам), интеграция SmartDNS и редирект DNS, диагностика net-check, панель webui (порт 8080), sys-tune zram. Эта запись ставит только базовый пакет; остальные ставятся по имени после добавления репозитория."
+   },
+   "method": "thirdparty-feed",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "基础包小，各功能包另计；推荐 256 MiB+ RAM",
+    "en": "small base package, feature packages extra; 256 MiB+ RAM recommended",
+    "ru": "базовый пакет небольшой, функциональные отдельно; рекомендуется 256 МиБ+ RAM"
+   },
+   "risk": {
+    "zh": "硬性要求 KeeneticOS 5.0+，opkg 无法校验。geo-split 另需 aggregate6 源且 mips-3.4 无该源（mips 上装不了 geo-split）；webui 会 patch 原厂 Keenetic UI；smartdns-redirect 用 iptables DNAT 劫持 LAN DNS。按需选包，不要整套全装。",
+    "en": "Hard requirement KeeneticOS 5.0+; opkg cannot verify it. geo-split additionally needs the aggregate6 feed, which has no mips-3.4 build (geo-split cannot install on mips); webui patches the stock Keenetic UI; smartdns-redirect hijacks LAN DNS via iptables DNAT. Pick packages as needed, do not install the whole suite blindly.",
+    "ru": "Жёсткое требование KeeneticOS 5.0+; opkg не может его проверить. geo-split дополнительно требует репозиторий aggregate6, которого нет для mips-3.4 (на mips geo-split не встанет); webui патчит штатный UI Keenetic; smartdns-redirect перехватывает DNS LAN через iptables DNAT. Выбирайте пакеты по необходимости, не ставьте весь набор вслепую."
+   },
+   "source": {
+    "zh": "第三方源 0xkee.github.io（Keenetic Entware Extras 官方源，MIT），非 Entware 官方源；2026-12-27 核实 Packages 索引与包名",
+    "en": "Third-party feed 0xkee.github.io (official Keenetic Entware Extras feed, MIT), not the Entware feed; Packages index and package names verified 2026-12-27",
+    "ru": "Сторонний репозиторий 0xkee.github.io (официальный репозиторий Keenetic Entware Extras, MIT), не репозиторий Entware; индекс Packages и имена пакетов проверены 27.12.2026"
+   },
+   "packages": [
+    "keenetic-entware-extras"
+   ],
+   "homepage": "https://github.com/0xkee/keenetic-entware-extras",
+   "feed_name": "kee",
+   "feed_url_template": "https://0xkee.github.io/keenetic-entware-extras/stable",
+   "feed_conf_file": "kee.conf"
+  },
+  {
+   "id": "traffic-via-vpn",
+   "name": {
+    "zh": "keenetic-traffic-via-vpn",
+    "en": "keenetic-traffic-via-vpn",
+    "ru": "keenetic-traffic-via-vpn"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "轻量脚本集：把指定域名/IP/CIDR 的流量改道进已有 VPN 接口，其余直连；无 Web UI，改配置文件管理。",
+    "en": "Lightweight script set that redirects selected domains/IPs/CIDRs into an existing VPN interface, everything else direct; no Web UI, managed via config file.",
+    "ru": "Лёгкий набор скриптов: направляет выбранные домены/IP/CIDR в существующий VPN-интерфейс, остальное напрямую; без веб-интерфейса, управление через конфиг."
+   },
+   "method": "script-link",
+   "architectures": [
+    "mipsel-3.4",
+    "aarch64-3.10",
+    "mips-3.4"
+   ],
+   "size_hint": {
+    "zh": "纯 shell，极小",
+    "en": "pure shell, tiny",
+    "ru": "чистый shell, минимальный размер"
+   },
+   "risk": {
+    "zh": "改策略路由（ip rule 表 1000）；默认只覆盖家庭网络设备，路由器本机流量不进隧道。装后须手改 config 的 IFACE 并填域名列表；脚本会改 cron 配置并加隧道状态钩子。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "Changes policy routing (ip rule table 1000); by default covers only home-network devices, router-local traffic does not enter the tunnel. After install you must edit IFACE in the config and fill the domain list; the script modifies cron config and adds a tunnel-state hook. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Меняет policy routing (таблица ip rule 1000); по умолчанию охватывает только устройства домашней сети, трафик самого роутера в туннель не идёт. После установки вручную правьте IFACE в конфиге и список доменов; скрипт меняет конфиг cron и добавляет хук состояния туннеля. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 rustrict/keenetic-traffic-via-vpn（Unlicense），官方脚本安装",
+    "en": "GitHub project rustrict/keenetic-traffic-via-vpn (Unlicense); official script install",
+    "ru": "Проект GitHub rustrict/keenetic-traffic-via-vpn (Unlicense); официальная установка скриптом"
+   },
+   "url": "https://github.com/rustrict/keenetic-traffic-via-vpn",
+   "homepage": "https://github.com/rustrict/keenetic-traffic-via-vpn"
+  },
+  {
+   "id": "opffk",
+   "name": {
+    "zh": "opffk（OpenFlux 出口节点）",
+    "en": "opffk (OpenFlux exit node)",
+    "ru": "opffk (выходной узел OpenFlux)"
+   },
+   "category": "代理与 VPN",
+   "description": {
+    "zh": "在路由器上部署 OpenFlux 出口节点（服务端，他人/自己客户端经你家宽带出网），带 Web UI（端口 8791）；仅 aarch64（及 armv7），不支持 MIPS。",
+    "en": "Deploys an OpenFlux exit node on the router (server side: clients exit via your home connection) with a Web UI (port 8791); aarch64 (and armv7) only, no MIPS support.",
+    "ru": "Разворачивает выходной узел OpenFlux на роутере (серверная сторона: клиенты выходят через ваше домашнее подключение) с веб-интерфейсом (порт 8791); только aarch64 (и armv7), MIPS не поддерживается."
+   },
+   "method": "script-link",
+   "architectures": [
+    "aarch64-3.10"
+   ],
+   "size_hint": {
+    "zh": "/opt 空闲 150 MiB，空闲 RAM 至少 128 MiB",
+    "en": "150 MiB free in /opt, at least 128 MiB free RAM",
+    "ru": "150 МиБ свободно в /opt, минимум 128 МиБ свободной RAM"
+   },
+   "risk": {
+    "zh": "这是出口节点服务端：他人流量将从你的 IP 出去，责任与风险自负，请先读项目免责声明。仅 aarch64/armv7，MIPS 不支持。Web UI 只绑 LAN；外网可达需自己做端口转发，勿把面板暴露公网。官方安装为远程脚本，本插件不一键执行；脚本内部下载绕过 opkg 与所选出口控制，请先阅读项目文档、确认来源可信后再按官方说明手动安装。",
+    "en": "This is an exit-node server: other people's traffic will leave from your IP, with the responsibility that implies — read the project disclaimer first. aarch64/armv7 only, no MIPS. The Web UI binds to LAN; external reachability needs your own port forwarding — never expose the panel. The official install is a remote script; this plugin does not run it in one click. Downloads inside the script bypass opkg and the chosen-egress control — read the project docs and verify the source before installing manually per official instructions.",
+    "ru": "Это сервер выходного узла: чужой трафик будет уходить с вашего IP со всей вытекающей ответственностью — сначала прочитайте отказ от ответственности проекта. Только aarch64/armv7, без MIPS. Веб-интерфейс привязан к LAN; внешняя доступность требует вашего проброса портов — панель не публикуйте. Официальная установка — удалённый скрипт; этот плагин не запускает его в один клик. Загрузки внутри скрипта обходят opkg и контроль выбранного выхода — сначала прочитайте документацию проекта и убедитесь в источнике, затем устанавливайте вручную по официальной инструкции."
+   },
+   "source": {
+    "zh": "GitHub 项目 upiok/opffk（GPL-3.0），官方脚本安装",
+    "en": "GitHub project upiok/opffk (GPL-3.0); official script install",
+    "ru": "Проект GitHub upiok/opffk (GPL-3.0); официальная установка скриптом"
+   },
+   "url": "https://github.com/upiok/opffk",
+   "homepage": "https://github.com/upiok/opffk"
+  },
+  {
    "id": "awg-manager-zh",
    "name": {
     "zh": "AWG Manager 中文版",

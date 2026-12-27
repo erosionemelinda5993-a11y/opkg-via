@@ -60,8 +60,8 @@ func TestEmbeddedCatalogTrilingualCompleteness(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(cat.Entries) != 58 {
-		t.Fatalf("expected 58 entries, got %d", len(cat.Entries))
+	if len(cat.Entries) != 72 {
+		t.Fatalf("expected 72 entries, got %d", len(cat.Entries))
 	}
 	for _, e := range cat.Entries {
 		fields := map[string]localizedText{
