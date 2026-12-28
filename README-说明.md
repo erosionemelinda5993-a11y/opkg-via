@@ -1,4 +1,4 @@
-# opkg-via · Entware 借道更新 v0.4.0
+# opkg-via · Entware 借道更新 v0.4.1
 
 Keenetic 路由器本机流量不走 LAN 连接策略，`opkg update` / 安装 / 升级插件时
 实际直连物理 WAN。在中国网络环境下，即使 VPN 已连接，Entware 插件更新也
@@ -13,9 +13,9 @@ opkg 安装/更新借道；操作结束后自动恢复系统默认出口，不�
 
 | 路由器芯片 | Entware 架构 | 应装的 ipk |
 |---|---|---|
-| MT7628 / MT7621（Mipsel） | mipsel-3.4 | `opkg-via_0.4.0_mipsel-3.4.ipk` |
-| MT7622 / MT7981 / MT7988（Aarch，ARM） | aarch64-3.10 | `opkg-via_0.4.0_aarch64-3.10.ipk` |
-| MIPS 大端机型（本包附带，未实测、非必需） | mips-3.4 | `opkg-via_0.4.0_mips-3.4.ipk` |
+| MT7628 / MT7621（Mipsel） | mipsel-3.4 | `opkg-via_0.4.1_mipsel-3.4.ipk` |
+| MT7622 / MT7981 / MT7988（Aarch，ARM） | aarch64-3.10 | `opkg-via_0.4.1_aarch64-3.10.ipk` |
+| MIPS 大端机型（本包附带，未实测、非必需） | mips-3.4 | `opkg-via_0.4.1_mips-3.4.ipk` |
 
 不确定架构时，在 Entware SSH 里执行 `opkg print-architecture`，
 看输出中带 `3.4` 或 `3.10` 的那一行：`mipsel-3.4` 选 Mipsel 包，
@@ -33,7 +33,7 @@ Go 运行时内存上限 32 MiB），运行时内存占用约 15–30 MiB。
 1. 在电脑上按上表选好 ipk，用 SMB / U 盘 / SCP 拷到路由器，
    例如拷到 `/opt/tmp/`（或 U 盘根目录后在 SSH 里 cd 过去）。
 2. SSH 登录 Entware（通常端口 222，root），执行：
-   `opkg install /opt/tmp/opkg-via_0.4.0_<架构>.ipk`
+   `opkg install /opt/tmp/opkg-via_0.4.1_<架构>.ipk`
    安装不联网；postinst 会生成配置与初始密码并启动 Web UI，
    并打印 Web UI 地址与初始密码文件位置。
 3. 浏览器打开 `http://<路由器LAN地址>:8931`
@@ -87,7 +87,9 @@ Go 运行时内存上限 32 MiB），运行时内存占用约 15–30 MiB。
   所选网口、钳制 MSS、DNS 经隧道解析并拒绝 fake-IP 等异常答案；
   命令环境注入 http_proxy/https_proxy/all_proxy 指向它，PATH 前置
   wget shim。代理模式注入所选代理（SOCKS 用 socks5h 远端解析）；
-  默认出口不注入、直连运行并明示。最近命令只存浏览器 localStorage。
+  默认出口不注入、直连运行并明示。最近命令只存浏览器 localStorage：
+  命令若含密钥/令牌/密码，任何能使用此浏览器的人都可能看到，
+  共享浏览器请勿在命令中放密钥，用完点「清除命令历史」。
 - 高级选项：自定义 DNS（网口模式）、当次允许不校验证书（默认关，
   仅当次有效）、跳过 opkg update。
 
@@ -109,6 +111,9 @@ ipk 直链下载安装；上传 ipk 安装。已知 http 源（bin.entware.net�
   自带下载器忽略代理环境、或改路由/防火墙，其流量可能不走所选出口，
   无法像 opkg 下载那样保证全部 fail-closed，选了网口不等于全部流量
   必经隧道。隧道不通时借道代理连接失败、命令报错，不静默直连。
+  命令若以 setsid/nohup/& 后台化或守护化，取消/超时后该进程仍
+  可能以 root 继续运行、不在管控内（临时代理随任务关闭），其后续
+  下载不保证借道、可能直连——不要指望取消能停掉守护化进程。
 - **OpkgTun / t2s 类接口不适合绑定**（sing-box/mihomo 引擎口），
   UI 已明确警告并禁用；这类出口请用代理模式填引擎本地 mixed 端口。
 - Keenetic Proxy 连接没有内核网口，同样用代理模式。
@@ -120,7 +125,8 @@ ipk 直链下载安装；上传 ipk 安装。已知 http 源（bin.entware.net�
 - Web UI 以 root 运行、能安装任意包，等于管理权限：只绑 LAN 地址、
   需密码登录、会话 cookie HttpOnly+SameSite=Strict、POST 带 CSRF token、
   登录失败限速。请勿把 8931 端口转发到公网。
-- 密码只存加盐哈希（PBKDF2）；日志不记录密码。
+- 密码只存加盐哈希（PBKDF2）；日志不记录密码，代理 URL 中的
+  user:password 在任务日志/快照中打码（只留 scheme/host/port）。
 - 包名白名单校验，opkg 路径不拼 shell 命令；同一时间只允许一个
   操作（会话锁）。自定义命令是显式的高级功能：登录+CSRF 后以 root
   经 sh -c 执行用户自己输入的命令，运行前强确认；临时借道代理只监听
@@ -166,6 +172,21 @@ AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收�
 
 ## 更新日志
 
+- v0.4.1：审计修复版（v0.4.0 作废、不要再装，装本版覆盖即可，
+  配置与初始密码不重置）。①清单 shell 注入：installer_url 增加
+  shell 元字符黑名单（空格/制表/换行及 ; | & $ 等），条目
+  name/description 等文本拒绝控制字符（含换行，防注释注入），UI
+  填入命令时 URL 加单引号——被篡改的远程清单不能再注入额外 root
+  命令。②临时代理生命周期：任务结束/取消时主动切断已建立的隧道
+  连接，关闭不再被开放隧道拖住（会话锁及时释放）；隧道改为真空闲
+  超时（读写活动刷新），活跃的长下载不再在 10 分钟被硬切。
+  ③后台/守护进程边界明示（UI 三语、本文档、验收单）：setsid/
+  nohup/& 后台化进程取消/超时后仍可能以 root 继续运行、不在管控
+  内，其后续下载不保证借道；命令输出超长单行改为截断记日志并
+  继续排空，不再静默堵管道。④代理凭据打码：任务日志/快照中的
+  代理 URL 隐藏 user:password（保留 scheme/host/port）。
+  ⑤命令历史警告：UI 明示历史存浏览器 localStorage、含密钥命令
+  在共享浏览器可见，并新增「清除命令历史」按钮。
 - v0.4.0：新增「自定义命令借道运行」——面板内以 root 运行任意命令
   （如 curl … | sh 安装脚本），网口模式下临时回环代理出站绑所选网口
   （MSS 钳制、隧道 DNS 拒异常答案），代理环境变量与 wget shim 让
@@ -182,6 +203,9 @@ AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收�
   内置清单更新至 72 条（参考 RouterForge App Center 新增 Keenetic
   专用项目）。注：已在实机验证经 nwg1 借道下载并安装 AWG Manager
   中文版 v2.22.2-zh.1 成功，中文 UI 正常。
+  注：GitHub 上 v0.3.1 Release 作废不要用——其 tag 指错了提交
+  （指到 v0.3.1 代码提交之前的提交），Release 资产实际是 v0.3.0
+  代码盖 0.3.1 版本号；两步确认体验修复实际随 v0.4.0 起交付。
 - v0.3.0：Web UI 三语（简体中文默认 / English / Русский），顶部切换、
   选择存 localStorage、首次按浏览器语言猜测；界面、任务日志中的插件
   提示、预检与错误信息、插件清单 58 条的分类/简介/风险/来源全部三语，
@@ -194,5 +218,5 @@ AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收�
   三架构索引核对）、清单远程更新、GitHub 仓库与 Release 自动构建。
 - v0.1.1：修复实机启动失败——Keenetic/Entware 基础环境没有 `nohup`，
   init 脚本改为用 `trap '' HUP` 后台启动（v0.1.0 在实机报
-  `nohup: not found`，服务起不来；直接装 v0.4.0 覆盖即可，
+  `nohup: not found`，服务起不来；直接装 v0.4.1 覆盖即可，
   配置与初始密码不重置）。

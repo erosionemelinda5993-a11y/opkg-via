@@ -123,6 +123,17 @@ func validateCatalogEntry(e *catalogEntry) error {
 	if e.Name.empty() || e.Description.empty() {
 		return errors.New(tr("catalog_name_desc_empty"))
 	}
+	// Display text is later interpolated into the custom-command box as a
+	// shell comment (fillComment); a newline or other control character in
+	// a tampered remote catalog would break out of the comment into a
+	// root command line. Reject control characters in every text field.
+	for _, txt := range []localizedText{e.Name, e.Description, e.SizeHint, e.Risk, e.Source} {
+		for _, v := range []string{txt.ZH, txt.EN, txt.RU} {
+			if hasControlChars(v) {
+				return errors.New(tr("catalog_text_control_chars"))
+			}
+		}
+	}
 	if !catalogCategories[e.Category] {
 		return fmt.Errorf(tr("catalog_category_unknown"), e.Category)
 	}
@@ -137,6 +148,13 @@ func validateCatalogEntry(e *catalogEntry) error {
 	if e.InstallerURL != "" {
 		if err := validateHTTPSURL(e.InstallerURL); err != nil {
 			return fmt.Errorf(tr("catalog_url_invalid"), err)
+		}
+		// The UI fills this into a shell command line
+		// (curl -fsSL '<url>' | sh), so it must not carry shell
+		// metacharacters: same blacklist as validateFeedTemplate.
+		// A tampered remote catalog must not inject extra root commands.
+		if strings.ContainsAny(e.InstallerURL, shellUnsafeChars) || hasControlChars(e.InstallerURL) {
+			return errors.New(tr("catalog_url_shell_chars"))
 		}
 		for _, ph := range placeholderRe.FindAllString(e.InstallerURL, -1) {
 			if ph != "{arch}" {
@@ -189,7 +207,25 @@ func validateCatalogEntry(e *catalogEntry) error {
 	return nil
 }
 
+// shellUnsafeChars are characters that must never appear in a catalog
+// value that ends up on a shell command line.
+const shellUnsafeChars = " \t\n\r;|&$`\"'\\<>()"
+
+func hasControlChars(s string) bool {
+	for _, r := range s {
+		if r < 0x20 || r == 0x7f {
+			return true
+		}
+	}
+	return false
+}
+
 func validateHTTPSURL(raw string) error {
+	// URLs are shown in confirmations and shell comments; whitespace or
+	// control characters (above all newline) would allow line injection.
+	if hasControlChars(raw) || strings.Contains(raw, " ") {
+		return errors.New(tr("catalog_url_shell_chars"))
+	}
 	u, err := url.Parse(raw)
 	if err != nil || u.Scheme != "https" || u.Host == "" {
 		return fmt.Errorf(tr("catalog_https_required"), raw)

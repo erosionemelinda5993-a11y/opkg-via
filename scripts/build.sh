@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 GO="${GO:-go}"
-VERSION="${VERSION:-0.4.0}"; VERSION="${VERSION#v}"
+VERSION="${VERSION:-0.4.1}"; VERSION="${VERSION#v}"
 ZIP_DIR="${1:-$ROOT/dist}"
 mkdir -p "$ROOT/dist" "$ZIP_DIR"
 

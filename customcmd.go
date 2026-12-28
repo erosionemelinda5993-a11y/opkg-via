@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -32,8 +33,12 @@ import (
 //
 // Honest boundary: a script that hardcodes DNS, dials IPs directly, ships
 // its own downloader ignoring proxy env, or rewrites routing/firewall can
-// still bypass the selected egress. Unlike opkg downloads this cannot be
-// made fail-closed for arbitrary commands; the UI and docs say so.
+// still bypass the selected egress. A command that daemonizes itself
+// (setsid/nohup/background) also escapes cancel/timeout: it may keep
+// running as root after the task ends and its later downloads are not
+// guaranteed to use the selected egress. Unlike opkg downloads this
+// cannot be made fail-closed for arbitrary commands; the UI and docs
+// say so.
 
 const (
 	maxCommandBytes   = 64 << 10
@@ -50,6 +55,12 @@ type egressProxy struct {
 	ln    net.Listener
 	srv   *http.Server
 	wg    sync.WaitGroup
+	// conns registers hijacked tunnel connections so close() can cut
+	// them immediately instead of waiting out their idle deadline
+	// (which would also hold the session lock).
+	mu        sync.Mutex
+	conns     map[net.Conn]struct{}
+	closeOnce sync.Once
 }
 
 func startEgressProxy(dial func(ctx context.Context, addr string) (net.Conn, error), logf func(string, ...any)) (*egressProxy, error) {
@@ -61,7 +72,7 @@ func startEgressProxy(dial func(ctx context.Context, addr string) (net.Conn, err
 	if err != nil {
 		return nil, err
 	}
-	p := &egressProxy{token: token, dial: dial, logf: logf, ln: ln}
+	p := &egressProxy{token: token, dial: dial, logf: logf, ln: ln, conns: map[net.Conn]struct{}{}}
 	p.srv = &http.Server{
 		Handler:           http.HandlerFunc(p.handle),
 		ReadHeaderTimeout: 15 * time.Second,
@@ -76,10 +87,37 @@ func (p *egressProxy) url() string {
 	return "http://opkg-via:" + p.token + "@" + p.ln.Addr().String()
 }
 
+func (p *egressProxy) track(c net.Conn) {
+	p.mu.Lock()
+	p.conns[c] = struct{}{}
+	p.mu.Unlock()
+}
+
+func (p *egressProxy) untrack(c net.Conn) {
+	p.mu.Lock()
+	delete(p.conns, c)
+	p.mu.Unlock()
+}
+
+// close stops the listener and actively cuts every open tunnel, so it
+// returns in seconds even with a live CONNECT tunnel; a short wait
+// timeout is the final backstop. Idempotent.
 func (p *egressProxy) close() {
-	_ = p.srv.Close()
-	_ = p.ln.Close()
-	p.wg.Wait()
+	p.closeOnce.Do(func() {
+		_ = p.srv.Close()
+		_ = p.ln.Close()
+		p.mu.Lock()
+		for c := range p.conns {
+			_ = c.Close()
+		}
+		p.mu.Unlock()
+		done := make(chan struct{})
+		go func() { p.wg.Wait(); close(done) }()
+		select {
+		case <-done:
+		case <-time.After(5 * time.Second):
+		}
+	})
 }
 
 func (p *egressProxy) authorized(r *http.Request) bool {
@@ -194,24 +232,39 @@ func (p *egressProxy) handleHTTP(w http.ResponseWriter, r *http.Request) {
 func (p *egressProxy) tunnel(client, upstream net.Conn, buffered *bufio.Reader) {
 	p.wg.Add(1)
 	defer p.wg.Done()
+	p.track(client)
+	p.track(upstream)
+	defer p.untrack(client)
+	defer p.untrack(upstream)
 	defer client.Close()
 	defer upstream.Close()
-	_ = client.SetDeadline(time.Now().Add(proxyIdleDeadline))
-	_ = upstream.SetDeadline(time.Now().Add(proxyIdleDeadline))
+	// True idle timeout: any read/write activity refreshes both
+	// deadlines, so an active long download is not cut at a fixed
+	// wall-clock moment; only proxyIdleDeadline of silence ends it.
+	var windingDown atomic.Bool
+	refresh := func() {
+		if windingDown.Load() {
+			return
+		}
+		d := time.Now().Add(proxyIdleDeadline)
+		_ = client.SetDeadline(d)
+		_ = upstream.SetDeadline(d)
+	}
+	refresh()
 	done := make(chan struct{}, 2)
 	go func() {
 		var src io.Reader = client
 		if buffered != nil && buffered.Buffered() > 0 {
 			src = io.MultiReader(buffered, client)
 		}
-		_, _ = io.Copy(upstream, src)
+		copyWithActivity(upstream, src, refresh)
 		if tc, ok := upstream.(*net.TCPConn); ok {
 			_ = tc.CloseWrite()
 		}
 		done <- struct{}{}
 	}()
 	go func() {
-		_, _ = io.Copy(client, upstream)
+		copyWithActivity(client, upstream, refresh)
 		if tc, ok := client.(*net.TCPConn); ok {
 			_ = tc.CloseWrite()
 		}
@@ -219,9 +272,29 @@ func (p *egressProxy) tunnel(client, upstream net.Conn, buffered *bufio.Reader) 
 	}()
 	<-done
 	// Give the other direction a brief chance to flush, then cut.
+	windingDown.Store(true)
 	_ = client.SetDeadline(time.Now().Add(2 * time.Second))
 	_ = upstream.SetDeadline(time.Now().Add(2 * time.Second))
 	<-done
+}
+
+// copyWithActivity copies src to dst, calling refresh after every chunk
+// so idle deadlines track activity instead of tunnel start time.
+func copyWithActivity(dst io.Writer, src io.Reader, refresh func()) {
+	buf := make([]byte, 32*1024)
+	for {
+		n, err := src.Read(buf)
+		if n > 0 {
+			refresh()
+			if _, werr := dst.Write(buf[:n]); werr != nil {
+				return
+			}
+			refresh()
+		}
+		if err != nil {
+			return
+		}
+	}
 }
 
 // proxyEnvURL returns the proxy URL to inject for proxy mode. SOCKS becomes
@@ -407,11 +480,7 @@ func runStreamingCommand(ctx context.Context, t *Task, env []string, timeout tim
 		case <-done:
 		}
 	}()
-	scanner := bufio.NewScanner(stdout)
-	scanner.Buffer(make([]byte, 64*1024), 1024*1024)
-	for scanner.Scan() {
-		t.logf("%s", scanner.Text())
-	}
+	streamCommandOutput(stdout, t.logf)
 	err = cmd.Wait()
 	close(done)
 	if ctx.Err() != nil {
@@ -428,4 +497,53 @@ func runStreamingCommand(ctx context.Context, t *Task, env []string, timeout tim
 		return err
 	}
 	return nil
+}
+
+// maxLogLineBytes caps one logged output line. Longer lines are truncated
+// in the log (with a marker) but fully drained, so a command printing a
+// multi-megabyte single line can never block on a full pipe while the
+// reader has silently given up (the old bufio.Scanner behavior).
+const maxLogLineBytes = 8 * 1024
+
+func streamCommandOutput(r io.Reader, logf func(string, ...any)) {
+	br := bufio.NewReaderSize(r, 32*1024)
+	var line []byte
+	truncated := 0
+	flush := func() {
+		if truncated > 0 {
+			logf("%s …[truncated %d bytes]", string(line), truncated)
+		} else {
+			logf("%s", string(line))
+		}
+		line = line[:0]
+		truncated = 0
+	}
+	for {
+		chunk, err := br.ReadSlice('\n')
+		data := chunk
+		endsLine := len(data) > 0 && data[len(data)-1] == '\n'
+		if endsLine {
+			data = data[:len(data)-1]
+			data = []byte(strings.TrimSuffix(string(data), "\r"))
+		}
+		if room := maxLogLineBytes - len(line); len(data) > room {
+			if room > 0 {
+				line = append(line, data[:room]...)
+			}
+			truncated += len(data) - max(room, 0)
+		} else {
+			line = append(line, data...)
+		}
+		if endsLine {
+			flush()
+		}
+		if err != nil {
+			if err != bufio.ErrBufferFull {
+				if len(line) > 0 || truncated > 0 {
+					flush()
+				}
+				return
+			}
+		}
+	}
 }

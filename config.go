@@ -21,7 +21,7 @@ import (
 )
 
 // version is overridden at release build time via -ldflags -X.
-var version = "0.4.0"
+var version = "0.4.1"
 
 const defaultPort = 8931
 
@@ -246,10 +246,10 @@ func (s *EgressSpec) normalize() error {
 		s.Proxy = strings.TrimSpace(s.Proxy)
 		u, err := url.Parse(s.Proxy)
 		if err != nil || (u.Scheme != "socks5" && u.Scheme != "http") || u.Host == "" {
-			return fmt.Errorf(tr("proxy_invalid"), s.Proxy)
+			return fmt.Errorf(tr("proxy_invalid"), maskProxyURL(s.Proxy))
 		}
 		if _, _, err := net.SplitHostPort(u.Host); err != nil {
-			return fmt.Errorf(tr("proxy_no_port"), s.Proxy)
+			return fmt.Errorf(tr("proxy_no_port"), maskProxyURL(s.Proxy))
 		}
 		s.Iface = ""
 	default:
@@ -275,12 +275,38 @@ func (s *EgressSpec) normalize() error {
 	return nil
 }
 
+// maskProxyURL redacts userinfo (user:password) from a proxy URL for
+// logs and snapshots, keeping scheme/host/port recognizable.
+func maskProxyURL(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.User == nil {
+		if err != nil {
+			// Unparseable: still never echo a possible credential.
+			if i := strings.LastIndex(raw, "@"); i >= 0 {
+				if j := strings.Index(raw, "://"); j >= 0 && j < i {
+					return raw[:j+3] + "***@" + raw[i+1:]
+				}
+				return "***@" + raw[i+1:]
+			}
+		}
+		return raw
+	}
+	u.User = url.User("***")
+	return u.String()
+}
+
+// redacted returns a copy safe for task snapshots shown in the UI.
+func (s EgressSpec) redacted() EgressSpec {
+	s.Proxy = maskProxyURL(s.Proxy)
+	return s
+}
+
 func (s EgressSpec) describe() string {
 	switch s.Mode {
 	case "iface":
 		return tr("describe_iface", s.Iface)
 	case "proxy":
-		return tr("describe_proxy", s.Proxy)
+		return tr("describe_proxy", maskProxyURL(s.Proxy))
 	default:
 		return tr("describe_default")
 	}

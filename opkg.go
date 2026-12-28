@@ -53,7 +53,7 @@ func (t *Task) snapshot(since int) (map[string]any, int) {
 	}
 	lines := append([]string{}, t.lines[since:]...)
 	return map[string]any{
-		"id": t.ID, "action": t.Action, "egress": t.Egress,
+		"id": t.ID, "action": t.Action, "egress": t.Egress.redacted(),
 		"running": t.Running, "success": t.Success, "error": t.Error,
 		"restored": t.Restored, "staging_id": t.StagingID,
 		"started_at": t.StartedAt.Format(time.RFC3339),
