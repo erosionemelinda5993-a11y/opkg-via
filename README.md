@@ -196,6 +196,11 @@ AWG Manager 升级、重启自启等，见《实机验收单.md》。在验收�
   代理 URL 隐藏 user:password（保留 scheme/host/port）。
   ⑤命令历史警告：UI 明示历史存浏览器 localStorage、含密钥命令
   在共享浏览器可见，并新增「清除命令历史」按钮。
+  ⑥wget shim 补齐安装脚本常用参数（-T/--tries/--spider/
+  --bind-address，-O - 输出到标准输出）：keenetic-entware-extras
+  等脚本在 opkg update 失败时走自己的 wget 兜底下载，此前会被
+  shim 以「不支持的参数」拒绝；--bind-address 在已选借道出口时
+  明示忽略并按所选出口走，默认出口下拒绝（避免静默直连）。
 - v0.4.0：新增「自定义命令借道运行」——面板内以 root 运行任意命令
   （如 curl … | sh 安装脚本），网口模式下临时回环代理出站绑所选网口
   （MSS 钳制、隧道 DNS 拒异常答案），代理环境变量与 wget shim 让

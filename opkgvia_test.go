@@ -35,6 +35,23 @@ func TestParseWgetArgs(t *testing.T) {
 	if _, err := parseWgetArgs([]string{"-q"}); err == nil {
 		t.Fatal("missing URL must fail")
 	}
+	// keenetic-entware-extras install.sh fallback downloads (2026-12-28
+	// real run): these exact shapes must parse, or the fallback dies
+	// under the shim even though the borrowed egress works.
+	wa, err = parseWgetArgs([]string{"--bind-address=10.0.0.2", "-T", "5", "--tries=1", "-q", "--spider", "http://bin.entware.net/x/Packages.gz"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !wa.spider || wa.bindAddress != "10.0.0.2" || wa.timeoutSec != 5 {
+		t.Fatalf("unexpected spider parse: %+v", wa)
+	}
+	wa, err = parseWgetArgs([]string{"-T", "10", "--tries=2", "-q", "-O", "-", "https://0xkee.github.io/keenetic-entware-extras/stable/Packages.gz"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if wa.output != "-" || wa.timeoutSec != 10 || wa.spider {
+		t.Fatalf("unexpected stdout parse: %+v", wa)
+	}
 }
 
 func TestValidatePackageNames(t *testing.T) {

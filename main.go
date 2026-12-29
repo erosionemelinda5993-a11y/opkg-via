@@ -361,6 +361,8 @@ type wgetArgs struct {
 	noCheckCert bool
 	timeoutSec  int
 	proxyOn     bool
+	spider      bool
+	bindAddress string
 }
 
 func parseWgetArgs(args []string) (*wgetArgs, error) {
@@ -381,6 +383,33 @@ func parseWgetArgs(args []string) (*wgetArgs, error) {
 			wa.timeoutSec, _ = strconv.Atoi(args[i])
 		case strings.HasPrefix(arg, "--timeout="):
 			wa.timeoutSec, _ = strconv.Atoi(strings.TrimPrefix(arg, "--timeout="))
+		case arg == "-T":
+			// GNU wget short timeout, used by installer scripts
+			// (e.g. keenetic-entware-extras fallback downloads).
+			if i+1 >= len(args) {
+				return nil, errors.New("-T 缺少参数")
+			}
+			i++
+			wa.timeoutSec, _ = strconv.Atoi(args[i])
+		case strings.HasPrefix(arg, "-T") && len(arg) > 2:
+			wa.timeoutSec, _ = strconv.Atoi(arg[2:])
+		case arg == "--tries":
+			if i+1 >= len(args) {
+				return nil, errors.New("--tries 缺少参数")
+			}
+			i++ // retry count: downloader has its own bounded retries
+		case strings.HasPrefix(arg, "--tries="):
+			// accepted, see above
+		case arg == "--spider":
+			wa.spider = true
+		case arg == "--bind-address":
+			if i+1 >= len(args) {
+				return nil, errors.New("--bind-address 缺少参数")
+			}
+			i++
+			wa.bindAddress = args[i]
+		case strings.HasPrefix(arg, "--bind-address="):
+			wa.bindAddress = strings.TrimPrefix(arg, "--bind-address=")
 		case arg == "-Y":
 			if i+1 >= len(args) {
 				return nil, errors.New("-Y 缺少参数")
@@ -435,6 +464,16 @@ func runWgetShim(args []string) int {
 	if wa.proxyOn {
 		logf("忽略 opkg 的代理设置，出口按本次选择: %s", spec.describe())
 	}
+	if wa.bindAddress != "" {
+		if spec.Mode == "default" {
+			// Honoring bind-address would need a local-address dialer;
+			// ignoring it would silently go direct instead of via the
+			// tunnel the caller asked for. Refuse, fail-closed.
+			fmt.Fprintln(os.Stderr, "wget(opkg-via shim): --bind-address 在默认出口下不受支持，已拒绝（避免静默直连）；请在面板选择借道网口后重试")
+			return 2
+		}
+		logf("忽略脚本的 --bind-address=%s，出口按本次选择: %s", wa.bindAddress, spec.describe())
+	}
 	dl, err := newDownloader(spec, logf)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "wget(opkg-via shim):", err)
@@ -448,6 +487,14 @@ func runWgetShim(args []string) int {
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, overall)
 		defer cancel()
+	}
+	if wa.spider {
+		// Existence check only: probe via the selected egress, save nothing.
+		if res := dl.probe(ctx, wa.url); !res.OK {
+			fmt.Fprintln(os.Stderr, "wget(opkg-via shim): spider 失败:", res.Error)
+			return 4
+		}
+		return 0
 	}
 	if _, err := dl.downloadToFile(ctx, wa.url, wa.output, 0); err != nil {
 		fmt.Fprintln(os.Stderr, "wget(opkg-via shim): 下载失败:", err)
