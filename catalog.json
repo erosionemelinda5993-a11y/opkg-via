@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-27",
+ "updated_at": "2026-12-30",
  "entries": [
   {
    "id": "awg-manager",
@@ -2701,15 +2701,15 @@
   {
    "id": "keenetic-tor-zh",
    "name": {
-    "zh": "keenetic_tor 中文版",
-    "en": "keenetic_tor (Chinese)",
-    "ru": "keenetic_tor (китайская версия)"
+    "zh": "keenetic_tor（汉化未发布）",
+    "en": "keenetic_tor (Chinese localization unreleased)",
+    "ru": "keenetic_tor (китайская локализация не выпущена)"
    },
    "category": "中文汉化项目",
    "description": {
-    "zh": "Keenetic 上 Tor 分流工具汉化版（用户 fork）。",
-    "en": "Chinese-localized Tor splitting tool for Keenetic (user fork).",
-    "ru": "Инструмент разделения трафика через Tor для Keenetic с китайской локализацией (пользовательский форк)."
+    "zh": "Keenetic 上 Tor 分流工具（fork 目前仍为上游俄语原版；汉化包尚未推送，未发布）。",
+    "en": "Tor splitting tool for Keenetic (the fork currently still carries the upstream Russian original; the Chinese localization has not been pushed yet and is unreleased).",
+    "ru": "Инструмент разделения трафика через Tor для Keenetic (форк пока содержит русский оригинал; китайская локализация ещё не отправлена и не выпущена)."
    },
    "method": "script-link",
    "architectures": [
@@ -2723,14 +2723,14 @@
     "ru": ""
    },
    "risk": {
-    "zh": "脚本类安装，本插件不一键执行；Tor 出口速度慢且不可控。",
-    "en": "Script-based install; this plugin does not run it in one click. Tor exits are slow and not under your control.",
-    "ru": "Установка скриптом; этот плагин не запускает её в один клик. Выходы Tor медленные и вне вашего контроля."
+    "zh": "此处链接的 fork 目前仍是上游俄语原版，自动安装命令下载上游脚本、更新也走上游；汉化版未发布，不要从不明来源下载所谓汉化包。脚本类安装，本插件不一键执行；Tor 出口速度慢且不可控。",
+    "en": "The linked fork currently still carries the upstream Russian original: its auto-install command downloads the upstream script and updates come from upstream. The Chinese version is unreleased — do not download so-called localized packages from unknown sources. Script-based install; this plugin does not run it in one click. Tor exits are slow and not under your control.",
+    "ru": "Ссылка ведёт на форк, который пока содержит русский оригинал: команда автоустановки скачивает скрипт оригинала, обновления тоже идут из оригинала. Китайская версия не выпущена — не скачивайте так называемые локализованные пакеты из неизвестных источников. Установка скриптом; этот плагин не запускает её в один клик. Выходы Tor медленные и вне вашего контроля."
    },
    "source": {
-    "zh": "GitHub：erosionemelinda5993-a11y/keenetic_tor（中文 fork）",
-    "en": "GitHub: erosionemelinda5993-a11y/keenetic_tor (Chinese fork)",
-    "ru": "GitHub: erosionemelinda5993-a11y/keenetic_tor (китайский форк)"
+    "zh": "GitHub：erosionemelinda5993-a11y/keenetic_tor（fork，目前仍为上游俄语原版，汉化未发布）",
+    "en": "GitHub: erosionemelinda5993-a11y/keenetic_tor (fork, currently still the upstream Russian original; Chinese localization unreleased)",
+    "ru": "GitHub: erosionemelinda5993-a11y/keenetic_tor (форк, пока русский оригинал; китайская локализация не выпущена)"
    },
    "url": "https://github.com/erosionemelinda5993-a11y/keenetic_tor",
    "homepage": "https://github.com/erosionemelinda5993-a11y/keenetic_tor"
